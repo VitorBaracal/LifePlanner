@@ -1,0 +1,29 @@
+package api.lifeplanner.models.enums.api;
+
+/**
+ * Created at: 05/02/2026
+ * Author: Vitor Guimarães TI
+ * Description: Enum responsible for containing field names shared by the API structure.
+ */
+public enum EnumTypeField {
+
+    ID("id"),
+    CREATED_AT("createdAt"),
+    CREATED_FROM("createdFrom"),
+    CREATED_TO("createdTo"),
+    CREATED_LAST_DAYS("createdLastDays"),
+    UPDATED_AT("updatedAt"),
+    UPDATED_FROM("updatedFrom"),
+    UPDATED_TO("updatedTo"),
+    UPDATED_LAST_DAYS("updatedLastDays");
+
+    private final String value;
+
+    EnumTypeField(String value) {
+        this.value = value;
+    }
+
+    public String getValue() {
+        return value;
+    }
+}
