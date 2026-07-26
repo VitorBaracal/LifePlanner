@@ -15,6 +15,9 @@ public final class SystemUtils {
     private static final Pattern TIMESTAMP_PATTERN =
         Pattern.compile(EnumTypeRegex.TIME_STAMP_REGEX.getPattern());
 
+    private static final Pattern PASSWORD_PATTERN =
+        Pattern.compile(EnumTypeRegex.PASSWORD_REGEX.getPattern());
+
     private SystemUtils() { }
 
     /**
@@ -22,5 +25,12 @@ public final class SystemUtils {
      */
     public static boolean validateTimeStamp(String timestamp) {
         return timestamp != null && TIMESTAMP_PATTERN.matcher(timestamp).matches();
+    }
+
+    /**
+     * Checks whether the password meets the security criteria.
+     */
+    public static boolean validatePassword(String password) {
+        return password != null && PASSWORD_PATTERN.matcher(password).matches();
     }
 }
