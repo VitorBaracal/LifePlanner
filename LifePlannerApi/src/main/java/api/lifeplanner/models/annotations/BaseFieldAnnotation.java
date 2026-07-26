@@ -1,5 +1,6 @@
 package api.lifeplanner.models.annotations;
 
+import api.lifeplanner.models.enums.api.EnumFieldVisibility;
 import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.api.EnumTypeField;
 
@@ -47,4 +48,10 @@ public @interface BaseFieldAnnotation {
      * Description of the field for documentation purposes.
      */
     String description();
+
+    /**
+     * Who should see this field when {@code ?structure=true} is used (introspection).
+     * Does not change runtime validation; default is {@link EnumFieldVisibility#ALL}.
+     */
+    EnumFieldVisibility visibility() default EnumFieldVisibility.ALL;
 }
