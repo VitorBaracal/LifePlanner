@@ -25,6 +25,7 @@ public final class EnumTypeEndpoint {
 
     public static final String WEB_SERVICE_GET_GROUP = ENDPOINT_PREFIX + "webServiceGetGroup";
     public static final String WEB_SERVICE_POST_GROUP = ENDPOINT_PREFIX + "webServicePostGroup";
+    public static final String WEB_SERVICE_PUT_GROUP = ENDPOINT_PREFIX + "webServicePutGroup";
 
     private EnumTypeEndpoint() { }
 }

@@ -9,9 +9,13 @@ import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.Resp
 import api.lifeplanner.services.usr.usergroup.webServicePostGroup.handler.HandlerPostGroup;
 import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.RequestPostGroup;
 import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.ResponsePostGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePutGroup.handler.HandlerPutGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePutGroup.structures.RequestPutGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePutGroup.structures.ResponsePutGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,10 +33,16 @@ public class GroupController {
 
     private final HandlerGetGroup handlerGetGroup;
     private final HandlerPostGroup handlerPostGroup;
+    private final HandlerPutGroup handlerPutGroup;
 
-    public GroupController(HandlerGetGroup handlerGetGroup, HandlerPostGroup handlerPostGroup) {
+    public GroupController(
+        HandlerGetGroup handlerGetGroup,
+        HandlerPostGroup handlerPostGroup,
+        HandlerPutGroup handlerPutGroup
+    ) {
         this.handlerGetGroup = handlerGetGroup;
         this.handlerPostGroup = handlerPostGroup;
+        this.handlerPutGroup = handlerPutGroup;
     }
 
     /**
@@ -63,6 +73,19 @@ public class GroupController {
     ) {
         request.validate();
         ResponsePostGroup response = handlerPostGroup.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Put Group
+     */
+    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_GROUP)
+    public BaseResponse<List<ResponsePutGroup>> putGroup(
+        @RequestBody(required = true) RequestPutGroup request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePutGroup response = handlerPutGroup.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
