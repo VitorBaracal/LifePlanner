@@ -8,6 +8,7 @@ package api.lifeplanner.models.enums.modules.sys;
 
 public enum EnumTypeRegex {
 
+    PASSWORD_REGEX("^(?=.*[A-Z])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>/?]).{8,}$"),
     TIME_STAMP_REGEX("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?(\\.\\d+)?$");
 
     private final String pattern;

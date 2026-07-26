@@ -10,5 +10,10 @@ public final class EnumTypeEndpoint {
 
     public static final String ENDPOINT_PREFIX = "/api/v1/";
 
+    public static final String WEB_SERVICE_GET_USER = ENDPOINT_PREFIX + "webServiceGetUser";
+    public static final String WEB_SERVICE_POST_USER = ENDPOINT_PREFIX + "webServicePostUser";
+    public static final String WEB_SERVICE_PUT_USER = ENDPOINT_PREFIX + "webServicePutUser";
+    public static final String WEB_SERVICE_DELETE_USER = ENDPOINT_PREFIX + "webServiceDeleteUser";
+
     private EnumTypeEndpoint() { }
 }
