@@ -6,8 +6,12 @@ import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.handler.HandlerGetGroup;
 import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.RequestGetGroup;
 import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.ResponseGetGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePostGroup.handler.HandlerPostGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.RequestPostGroup;
+import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.ResponsePostGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,9 +28,11 @@ import java.util.List;
 public class GroupController {
 
     private final HandlerGetGroup handlerGetGroup;
+    private final HandlerPostGroup handlerPostGroup;
 
-    public GroupController(HandlerGetGroup handlerGetGroup) {
+    public GroupController(HandlerGetGroup handlerGetGroup, HandlerPostGroup handlerPostGroup) {
         this.handlerGetGroup = handlerGetGroup;
+        this.handlerPostGroup = handlerPostGroup;
     }
 
     /**
@@ -44,5 +50,19 @@ public class GroupController {
         request.validate();
         Page<ResponseGetGroup> response = handlerGetGroup.execute(request, currentUser);
         return BaseResponse.successPage(response);
+    }
+
+    /**
+     * Web Service Post Group
+     */
+
+    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_GROUP)
+    public BaseResponse<List<ResponsePostGroup>> postGroup(
+        @RequestBody(required = true) RequestPostGroup request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePostGroup response = handlerPostGroup.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
     }
 }
