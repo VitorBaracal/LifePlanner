@@ -20,6 +20,7 @@ public enum EnumMessageOperation {
     OEX00007("OEX00007", "Module not found with the provided ID: %s."),
     OEX00008("OEX00008", "Module-user relationship not found with the provided ID."),
     OEX00009("OEX00009", "All provided modules are already linked to this user."),
+    OEX00020("OEX00020", "Group not found with the provided ID."),
     OEX00042("OEX00042", "Invalid email or password.");
 
     private final String code;

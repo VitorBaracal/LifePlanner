@@ -1,0 +1,48 @@
+package api.lifeplanner.controllers.modules.usr;
+
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.handler.HandlerGetGroup;
+import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.RequestGetGroup;
+import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.ResponseGetGroup;
+import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/**
+ * Created at: 01/05/2026
+ * Author: Vitor Guimarães TI
+ * Description: Controller for Group resource API endpoints.
+ */
+
+@RestController
+public class GroupController {
+
+    private final HandlerGetGroup handlerGetGroup;
+
+    public GroupController(HandlerGetGroup handlerGetGroup) {
+        this.handlerGetGroup = handlerGetGroup;
+    }
+
+    /**
+     * Web Service Get Group
+     */
+
+    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_GROUP)
+    public BaseResponse<List<ResponseGetGroup>> getGroup(
+        @RequestBody(required = false) RequestGetGroup request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        if (request == null) {
+            request = new RequestGetGroup();
+        }
+        request.validate();
+        Page<ResponseGetGroup> response = handlerGetGroup.execute(request, currentUser);
+        return BaseResponse.successPage(response);
+    }
+}
