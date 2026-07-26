@@ -9,6 +9,15 @@ package api.lifeplanner.models.enums.api;
 public enum EnumTypeField {
 
     ID("id"),
+    NAME("name"),
+    USERNAME("username"),
+    EMAIL("email"),
+    CPF("cpf"),
+    CNPJ("cnpj"),
+    PASSWORD("password"),
+    STATUS("status"),
+    ROLE("role"),
+    PLAN("plan"),
     CREATED_AT("createdAt"),
     CREATED_FROM("createdFrom"),
     CREATED_TO("createdTo"),

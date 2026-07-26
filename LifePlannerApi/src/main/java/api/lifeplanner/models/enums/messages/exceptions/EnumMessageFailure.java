@@ -20,7 +20,13 @@ public enum EnumMessageFailure {
     FEX00023("FEX00023", "Invalid timestamp format for field '%s'."),
     FEX00024("FEX00024", "The date entered in the field '%s' does not exist."),
     FEX00025("FEX00025", "The field '%s' must contain one of: %s."),
-    FEX00026("FEX00026", "Field '%s' must not be an empty list.");
+    FEX00026("FEX00026", "Field '%s' must not be an empty list."),
+
+    FEX00050("FEX00050", "Invalid password format. The password must contain at least 8 characters, including uppercase, lowercase, number, and special symbol."),
+    FEX00051("FEX00051", "The cpf must have 11 numbers."),
+    FEX00052("FEX00052", "The cpf is not valid."),
+    FEX00053("FEX00053", "The cnpj must have 14 numbers."),
+    FEX00054("FEX00054", "The cnpj is not valid.");
 
     private final String code;
     private final String template;

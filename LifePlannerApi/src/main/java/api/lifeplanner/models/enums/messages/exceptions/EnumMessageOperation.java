@@ -10,7 +10,12 @@ import java.util.Arrays;
 
 public enum EnumMessageOperation {
 
-    OEX00000("OEX00000", "Generic operation error.");
+    OEX00000("OEX00000", "Generic operation error."),
+    OEX00002("OEX00002", "This email is already registered."),
+    OEX00003("OEX00003", "This username is already registered."),
+    OEX00004("OEX00004", "User not found with the provided ID."),
+    OEX00005("OEX00005", "This cpf is already registered."),
+    OEX00006("OEX00006", "This cnpj is already registered.");
 
     private final String code;
     private final String template;
