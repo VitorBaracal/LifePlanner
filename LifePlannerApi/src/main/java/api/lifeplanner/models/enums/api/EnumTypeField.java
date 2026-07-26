@@ -21,6 +21,7 @@ public enum EnumTypeField {
     USER_ID("userId"),
     MODULE_ID("moduleId"),
     MODULES_ID("modulesId"),
+    GROUP_ID("groupId"),
     ENDPOINT("endpoint"),
     METHOD("method"),
     STATUS_CODE("statusCode"),

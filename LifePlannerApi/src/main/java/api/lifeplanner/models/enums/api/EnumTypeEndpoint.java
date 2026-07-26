@@ -28,5 +28,7 @@ public final class EnumTypeEndpoint {
     public static final String WEB_SERVICE_PUT_GROUP = ENDPOINT_PREFIX + "webServicePutGroup";
     public static final String WEB_SERVICE_DELETE_GROUP = ENDPOINT_PREFIX + "webServiceDeleteGroup";
 
+    public static final String WEB_SERVICE_POST_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePostGroupMember";
+
     private EnumTypeEndpoint() { }
 }

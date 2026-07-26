@@ -24,6 +24,10 @@ public enum EnumMessageOperation {
     OEX00020("OEX00020", "Group not found with the provided ID."),
     OEX00021("OEX00021", "You do not have permission to edit this group. Required role: OWNER."),
     OEX00022("OEX00022", "Your plan does not allow creating groups. An ENTERPRISE plan is required."),
+    OEX00024("OEX00024", "You do not have permission to manage group members. Required role: OWNER or MANAGER."),
+    OEX00025("OEX00025", "This user is already a member of a group."),
+    OEX00026("OEX00026", "Cannot assign the OWNER role when adding a new member."),
+    OEX00027("OEX00027", "Group member not found with the provided ID."),
     OEX00029("OEX00029", "You already belong to a group. A user can only have one group."),
     OEX00042("OEX00042", "Invalid email or password.");
 
