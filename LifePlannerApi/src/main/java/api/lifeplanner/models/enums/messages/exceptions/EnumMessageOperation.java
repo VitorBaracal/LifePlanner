@@ -21,6 +21,7 @@ public enum EnumMessageOperation {
     OEX00008("OEX00008", "Module-user relationship not found with the provided ID."),
     OEX00009("OEX00009", "All provided modules are already linked to this user."),
     OEX00010("OEX00010", "Tag not found with the provided ID."),
+    OEX00011("OEX00011", "A tag with this name already exists for this user and module context."),
     OEX00013("OEX00013", "A group with this name already exists."),
     OEX00020("OEX00020", "Group not found with the provided ID."),
     OEX00021("OEX00021", "You do not have permission to edit this group. Required role: OWNER."),
