@@ -17,5 +17,9 @@ public final class EnumTypeEndpoint {
     public static final String WEB_SERVICE_PUT_USER = ENDPOINT_PREFIX + "webServicePutUser";
     public static final String WEB_SERVICE_DELETE_USER = ENDPOINT_PREFIX + "webServiceDeleteUser";
 
+    public static final String WEB_SERVICE_GET_MODULE_USER = ENDPOINT_PREFIX + "webServiceGetModuleUser";
+    public static final String WEB_SERVICE_POST_MODULE_USER = ENDPOINT_PREFIX + "webServicePostModuleUser";
+    public static final String WEB_SERVICE_DELETE_MODULE_USER = ENDPOINT_PREFIX + "webServiceDeleteModuleUser";
+
     private EnumTypeEndpoint() { }
 }
