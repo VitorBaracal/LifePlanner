@@ -20,6 +20,7 @@ public enum EnumTypeField {
     PLAN("plan"),
     USER_ID("userId"),
     MODULE_ID("moduleId"),
+    MODULES_ID("modulesId"),
     CREATED_AT("createdAt"),
     CREATED_FROM("createdFrom"),
     CREATED_TO("createdTo"),
