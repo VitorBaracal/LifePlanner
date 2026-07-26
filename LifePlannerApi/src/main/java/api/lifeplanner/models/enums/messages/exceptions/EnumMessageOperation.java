@@ -28,6 +28,7 @@ public enum EnumMessageOperation {
     OEX00025("OEX00025", "This user is already a member of a group."),
     OEX00026("OEX00026", "Cannot assign the OWNER role when adding a new member."),
     OEX00027("OEX00027", "Group member not found with the provided ID."),
+    OEX00028("OEX00028", "Cannot modify or remove the group OWNER."),
     OEX00029("OEX00029", "You already belong to a group. A user can only have one group."),
     OEX00042("OEX00042", "Invalid email or password.");
 
