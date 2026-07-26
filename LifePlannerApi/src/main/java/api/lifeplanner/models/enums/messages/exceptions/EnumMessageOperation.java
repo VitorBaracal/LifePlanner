@@ -18,6 +18,7 @@ public enum EnumMessageOperation {
     OEX00005("OEX00005", "This cpf is already registered."),
     OEX00006("OEX00006", "This cnpj is already registered."),
     OEX00007("OEX00007", "Module not found with the provided ID: %s."),
+    OEX00008("OEX00008", "Module-user relationship not found with the provided ID."),
     OEX00009("OEX00009", "All provided modules are already linked to this user."),
     OEX00042("OEX00042", "Invalid email or password.");
 
