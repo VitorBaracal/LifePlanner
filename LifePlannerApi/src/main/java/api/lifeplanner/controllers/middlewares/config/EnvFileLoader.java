@@ -23,12 +23,14 @@ import java.util.stream.Collectors;
 public final class EnvFileLoader {
 
     /**
-     * Keys required in {@code .env} for PostgreSQL datasource configuration.
+     * Keys required in {@code .env} for PostgreSQL datasource and JWT configuration.
      */
     private static final List<String> REQUIRED_KEYS = List.of(
         "spring.datasource.url",
         "spring.datasource.username",
-        "spring.datasource.password"
+        "spring.datasource.password",
+        "jwt.secret",
+        "jwt.expiration-minutes"
     );
 
     private EnvFileLoader() { }

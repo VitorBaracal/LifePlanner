@@ -11,9 +11,15 @@ import java.util.Arrays;
 public enum EnumMessageFailure {
 
     FEX00000("FEX00000", "Internal server error."),
+    FEX00002("FEX00002", "Field 'Content-Type' not found on header."),
+    FEX00003("FEX00003", "Field 'Content-Type' not matches with 'application/json'."),
     FEX00004("FEX00004", "Request body is empty or JSON format is invalid."),
     FEX00005("FEX00005", "Environment file '.env' not found. Create LifePlannerApi/.env with datasource settings."),
     FEX00006("FEX00006", "Failed to read environment file '%s'."),
+    FEX00007("FEX00007", "Authorization header must use Bearer scheme."),
+    FEX00008("FEX00008", "Bearer token is missing or empty."),
+    FEX00009("FEX00009", "Token is invalid or expired."),
+    FEX00010("FEX00010", "Authentication not provided. Send Authorization Bearer token or header 'api'."),
     FEX00020("FEX00020", "Field '%s' must not be empty."),
     FEX00021("FEX00021", "Field '%s' must have a maximum size of '%d'."),
     FEX00022("FEX00022", "Field '%s' must be '%s'."),
