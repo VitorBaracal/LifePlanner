@@ -18,6 +18,8 @@ public enum EnumTypeField {
     STATUS("status"),
     ROLE("role"),
     PLAN("plan"),
+    USER_ID("userId"),
+    MODULE_ID("moduleId"),
     CREATED_AT("createdAt"),
     CREATED_FROM("createdFrom"),
     CREATED_TO("createdTo"),
