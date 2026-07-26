@@ -12,6 +12,8 @@ public enum EnumMessageFailure {
 
     FEX00000("FEX00000", "Internal server error."),
     FEX00004("FEX00004", "Request body is empty or JSON format is invalid."),
+    FEX00005("FEX00005", "Environment file '.env' not found. Create LifePlannerApi/.env with datasource settings."),
+    FEX00006("FEX00006", "Failed to read environment file '%s'."),
     FEX00020("FEX00020", "Field '%s' must not be empty."),
     FEX00021("FEX00021", "Field '%s' must have a maximum size of '%d'."),
     FEX00022("FEX00022", "Field '%s' must be '%s'."),
