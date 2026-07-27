@@ -9,9 +9,13 @@ import api.lifeplanner.services.sys.tag.webServiceGetTag.structures.ResponseGetT
 import api.lifeplanner.services.sys.tag.webServicePostTag.handler.HandlerPostTag;
 import api.lifeplanner.services.sys.tag.webServicePostTag.structures.RequestPostTag;
 import api.lifeplanner.services.sys.tag.webServicePostTag.structures.ResponsePostTag;
+import api.lifeplanner.services.sys.tag.webServicePutTag.handler.HandlerPutTag;
+import api.lifeplanner.services.sys.tag.webServicePutTag.structures.RequestPutTag;
+import api.lifeplanner.services.sys.tag.webServicePutTag.structures.ResponsePutTag;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,10 +33,12 @@ public class TagController {
 
     private final HandlerGetTag handlerGetTag;
     private final HandlerPostTag handlerPostTag;
+    private final HandlerPutTag handlerPutTag;
 
-    public TagController(HandlerGetTag handlerGetTag, HandlerPostTag handlerPostTag) {
+    public TagController(HandlerGetTag handlerGetTag, HandlerPostTag handlerPostTag, HandlerPutTag handlerPutTag) {
         this.handlerGetTag = handlerGetTag;
         this.handlerPostTag = handlerPostTag;
+        this.handlerPutTag = handlerPutTag;
     }
 
     /**
@@ -63,6 +69,20 @@ public class TagController {
     ) {
         request.validate();
         ResponsePostTag response = handlerPostTag.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Put Tag
+     */
+
+    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_TAG)
+    public BaseResponse<List<ResponsePutTag>> putTag(
+        @RequestBody(required = true) RequestPutTag request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePutTag response = handlerPutTag.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
