@@ -38,6 +38,7 @@ public final class EnumTypeEndpoint {
     public static final String WEB_SERVICE_DELETE_TAG = ENDPOINT_PREFIX + "webServiceDeleteTag";
 
     public static final String WEB_SERVICE_GET_SPRINT = ENDPOINT_PREFIX + "webServiceGetSprint";
+    public static final String WEB_SERVICE_POST_SPRINT = ENDPOINT_PREFIX + "webServicePostSprint";
 
     private EnumTypeEndpoint() { }
 }

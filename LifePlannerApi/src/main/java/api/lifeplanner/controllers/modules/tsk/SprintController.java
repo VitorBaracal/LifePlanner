@@ -6,8 +6,12 @@ import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.handler.HandlerGetSprint;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.RequestGetSprint;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.ResponseGetSprint;
+import api.lifeplanner.services.tsk.sprint.webServicePostSprint.handler.HandlerPostSprint;
+import api.lifeplanner.services.tsk.sprint.webServicePostSprint.structures.RequestPostSprint;
+import api.lifeplanner.services.tsk.sprint.webServicePostSprint.structures.ResponsePostSprint;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,9 +28,11 @@ import java.util.List;
 public class SprintController {
 
     private final HandlerGetSprint handlerGetSprint;
+    private final HandlerPostSprint handlerPostSprint;
 
-    public SprintController(HandlerGetSprint handlerGetSprint) {
+    public SprintController(HandlerGetSprint handlerGetSprint, HandlerPostSprint handlerPostSprint) {
         this.handlerGetSprint = handlerGetSprint;
+        this.handlerPostSprint = handlerPostSprint;
     }
 
     /**
@@ -44,5 +50,19 @@ public class SprintController {
         request.validate();
         Page<ResponseGetSprint> response = handlerGetSprint.execute(request, currentUser);
         return BaseResponse.successPage(response);
+    }
+
+    /**
+     * Web Service Post Sprint
+     */
+
+    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_SPRINT)
+    public BaseResponse<List<ResponsePostSprint>> postSprint(
+        @RequestBody(required = true) RequestPostSprint request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePostSprint response = handlerPostSprint.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
     }
 }
