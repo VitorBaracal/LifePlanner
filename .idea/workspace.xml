@@ -5,10 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ffa555d8-4ee3-4852-b6c8-6d32fe454a9e" name="Changes" comment="Initial Commit">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/LifePlannerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/LifePlannerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/security/EffectiveUserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/security/EffectiveUserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/SprintController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/SprintController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/enums/api/EnumTypeEndpoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/enums/api/EnumTypeEndpoint.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/enums/messages/exceptions/EnumMessageOperation.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/enums/messages/exceptions/EnumMessageOperation.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -92,7 +92,7 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "Spring Boot.LifePlannerApplication.executor": "Run",
-    "git-widget-placeholder": "Production",
+    "git-widget-placeholder": "Feature/TaskManager/Sprint",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Vitor/Documents/LifePlanner/LifePlannerApi/src/main/java/api/lifeplanner/Models/Structures/WebServices/Sys",
     "node.js.detected.package.eslint": "true",

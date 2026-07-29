@@ -22,6 +22,7 @@ public enum EnumMessageOperation {
     OEX00009("OEX00009", "All provided modules are already linked to this user."),
     OEX00010("OEX00010", "Tag not found with the provided ID."),
     OEX00011("OEX00011", "A tag with this name already exists for this user and module context."),
+    OEX00012("OEX00012", "Sprint not found with the provided ID."),
     OEX00013("OEX00013", "A group with this name already exists."),
     OEX00014("OEX00014", "Due date must be a valid ISO-8601 timestamp and must be in the future."),
     OEX00015("OEX00015", "Start date must be a valid ISO-8601 timestamp and must be in the future."),
