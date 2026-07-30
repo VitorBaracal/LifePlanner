@@ -28,6 +28,8 @@ public enum EnumTypeField {
     START_DATE("startDate"),
     DUE_DATE("dueDate"),
     COMPLETED_AT("completedAt"),
+    TITLE("title"),
+    SPRINT_ID("sprintId"),
     ENDPOINT("endpoint"),
     METHOD("method"),
     STATUS_CODE("statusCode"),
