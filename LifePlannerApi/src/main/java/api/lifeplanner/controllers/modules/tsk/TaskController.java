@@ -3,6 +3,9 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.services.tsk.task.webServiceDeleteTask.handler.HandlerDeleteTask;
+import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.RequestDeleteTask;
+import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.ResponseDeleteTask;
 import api.lifeplanner.services.tsk.task.webServiceGetTask.handler.HandlerGetTask;
 import api.lifeplanner.services.tsk.task.webServiceGetTask.structures.RequestGetTask;
 import api.lifeplanner.services.tsk.task.webServiceGetTask.structures.ResponseGetTask;
@@ -13,6 +16,7 @@ import api.lifeplanner.services.tsk.task.webServicePutTask.handler.HandlerPutTas
 import api.lifeplanner.services.tsk.task.webServicePutTask.structures.RequestPutTask;
 import api.lifeplanner.services.tsk.task.webServicePutTask.structures.ResponsePutTask;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -34,15 +38,18 @@ public class TaskController {
     private final HandlerGetTask handlerGetTask;
     private final HandlerPostTask handlerPostTask;
     private final HandlerPutTask handlerPutTask;
+    private final HandlerDeleteTask handlerDeleteTask;
 
     public TaskController(
         HandlerGetTask handlerGetTask,
         HandlerPostTask handlerPostTask,
-        HandlerPutTask handlerPutTask
+        HandlerPutTask handlerPutTask,
+        HandlerDeleteTask handlerDeleteTask
     ) {
         this.handlerGetTask = handlerGetTask;
         this.handlerPostTask = handlerPostTask;
         this.handlerPutTask = handlerPutTask;
+        this.handlerDeleteTask = handlerDeleteTask;
     }
 
     /**
@@ -87,6 +94,20 @@ public class TaskController {
     ) {
         request.validate();
         ResponsePutTask response = handlerPutTask.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Delete Task
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TASK)
+    public BaseResponse<List<ResponseDeleteTask>> deleteTask(
+        @RequestBody(required = true) RequestDeleteTask request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseDeleteTask response = handlerDeleteTask.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
