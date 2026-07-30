@@ -1,7 +1,12 @@
 package api.lifeplanner.models.utils.shared;
 
+import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.models.enums.modules.sys.EnumTypeRegex;
+import api.lifeplanner.models.exceptions.types.OperationException;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.regex.Pattern;
 
 /**
@@ -21,6 +26,71 @@ public final class SystemUtils {
     private SystemUtils() { }
 
     /**
+     * Parsed optional {@code startDate} / {@code dueDate} after schedule validation (create or merge-update).
+     */
+    public record ScheduleDateTimes(LocalDateTime startDate, LocalDateTime dueDate) { }
+
+    /**
+     * Create flow: optional ISO {@code startIso} / {@code dueIso} from the request body.
+     * Each non-null string must be in the future; when both moments are non-null, {@code start <= due}.
+     *
+     * @throws OperationException OEX00015 / OEX00014 / OEX00016
+     */
+    public static ScheduleDateTimes requireValidScheduleForCreate(String startIso, String dueIso) {
+        LocalDateTime start = null;
+        LocalDateTime due = null;
+        if (startIso != null) {
+            if (!validateFutureStartDateTime(startIso)) {
+                throw new OperationException(EnumMessageOperation.OEX00015);
+            }
+            start = LocalDateTime.parse(startIso, DateTimeFormatter.ISO_DATE_TIME);
+        }
+        if (dueIso != null) {
+            if (!validateFutureDueDateTime(dueIso)) {
+                throw new OperationException(EnumMessageOperation.OEX00014);
+            }
+            due = LocalDateTime.parse(dueIso, DateTimeFormatter.ISO_DATE_TIME);
+        }
+        if (!validateStartDateNotAfterDueDate(start, due)) {
+            throw new OperationException(EnumMessageOperation.OEX00016);
+        }
+        return new ScheduleDateTimes(start, due);
+    }
+
+    /**
+     * Update flow: non-null request strings must be in the future; values are merged with current entity moments,
+     * then order is validated on the effective pair ({@code start <= due} when both non-null).
+     * Apply {@link ScheduleDateTimes#startDate()} / {@link ScheduleDateTimes#dueDate()} only for fields sent in the request.
+     *
+     * @throws OperationException OEX00015 / OEX00014 / OEX00016
+     */
+    public static ScheduleDateTimes requireValidScheduleForUpdate(
+        String startIso,
+        String dueIso,
+        LocalDateTime currentStart,
+        LocalDateTime currentDue
+    ) {
+        LocalDateTime effectiveStart = currentStart;
+        LocalDateTime effectiveDue = currentDue;
+        if (startIso != null) {
+            if (!validateFutureStartDateTime(startIso)) {
+                throw new OperationException(EnumMessageOperation.OEX00015);
+            }
+            effectiveStart = LocalDateTime.parse(startIso, DateTimeFormatter.ISO_DATE_TIME);
+        }
+        if (dueIso != null) {
+            if (!validateFutureDueDateTime(dueIso)) {
+                throw new OperationException(EnumMessageOperation.OEX00014);
+            }
+            effectiveDue = LocalDateTime.parse(dueIso, DateTimeFormatter.ISO_DATE_TIME);
+        }
+        if (!validateStartDateNotAfterDueDate(effectiveStart, effectiveDue)) {
+            throw new OperationException(EnumMessageOperation.OEX00016);
+        }
+        return new ScheduleDateTimes(effectiveStart, effectiveDue);
+    }
+
+    /**
      * Checks whether a timestamp follows the ISO-8601 format accepted by request validation.
      */
     public static boolean validateTimeStamp(String timestamp) {
@@ -32,6 +102,49 @@ public final class SystemUtils {
      */
     public static boolean validatePassword(String password) {
         return password != null && PASSWORD_PATTERN.matcher(password).matches();
+    }
+
+    /**
+     * Validates an ISO-8601 datetime string: must match {@link #validateTimeStamp(String)},
+     * parse successfully, and represent a moment strictly after {@link LocalDateTime#now()} (not elapsed).
+     */
+    public static boolean validateFutureIsoDateTime(String timeStamp) {
+        if (timeStamp == null || timeStamp.isBlank()) {
+            return false;
+        }
+        if (!validateTimeStamp(timeStamp)) {
+            return false;
+        }
+        try {
+            LocalDateTime parsed = LocalDateTime.parse(timeStamp, DateTimeFormatter.ISO_DATE_TIME);
+            return parsed.isAfter(LocalDateTime.now());
+        } catch (DateTimeParseException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Same as {@link #validateFutureIsoDateTime(String)}; kept for call sites that name the field {@code dueDate}.
+     */
+    public static boolean validateFutureDueDateTime(String timeStamp) {
+        return validateFutureIsoDateTime(timeStamp);
+    }
+
+    /**
+     * Same as {@link #validateFutureIsoDateTime(String)}; use for {@code startDate}.
+     */
+    public static boolean validateFutureStartDateTime(String timeStamp) {
+        return validateFutureIsoDateTime(timeStamp);
+    }
+
+    /**
+     * When both moments are non-null, start must not be after due ({@code start <= due}).
+     */
+    public static boolean validateStartDateNotAfterDueDate(LocalDateTime start, LocalDateTime due) {
+        if (start == null || due == null) {
+            return true;
+        }
+        return !start.isAfter(due);
     }
 
     /**
