@@ -44,6 +44,7 @@ public final class EnumTypeEndpoint {
 
     public static final String WEB_SERVICE_GET_TASK = ENDPOINT_PREFIX + "webServiceGetTask";
     public static final String WEB_SERVICE_POST_TASK = ENDPOINT_PREFIX + "webServicePostTask";
+    public static final String WEB_SERVICE_PUT_TASK = ENDPOINT_PREFIX + "webServicePutTask";
 
     private EnumTypeEndpoint() { }
 }

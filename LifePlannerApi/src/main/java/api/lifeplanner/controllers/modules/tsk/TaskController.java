@@ -9,9 +9,13 @@ import api.lifeplanner.services.tsk.task.webServiceGetTask.structures.ResponseGe
 import api.lifeplanner.services.tsk.task.webServicePostTask.handler.HandlerPostTask;
 import api.lifeplanner.services.tsk.task.webServicePostTask.structures.RequestPostTask;
 import api.lifeplanner.services.tsk.task.webServicePostTask.structures.ResponsePostTask;
+import api.lifeplanner.services.tsk.task.webServicePutTask.handler.HandlerPutTask;
+import api.lifeplanner.services.tsk.task.webServicePutTask.structures.RequestPutTask;
+import api.lifeplanner.services.tsk.task.webServicePutTask.structures.ResponsePutTask;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -29,10 +33,16 @@ public class TaskController {
 
     private final HandlerGetTask handlerGetTask;
     private final HandlerPostTask handlerPostTask;
+    private final HandlerPutTask handlerPutTask;
 
-    public TaskController(HandlerGetTask handlerGetTask, HandlerPostTask handlerPostTask) {
+    public TaskController(
+        HandlerGetTask handlerGetTask,
+        HandlerPostTask handlerPostTask,
+        HandlerPutTask handlerPutTask
+    ) {
         this.handlerGetTask = handlerGetTask;
         this.handlerPostTask = handlerPostTask;
+        this.handlerPutTask = handlerPutTask;
     }
 
     /**
@@ -63,6 +73,20 @@ public class TaskController {
     ) {
         request.validate();
         ResponsePostTask response = handlerPostTask.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Put Task
+     */
+
+    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_TASK)
+    public BaseResponse<List<ResponsePutTask>> putTask(
+        @RequestBody(required = true) RequestPutTask request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePutTask response = handlerPutTask.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }

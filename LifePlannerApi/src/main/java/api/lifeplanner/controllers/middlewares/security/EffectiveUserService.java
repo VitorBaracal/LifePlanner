@@ -3,6 +3,7 @@ package api.lifeplanner.controllers.middlewares.security;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
+import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
@@ -68,6 +69,18 @@ public class EffectiveUserService {
         }
         if (!sprint.getUser().getId().equals(caller.getId())) {
             throw new OperationException(EnumMessageOperation.OEX00012);
+        }
+    }
+
+    /**
+     * Ensures the caller may modify or delete the task: ADMIN unrestricted; USER only when {@code task.user} matches {@code caller}.
+     */
+    public void assertTaskAccess(User caller, Task task) {
+        if (caller.getRole() == EnumUserRole.ADMIN) {
+            return;
+        }
+        if (!task.getUser().getId().equals(caller.getId())) {
+            throw new OperationException(EnumMessageOperation.OEX00035);
         }
     }
 }
