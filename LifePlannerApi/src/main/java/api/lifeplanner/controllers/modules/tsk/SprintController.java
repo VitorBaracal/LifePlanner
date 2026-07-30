@@ -3,6 +3,9 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.handler.HandlerDeleteSprint;
+import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.structures.RequestDeleteSprint;
+import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.structures.ResponseDeleteSprint;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.handler.HandlerGetSprint;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.RequestGetSprint;
 import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.ResponseGetSprint;
@@ -13,6 +16,7 @@ import api.lifeplanner.services.tsk.sprint.webServicePutSprint.handler.HandlerPu
 import api.lifeplanner.services.tsk.sprint.webServicePutSprint.structures.RequestPutSprint;
 import api.lifeplanner.services.tsk.sprint.webServicePutSprint.structures.ResponsePutSprint;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -34,15 +38,18 @@ public class SprintController {
     private final HandlerGetSprint handlerGetSprint;
     private final HandlerPostSprint handlerPostSprint;
     private final HandlerPutSprint handlerPutSprint;
+    private final HandlerDeleteSprint handlerDeleteSprint;
 
     public SprintController(
         HandlerGetSprint handlerGetSprint,
         HandlerPostSprint handlerPostSprint,
-        HandlerPutSprint handlerPutSprint
+        HandlerPutSprint handlerPutSprint,
+        HandlerDeleteSprint handlerDeleteSprint
     ) {
         this.handlerGetSprint = handlerGetSprint;
         this.handlerPostSprint = handlerPostSprint;
         this.handlerPutSprint = handlerPutSprint;
+        this.handlerDeleteSprint = handlerDeleteSprint;
     }
 
     /**
@@ -87,6 +94,20 @@ public class SprintController {
     ) {
         request.validate();
         ResponsePutSprint response = handlerPutSprint.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Delete Sprint
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_SPRINT)
+    public BaseResponse<List<ResponseDeleteSprint>> deleteSprint(
+        @RequestBody(required = true) RequestDeleteSprint request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseDeleteSprint response = handlerDeleteSprint.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
