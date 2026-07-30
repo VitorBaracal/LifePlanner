@@ -37,6 +37,9 @@ public enum EnumMessageOperation {
     OEX00027("OEX00027", "Group member not found with the provided ID."),
     OEX00028("OEX00028", "Cannot modify or remove the group OWNER."),
     OEX00029("OEX00029", "You already belong to a group. A user can only have one group."),
+    OEX00031("OEX00031", "The sprint does not belong to the selected user."),
+    OEX00032("OEX00032", "A task with this title already exists in this sprint."),
+    OEX00033("OEX00033", "Cannot create or update tasks in a sprint that is already finished."),
     OEX00042("OEX00042", "Invalid email or password.");
 
     private final String code;
