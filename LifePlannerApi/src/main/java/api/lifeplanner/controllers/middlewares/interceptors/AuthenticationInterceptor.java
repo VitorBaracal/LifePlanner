@@ -6,6 +6,7 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.models.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.models.exceptions.types.FailureException;
 import api.lifeplanner.models.exceptions.types.OperationException;
@@ -74,6 +75,9 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
     private static void assertJsonContentType(HttpServletRequest request) {
         String contentType = request.getHeader("Content-Type");
         if (contentType == null || contentType.isBlank()) {
+            if (EnumHttpMethod.GET.name().equalsIgnoreCase(request.getMethod())) {
+                return;
+            }
             throw new FailureException(EnumMessageFailure.FEX00002);
         }
         if (!contentType.toLowerCase().contains(APPLICATION_JSON)) {
