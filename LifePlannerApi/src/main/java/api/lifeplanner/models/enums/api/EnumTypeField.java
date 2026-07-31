@@ -30,6 +30,8 @@ public enum EnumTypeField {
     COMPLETED_AT("completedAt"),
     TITLE("title"),
     SPRINT_ID("sprintId"),
+    TASK_ID("taskId"),
+    TAG_ID("tagId"),
     ENDPOINT("endpoint"),
     METHOD("method"),
     STATUS_CODE("statusCode"),
