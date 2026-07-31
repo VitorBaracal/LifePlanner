@@ -1,5 +1,6 @@
 package api.lifeplanner.models.entities.modules.sys;
 
+import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.models.enums.modules.sys.EnumLogStatus;
 import jakarta.persistence.*;
@@ -43,8 +44,9 @@ public class Log {
     @Column(name = "related_id")
     private Long relatedId;
 
-    @Column(name = "user_id")
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Column(name = "apikey_prefix", length = 20)
     private String apikeyPrefix;
@@ -121,12 +123,12 @@ public class Log {
         this.relatedId = relatedId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public User getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getApikeyPrefix() {

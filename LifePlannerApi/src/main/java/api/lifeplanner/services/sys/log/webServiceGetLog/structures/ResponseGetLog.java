@@ -40,7 +40,7 @@ public class ResponseGetLog {
         this.status = log.getStatus().toString();
         this.durationMs = log.getDurationMs();
         this.relatedId = log.getRelatedId();
-        this.userId = log.getUserId();
+        this.userId = log.getUser() != null ? log.getUser().getId() : null;
         this.apikeyPrefix = log.getApikeyPrefix();
         this.ip = log.getIpAddress();
         this.errorCode = log.getErrorCode();
