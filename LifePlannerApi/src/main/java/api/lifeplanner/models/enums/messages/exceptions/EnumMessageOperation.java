@@ -41,6 +41,8 @@ public enum EnumMessageOperation {
     OEX00032("OEX00032", "A task with this title already exists in this sprint."),
     OEX00033("OEX00033", "Cannot create or update tasks in a sprint that is already finished."),
     OEX00035("OEX00035", "Task not found with the provided ID."),
+    OEX00040("OEX00040", "This tag is already linked to the task."),
+    OEX00041("OEX00041", "Tag does not belong to the same user as the task."),
     OEX00042("OEX00042", "Invalid email or password.");
 
     private final String code;
