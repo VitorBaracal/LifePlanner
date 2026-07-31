@@ -48,6 +48,7 @@ public enum EnumMessageOperation {
     OEX00040("OEX00040", "This tag is already linked to the task."),
     OEX00041("OEX00041", "Tag does not belong to the same user as the task."),
     OEX00042("OEX00042", "Invalid email or password."),
+    OEX00043("OEX00043", "Task dependency not found with the provided ID."),
     OEX00044("OEX00044", "A dependency already exists for this origin, target, and type."),
     OEX00045("OEX00045", "Task already has a parent (CHILDREN dependency)."),
     OEX00046("OEX00046", "Invalid dependency: cycle or self-reference detected."),

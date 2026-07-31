@@ -3,6 +3,9 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.handler.HandlerDeleteTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.RequestDeleteTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.ResponseDeleteTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.handler.HandlerGetTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.RequestGetTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.ResponseGetTaskDependency;
@@ -10,6 +13,7 @@ import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.
 import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.RequestPostTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.ResponsePostTaskDependency;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -29,13 +33,16 @@ public class TaskDependencyController {
 
     private final HandlerGetTaskDependency handlerGetTaskDependency;
     private final HandlerPostTaskDependency handlerPostTaskDependency;
+    private final HandlerDeleteTaskDependency handlerDeleteTaskDependency;
 
     public TaskDependencyController(
         HandlerGetTaskDependency handlerGetTaskDependency,
-        HandlerPostTaskDependency handlerPostTaskDependency
+        HandlerPostTaskDependency handlerPostTaskDependency,
+        HandlerDeleteTaskDependency handlerDeleteTaskDependency
     ) {
         this.handlerGetTaskDependency = handlerGetTaskDependency;
         this.handlerPostTaskDependency = handlerPostTaskDependency;
+        this.handlerDeleteTaskDependency = handlerDeleteTaskDependency;
     }
 
     /**
@@ -66,6 +73,20 @@ public class TaskDependencyController {
     ) {
         request.validate();
         ResponsePostTaskDependency response = handlerPostTaskDependency.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Delete Task Dependency
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TASK_DEPENDENCY)
+    public BaseResponse<List<ResponseDeleteTaskDependency>> deleteTaskDependency(
+        @RequestBody(required = true) RequestDeleteTaskDependency request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseDeleteTaskDependency response = handlerDeleteTaskDependency.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }

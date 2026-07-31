@@ -52,6 +52,7 @@ public final class EnumTypeEndpoint {
 
     public static final String WEB_SERVICE_GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceGetTaskDependency";
     public static final String WEB_SERVICE_POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServicePostTaskDependency";
+    public static final String WEB_SERVICE_DELETE_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceDeleteTaskDependency";
 
     private EnumTypeEndpoint() { }
 }
