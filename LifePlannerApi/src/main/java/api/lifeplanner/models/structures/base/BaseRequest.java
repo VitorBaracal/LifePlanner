@@ -27,6 +27,10 @@ public abstract class BaseRequest {
         return pagination;
     }
 
+    public void setPagination(PaginationRequest pagination) {
+        this.pagination = pagination != null ? pagination : new PaginationRequest();
+    }
+
     public void validate() {
 
         for (Field field : collectDeclaredFieldsWithHierarchy()) {
