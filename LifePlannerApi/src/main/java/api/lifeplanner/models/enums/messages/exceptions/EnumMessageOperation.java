@@ -40,11 +40,18 @@ public enum EnumMessageOperation {
     OEX00031("OEX00031", "The sprint does not belong to the selected user."),
     OEX00032("OEX00032", "A task with this title already exists in this sprint."),
     OEX00033("OEX00033", "Cannot create or update tasks in a sprint that is already finished."),
+    OEX00034("OEX00034", "Cannot attach a task to a parent task that is already finished."),
     OEX00035("OEX00035", "Task not found with the provided ID."),
+    OEX00037("OEX00037", "Cannot finish task while child tasks in the subtree are still pending or in progress."),
+    OEX00038("OEX00038", "Cannot modify task while a parent task is already finished."),
     OEX00039("OEX00039", "Task-tag relationship not found with the provided ID."),
     OEX00040("OEX00040", "This tag is already linked to the task."),
     OEX00041("OEX00041", "Tag does not belong to the same user as the task."),
-    OEX00042("OEX00042", "Invalid email or password.");
+    OEX00042("OEX00042", "Invalid email or password."),
+    OEX00044("OEX00044", "A dependency already exists for this origin, target, and type."),
+    OEX00045("OEX00045", "Task already has a parent (CHILDREN dependency)."),
+    OEX00046("OEX00046", "Invalid dependency: cycle or self-reference detected."),
+    OEX00049("OEX00049", "Origin and target tasks must belong to the same sprint and user.");
 
     private final String code;
     private final String template;

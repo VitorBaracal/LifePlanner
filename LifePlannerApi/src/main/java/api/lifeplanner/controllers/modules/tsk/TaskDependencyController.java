@@ -6,8 +6,12 @@ import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.handler.HandlerGetTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.RequestGetTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.ResponseGetTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.handler.HandlerPostTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.RequestPostTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.ResponsePostTaskDependency;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,9 +28,14 @@ import java.util.List;
 public class TaskDependencyController {
 
     private final HandlerGetTaskDependency handlerGetTaskDependency;
+    private final HandlerPostTaskDependency handlerPostTaskDependency;
 
-    public TaskDependencyController(HandlerGetTaskDependency handlerGetTaskDependency) {
+    public TaskDependencyController(
+        HandlerGetTaskDependency handlerGetTaskDependency,
+        HandlerPostTaskDependency handlerPostTaskDependency
+    ) {
         this.handlerGetTaskDependency = handlerGetTaskDependency;
+        this.handlerPostTaskDependency = handlerPostTaskDependency;
     }
 
     /**
@@ -44,5 +53,19 @@ public class TaskDependencyController {
         request.validate();
         Page<ResponseGetTaskDependency> response = handlerGetTaskDependency.execute(request, currentUser);
         return BaseResponse.successPage(response);
+    }
+
+    /**
+     * Web Service Post Task Dependency
+     */
+
+    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_TASK_DEPENDENCY)
+    public BaseResponse<List<ResponsePostTaskDependency>> postTaskDependency(
+        @RequestBody(required = true) RequestPostTaskDependency request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePostTaskDependency response = handlerPostTaskDependency.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
     }
 }
