@@ -52,7 +52,7 @@ public interface LogDao extends JpaRepository<Log, Long>, JpaSpecificationExecut
     }
 
     static Specification<Log> selectWhereUserId(Long userId) {
-        return (root, query, cb) -> cb.equal(root.get("userId"), userId);
+        return (root, query, cb) -> cb.equal(root.get("user").get("id"), userId);
     }
 
     static Specification<Log> selectWhereIpAddress(String ipAddress) {

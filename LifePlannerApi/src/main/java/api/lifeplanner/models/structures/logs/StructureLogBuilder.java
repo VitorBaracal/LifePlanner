@@ -108,7 +108,7 @@ public final class StructureLogBuilder {
         Object userObj = request.getAttribute("user");
 
         if (userObj instanceof User user) {
-            log.setUserId(user.getId());
+            log.setUser(user);
 
             if (user.getApiKey() != null && user.getApiKey().length() >= 8) {
                 log.setApikeyPrefix(user.getApiKey().substring(0, 8));
