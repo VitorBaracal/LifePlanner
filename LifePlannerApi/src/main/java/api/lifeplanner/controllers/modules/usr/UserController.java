@@ -15,8 +15,10 @@ import api.lifeplanner.services.usr.user.webServiceDeleteUser.structures.Respons
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -45,10 +47,13 @@ public class UserController {
      */
 
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_USER)
-    public BaseResponse<List<ResponseGetUser>> getUser(@RequestBody(required = false) RequestGetUser request) {
+    public BaseResponse<List<ResponseGetUser>> getUser(
+        @RequestBody(required = false) RequestGetUser request,
+        HttpServletRequest httpRequest
+    ) {
 
         if (request == null) {
-            request = new RequestGetUser();
+            request = RequestQueryBinder.fromQuery(RequestGetUser.class, httpRequest);
         }
 
         request.validate();
