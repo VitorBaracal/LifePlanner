@@ -1,19 +1,21 @@
 package api.lifeplanner.services.tsk.task.webServiceGetTask.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.Task;
+import api.lifeplanner.services.tsk.task.webServiceGetTask.items.ResponseGetTaskTagItem;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * Created at: 05/05/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: HTTP response DTO for GET Task (Tsk). Projected field set for a single Task row.
+ * Description: HTTP response DTO for GET Task (Tsk). Projected field set for a single Task row, including linked tags.
  */
 
-@JsonPropertyOrder({ "id", "userId", "groupId", "sprintId", "title", "description", "status", "priority", "startDate", "dueDate", "completedAt", "createdAt", "updatedAt" })
+@JsonPropertyOrder({ "id", "userId", "groupId", "sprintId", "title", "description", "status", "priority", "startDate", "dueDate", "completedAt", "tags", "createdAt", "updatedAt" })
 public class ResponseGetTask {
 
     private final Long id;
@@ -27,10 +29,11 @@ public class ResponseGetTask {
     private final LocalDateTime startDate;
     private final LocalDateTime dueDate;
     private final LocalDateTime completedAt;
+    private final List<ResponseGetTaskTagItem> tags;
     private final LocalDateTime createdAt;
     private final LocalDateTime updatedAt;
 
-    public ResponseGetTask(Task task) {
+    public ResponseGetTask(Task task, List<ResponseGetTaskTagItem> tags) {
         this.id = task.getId();
         this.userId = task.getUser().getId();
         this.groupId = task.getGroup() != null ? task.getGroup().getId() : null;
@@ -42,6 +45,7 @@ public class ResponseGetTask {
         this.startDate = task.getStartDate();
         this.dueDate = task.getDueDate();
         this.completedAt = task.getCompletedAt();
+        this.tags = tags;
         this.createdAt = task.getCreatedAt();
         this.updatedAt = task.getUpdatedAt();
     }
@@ -88,6 +92,10 @@ public class ResponseGetTask {
 
     public LocalDateTime getCompletedAt() {
         return completedAt;
+    }
+
+    public List<ResponseGetTaskTagItem> getTags() {
+        return tags;
     }
 
     public LocalDateTime getCreatedAt() {
