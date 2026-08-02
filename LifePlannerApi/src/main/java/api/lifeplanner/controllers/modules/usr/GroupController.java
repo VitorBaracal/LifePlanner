@@ -3,6 +3,7 @@ package api.lifeplanner.controllers.modules.usr;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.handler.HandlerDeleteGroup;
 import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.structures.RequestDeleteGroup;
 import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.structures.ResponseDeleteGroup;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -59,11 +61,10 @@ public class GroupController {
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_GROUP)
     public BaseResponse<List<ResponseGetGroup>> getGroup(
         @RequestBody(required = false) RequestGetGroup request,
+        HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = new RequestGetGroup();
-        }
+        request = RequestQueryBinder.resolve(RequestGetGroup.class, httpRequest, request);
         request.validate();
         Page<ResponseGetGroup> response = handlerGetGroup.execute(request, currentUser);
         return BaseResponse.successPage(response);

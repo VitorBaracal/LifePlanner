@@ -3,6 +3,7 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.handler.HandlerDeleteTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.RequestDeleteTaskDependency;
 import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.ResponseDeleteTaskDependency;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -52,11 +54,10 @@ public class TaskDependencyController {
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TASK_DEPENDENCY)
     public BaseResponse<List<ResponseGetTaskDependency>> getTaskDependency(
         @RequestBody(required = false) RequestGetTaskDependency request,
+        HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = new RequestGetTaskDependency();
-        }
+        request = RequestQueryBinder.resolve(RequestGetTaskDependency.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTaskDependency> response = handlerGetTaskDependency.execute(request, currentUser);
         return BaseResponse.successPage(response);

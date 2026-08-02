@@ -27,6 +27,10 @@ public class PaginationRequest {
         return currentPage;
     }
 
+    public void setCurrentPage(Integer currentPage) {
+        this.currentPage = currentPage;
+    }
+
     public PageRequest toPageable(Sort sort) {
         return PageRequest.of(getCurrentPage() - 1, getRecordsPerPage(), sort);
     }
@@ -38,5 +42,9 @@ public class PaginationRequest {
             return MAX_RECORDS;
         }
         return recordsPerPage;
+    }
+
+    public void setRecordsPerPage(Integer recordsPerPage) {
+        this.recordsPerPage = recordsPerPage;
     }
 }

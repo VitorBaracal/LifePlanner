@@ -3,6 +3,7 @@ package api.lifeplanner.controllers.modules.sys;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.sys.tag.webServiceDeleteTag.handler.HandlerDeleteTag;
 import api.lifeplanner.services.sys.tag.webServiceDeleteTag.structures.RequestDeleteTag;
 import api.lifeplanner.services.sys.tag.webServiceDeleteTag.structures.ResponseDeleteTag;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -59,11 +61,10 @@ public class TagController {
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TAG)
     public BaseResponse<List<ResponseGetTag>> getTag(
         @RequestBody(required = false) RequestGetTag request,
+        HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = new RequestGetTag();
-        }
+        request = RequestQueryBinder.resolve(RequestGetTag.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTag> response = handlerGetTag.execute(request, currentUser);
         return BaseResponse.successPage(response);

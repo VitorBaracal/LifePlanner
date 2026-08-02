@@ -3,6 +3,7 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.tsk.task.webServiceDeleteTask.handler.HandlerDeleteTask;
 import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.RequestDeleteTask;
 import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.ResponseDeleteTask;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -59,11 +61,10 @@ public class TaskController {
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TASK)
     public BaseResponse<List<ResponseGetTask>> getTask(
         @RequestBody(required = false) RequestGetTask request,
+        HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = new RequestGetTask();
-        }
+        request = RequestQueryBinder.resolve(RequestGetTask.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTask> response = handlerGetTask.execute(request, currentUser);
         return BaseResponse.successPage(response);

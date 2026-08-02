@@ -2,6 +2,7 @@ package api.lifeplanner.controllers.modules.usr;
 
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.handler.HandlerDeleteModuleUser;
 import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.structures.RequestDeleteModuleUser;
 import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.structures.ResponseDeleteModuleUser;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 
 /**
@@ -48,12 +50,12 @@ public class ModuleUserController {
      */
 
     @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_MODULE_USER)
-    public BaseResponse<List<ResponseGetModuleUser>> getModuleUser(@RequestBody(required = false) RequestGetModuleUser request) {
+    public BaseResponse<List<ResponseGetModuleUser>> getModuleUser(
+        @RequestBody(required = false) RequestGetModuleUser request,
+        HttpServletRequest httpRequest
+    ) {
 
-        if (request == null) {
-            request = new RequestGetModuleUser();
-        }
-
+        request = RequestQueryBinder.resolve(RequestGetModuleUser.class, httpRequest, request);
         request.validate();
         Page<ResponseGetModuleUser> response = handlerGetModuleUser.execute(request);
         return BaseResponse.successPage(response);
