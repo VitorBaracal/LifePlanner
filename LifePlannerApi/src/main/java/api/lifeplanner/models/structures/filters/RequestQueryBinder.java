@@ -9,12 +9,15 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Created at: 31/07/2026
  * Author: Vitor Guimarães TI
- * Description: Binds flat query-string parameters into GET list request DTOs when no JSON body is present.
+ * Description: Resolves GET list request DTOs from JSON body or flat query-string parameters (not both).
  */
 
 public final class RequestQueryBinder {
@@ -25,6 +28,22 @@ public final class RequestQueryBinder {
 
     private RequestQueryBinder() { }
 
+    /**
+     * Uses the JSON body when present, otherwise binds filters/pagination from the query string.
+     * Throws if both body and filter/pagination query params are present ({@code structure} is ignored).
+     */
+    public static <T extends BaseRequest> T resolve(Class<T> type, HttpServletRequest httpRequest, T body) {
+        boolean hasQueryFilters = hasFilterOrPaginationParams(type, httpRequest);
+
+        if (body != null && hasQueryFilters) {
+            throw new FailureException(EnumMessageFailure.FEX00027);
+        }
+        if (body == null) {
+            return fromQuery(type, httpRequest);
+        }
+        return body;
+    }
+
     public static <T extends BaseRequest> T fromQuery(Class<T> type, HttpServletRequest request) {
         try {
             T dto = type.getDeclaredConstructor().newInstance();
@@ -34,6 +53,33 @@ public final class RequestQueryBinder {
         } catch (ReflectiveOperationException e) {
             throw new FailureException(EnumMessageFailure.FEX00000);
         }
+    }
+
+    private static boolean hasFilterOrPaginationParams(Class<? extends BaseRequest> type, HttpServletRequest request) {
+        Set<String> allowedFilterParams = collectFilterParamNames(type);
+
+        Enumeration<String> parameterNames = request.getParameterNames();
+        while (parameterNames.hasMoreElements()) {
+            String paramName = parameterNames.nextElement();
+            if (STRUCTURE_PARAM.equals(paramName)) {
+                continue;
+            }
+            if (CURRENT_PAGE_PARAM.equals(paramName) || RECORDS_PER_PAGE_PARAM.equals(paramName)) {
+                return true;
+            }
+            if (allowedFilterParams.contains(paramName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static Set<String> collectFilterParamNames(Class<? extends BaseRequest> type) {
+        Set<String> names = new HashSet<>();
+        for (Field field : collectAnnotatedFields(type)) {
+            names.add(field.getAnnotation(BaseFieldAnnotation.class).fieldName().getValue());
+        }
+        return names;
     }
 
     private static void applyAnnotatedFields(BaseRequest dto, HttpServletRequest request)

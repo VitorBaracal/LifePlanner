@@ -64,9 +64,7 @@ public class SprintController {
         HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetSprint.class, httpRequest);
-        }
+        request = RequestQueryBinder.resolve(RequestGetSprint.class, httpRequest, request);
         request.validate();
         Page<ResponseGetSprint> response = handlerGetSprint.execute(request, currentUser);
         return BaseResponse.successPage(response);

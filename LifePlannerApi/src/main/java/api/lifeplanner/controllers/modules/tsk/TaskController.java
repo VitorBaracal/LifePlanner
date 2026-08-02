@@ -64,9 +64,7 @@ public class TaskController {
         HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetTask.class, httpRequest);
-        }
+        request = RequestQueryBinder.resolve(RequestGetTask.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTask> response = handlerGetTask.execute(request, currentUser);
         return BaseResponse.successPage(response);

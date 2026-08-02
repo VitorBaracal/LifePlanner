@@ -64,9 +64,7 @@ public class TagController {
         HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetTag.class, httpRequest);
-        }
+        request = RequestQueryBinder.resolve(RequestGetTag.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTag> response = handlerGetTag.execute(request, currentUser);
         return BaseResponse.successPage(response);

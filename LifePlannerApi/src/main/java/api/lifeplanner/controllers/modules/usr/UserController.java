@@ -52,10 +52,7 @@ public class UserController {
         HttpServletRequest httpRequest
     ) {
 
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetUser.class, httpRequest);
-        }
-
+        request = RequestQueryBinder.resolve(RequestGetUser.class, httpRequest, request);
         request.validate();
         Page<ResponseGetUser> response = handlerGetUser.execute(request);
         return BaseResponse.successPage(response);

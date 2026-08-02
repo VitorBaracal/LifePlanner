@@ -55,10 +55,7 @@ public class ModuleUserController {
         HttpServletRequest httpRequest
     ) {
 
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetModuleUser.class, httpRequest);
-        }
-
+        request = RequestQueryBinder.resolve(RequestGetModuleUser.class, httpRequest, request);
         request.validate();
         Page<ResponseGetModuleUser> response = handlerGetModuleUser.execute(request);
         return BaseResponse.successPage(response);

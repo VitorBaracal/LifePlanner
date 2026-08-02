@@ -57,9 +57,7 @@ public class TaskDependencyController {
         HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetTaskDependency.class, httpRequest);
-        }
+        request = RequestQueryBinder.resolve(RequestGetTaskDependency.class, httpRequest, request);
         request.validate();
         Page<ResponseGetTaskDependency> response = handlerGetTaskDependency.execute(request, currentUser);
         return BaseResponse.successPage(response);

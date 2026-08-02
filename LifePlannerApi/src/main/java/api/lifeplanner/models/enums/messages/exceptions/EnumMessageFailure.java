@@ -27,6 +27,7 @@ public enum EnumMessageFailure {
     FEX00024("FEX00024", "The date entered in the field '%s' does not exist."),
     FEX00025("FEX00025", "The field '%s' must contain one of: %s."),
     FEX00026("FEX00026", "Field '%s' must not be an empty list."),
+    FEX00027("FEX00027", "Filters must be sent either in the JSON body or as query parameters, not both."),
 
     FEX00050("FEX00050", "Invalid password format. The password must contain at least 8 characters, including uppercase, lowercase, number, and special symbol."),
     FEX00051("FEX00051", "The cpf must have 11 numbers."),

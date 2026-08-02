@@ -39,10 +39,7 @@ public class LogController {
         HttpServletRequest httpRequest
     ) {
 
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetLog.class, httpRequest);
-        }
-
+        request = RequestQueryBinder.resolve(RequestGetLog.class, httpRequest, request);
         request.validate();
         Page<ResponseGetLog> response = handlerGetLog.execute(request);
         return BaseResponse.successPage(response);

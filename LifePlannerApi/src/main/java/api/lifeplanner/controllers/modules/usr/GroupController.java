@@ -64,9 +64,7 @@ public class GroupController {
         HttpServletRequest httpRequest,
         @RequestAttribute("user") User currentUser
     ) {
-        if (request == null) {
-            request = RequestQueryBinder.fromQuery(RequestGetGroup.class, httpRequest);
-        }
+        request = RequestQueryBinder.resolve(RequestGetGroup.class, httpRequest, request);
         request.validate();
         Page<ResponseGetGroup> response = handlerGetGroup.execute(request, currentUser);
         return BaseResponse.successPage(response);
