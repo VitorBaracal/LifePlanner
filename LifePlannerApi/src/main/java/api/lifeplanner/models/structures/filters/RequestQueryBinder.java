@@ -1,10 +1,10 @@
 package api.lifeplanner.models.structures.filters;
 
 import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.exceptions.types.FailureException;
 import api.lifeplanner.models.structures.base.BaseRequest;
+import api.lifeplanner.models.utils.shared.FieldTypeConverter;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.lang.reflect.Field;
@@ -98,7 +98,7 @@ public final class RequestQueryBinder {
                 continue;
             }
 
-            Object converted = convertValue(annotation, rawValue.trim());
+            Object converted = FieldTypeConverter.fromString(annotation, rawValue.trim());
             field.setAccessible(true);
             field.set(dto, converted);
         }
@@ -107,51 +107,16 @@ public final class RequestQueryBinder {
     private static void applyPagination(BaseRequest dto, HttpServletRequest request) {
         String currentPage = request.getParameter(CURRENT_PAGE_PARAM);
         if (currentPage != null && !currentPage.isBlank()) {
-            dto.getPagination().setCurrentPage(parseInteger(CURRENT_PAGE_PARAM, currentPage.trim()));
+            dto.getPagination().setCurrentPage(
+                FieldTypeConverter.parseInteger(CURRENT_PAGE_PARAM, currentPage.trim())
+            );
         }
 
         String recordsPerPage = request.getParameter(RECORDS_PER_PAGE_PARAM);
         if (recordsPerPage != null && !recordsPerPage.isBlank()) {
-            dto.getPagination().setRecordsPerPage(parseInteger(RECORDS_PER_PAGE_PARAM, recordsPerPage.trim()));
-        }
-    }
-
-    private static Object convertValue(BaseFieldAnnotation annotation, String rawValue) {
-        String fieldName = annotation.fieldName().name();
-        EnumTypeData type = annotation.type();
-
-        switch (type) {
-            case STRING:
-            case ENUM:
-            case TIMESTAMP:
-            case DATE:
-                return rawValue;
-            case LONG:
-                return parseLong(fieldName, rawValue);
-            case INTEGER:
-                return parseInteger(fieldName, rawValue);
-            case BOOLEAN:
-                return Boolean.valueOf(rawValue);
-            case ARRAY:
-            case DECIMAL:
-            default:
-                throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
-        }
-    }
-
-    private static Long parseLong(String fieldName, String rawValue) {
-        try {
-            return Long.valueOf(rawValue);
-        } catch (NumberFormatException e) {
-            throw new FailureException(EnumMessageFailure.FEX00022, fieldName, EnumTypeData.LONG.name());
-        }
-    }
-
-    private static Integer parseInteger(String fieldName, String rawValue) {
-        try {
-            return Integer.valueOf(rawValue);
-        } catch (NumberFormatException e) {
-            throw new FailureException(EnumMessageFailure.FEX00022, fieldName, EnumTypeData.INTEGER.name());
+            dto.getPagination().setRecordsPerPage(
+                FieldTypeConverter.parseInteger(RECORDS_PER_PAGE_PARAM, recordsPerPage.trim())
+            );
         }
     }
 
