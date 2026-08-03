@@ -4,18 +4,18 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.handler.HandlerDeleteGroup;
-import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.structures.RequestDeleteGroup;
-import api.lifeplanner.services.usr.usergroup.webServiceDeleteGroup.structures.ResponseDeleteGroup;
-import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.handler.HandlerGetGroup;
-import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.RequestGetGroup;
-import api.lifeplanner.services.usr.usergroup.webServiceGetGroup.structures.ResponseGetGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePostGroup.handler.HandlerPostGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.RequestPostGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePostGroup.structures.ResponsePostGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePutGroup.handler.HandlerPutGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePutGroup.structures.RequestPutGroup;
-import api.lifeplanner.services.usr.usergroup.webServicePutGroup.structures.ResponsePutGroup;
+import api.lifeplanner.services.usr.usergroup.delete.handler.HandlerDeleteGroup;
+import api.lifeplanner.services.usr.usergroup.delete.structures.RequestDeleteGroup;
+import api.lifeplanner.services.usr.usergroup.delete.structures.ResponseDeleteGroup;
+import api.lifeplanner.services.usr.usergroup.get.handler.HandlerGetGroup;
+import api.lifeplanner.services.usr.usergroup.get.structures.RequestGetGroup;
+import api.lifeplanner.services.usr.usergroup.get.structures.ResponseGetGroup;
+import api.lifeplanner.services.usr.usergroup.post.handler.HandlerPostGroup;
+import api.lifeplanner.services.usr.usergroup.post.structures.RequestPostGroup;
+import api.lifeplanner.services.usr.usergroup.post.structures.ResponsePostGroup;
+import api.lifeplanner.services.usr.usergroup.put.handler.HandlerPutGroup;
+import api.lifeplanner.services.usr.usergroup.put.structures.RequestPutGroup;
+import api.lifeplanner.services.usr.usergroup.put.structures.ResponsePutGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +58,7 @@ public class GroupController {
      * Web Service Get Group
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_GROUP)
+    @GetMapping(EnumTypeEndpoint.GET_GROUP)
     public BaseResponse<List<ResponseGetGroup>> getGroup(
         @RequestBody(required = false) RequestGetGroup request,
         HttpServletRequest httpRequest,
@@ -74,7 +74,7 @@ public class GroupController {
      * Web Service Post Group
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_GROUP)
+    @PostMapping(EnumTypeEndpoint.POST_GROUP)
     public BaseResponse<List<ResponsePostGroup>> postGroup(
         @RequestBody(required = true) RequestPostGroup request,
         @RequestAttribute("user") User currentUser
@@ -87,7 +87,7 @@ public class GroupController {
     /**
      * Web Service Put Group
      */
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_GROUP)
+    @PutMapping(EnumTypeEndpoint.PUT_GROUP)
     public BaseResponse<List<ResponsePutGroup>> putGroup(
         @RequestBody(required = true) RequestPutGroup request,
         @RequestAttribute("user") User currentUser
@@ -100,7 +100,7 @@ public class GroupController {
     /**
      * Web Service Delete Group
      */
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_GROUP)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_GROUP)
     public BaseResponse<List<ResponseDeleteGroup>> deleteGroup(
         @RequestBody(required = true) RequestDeleteGroup request,
         @RequestAttribute("user") User currentUser

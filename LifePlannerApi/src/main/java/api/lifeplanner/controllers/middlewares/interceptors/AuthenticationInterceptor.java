@@ -69,7 +69,7 @@ public class AuthenticationInterceptor implements HandlerInterceptor {
 
     private static boolean isPublicPath(String requestUri) {
         return EnumTypeEndpoint.AUTH.equals(requestUri)
-            || EnumTypeEndpoint.WEB_SERVICE_POST_USER.equals(requestUri);
+            || EnumTypeEndpoint.POST_USER.equals(requestUri);
     }
 
     private static void assertJsonContentType(HttpServletRequest request) {

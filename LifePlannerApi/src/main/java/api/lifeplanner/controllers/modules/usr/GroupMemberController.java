@@ -3,15 +3,15 @@ package api.lifeplanner.controllers.modules.usr;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.services.usr.groupmember.webServiceDeleteGroupMember.handler.HandlerDeleteGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServiceDeleteGroupMember.structures.RequestDeleteGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServiceDeleteGroupMember.structures.ResponseDeleteGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePostGroupMember.handler.HandlerPostGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePostGroupMember.structures.RequestPostGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePostGroupMember.structures.ResponsePostGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePutGroupMember.handler.HandlerPutGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePutGroupMember.structures.RequestPutGroupMember;
-import api.lifeplanner.services.usr.groupmember.webServicePutGroupMember.structures.ResponsePutGroupMember;
+import api.lifeplanner.services.usr.groupmember.delete.handler.HandlerDeleteGroupMember;
+import api.lifeplanner.services.usr.groupmember.delete.structures.RequestDeleteGroupMember;
+import api.lifeplanner.services.usr.groupmember.delete.structures.ResponseDeleteGroupMember;
+import api.lifeplanner.services.usr.groupmember.post.handler.HandlerPostGroupMember;
+import api.lifeplanner.services.usr.groupmember.post.structures.RequestPostGroupMember;
+import api.lifeplanner.services.usr.groupmember.post.structures.ResponsePostGroupMember;
+import api.lifeplanner.services.usr.groupmember.put.handler.HandlerPutGroupMember;
+import api.lifeplanner.services.usr.groupmember.put.structures.RequestPutGroupMember;
+import api.lifeplanner.services.usr.groupmember.put.structures.ResponsePutGroupMember;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -48,7 +48,7 @@ public class GroupMemberController {
      * Web Service Post Group Member
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_GROUP_MEMBER)
+    @PostMapping(EnumTypeEndpoint.POST_GROUP_MEMBER)
     public BaseResponse<List<ResponsePostGroupMember>> postGroupMember(
         @RequestBody(required = true) RequestPostGroupMember request,
         @RequestAttribute("user") User currentUser
@@ -62,7 +62,7 @@ public class GroupMemberController {
      * Web Service Put Group Member
      */
 
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_GROUP_MEMBER)
+    @PutMapping(EnumTypeEndpoint.PUT_GROUP_MEMBER)
     public BaseResponse<List<ResponsePutGroupMember>> putGroupMember(
         @RequestBody(required = true) RequestPutGroupMember request,
         @RequestAttribute("user") User currentUser
@@ -76,7 +76,7 @@ public class GroupMemberController {
      * Web Service Delete Group Member
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_GROUP_MEMBER)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_GROUP_MEMBER)
     public BaseResponse<List<ResponseDeleteGroupMember>> deleteGroupMember(
         @RequestBody(required = true) RequestDeleteGroupMember request,
         @RequestAttribute("user") User currentUser

@@ -12,25 +12,25 @@ public final class EnumTypeEndpoint {
 
     public static final String AUTH = ENDPOINT_PREFIX + "auth";
 
-    public static final String WEB_SERVICE_GET_USER = ENDPOINT_PREFIX + "webServiceGetUser";
-    public static final String WEB_SERVICE_POST_USER = ENDPOINT_PREFIX + "webServicePostUser";
-    public static final String WEB_SERVICE_PUT_USER = ENDPOINT_PREFIX + "webServicePutUser";
-    public static final String WEB_SERVICE_DELETE_USER = ENDPOINT_PREFIX + "webServiceDeleteUser";
+    public static final String GET_USER = ENDPOINT_PREFIX + "getUser";
+    public static final String POST_USER = ENDPOINT_PREFIX + "postUser";
+    public static final String PUT_USER = ENDPOINT_PREFIX + "putUser";
+    public static final String DELETE_USER = ENDPOINT_PREFIX + "deleteUser";
 
-    public static final String WEB_SERVICE_GET_MODULE_USER = ENDPOINT_PREFIX + "webServiceGetModuleUser";
-    public static final String WEB_SERVICE_POST_MODULE_USER = ENDPOINT_PREFIX + "webServicePostModuleUser";
-    public static final String WEB_SERVICE_DELETE_MODULE_USER = ENDPOINT_PREFIX + "webServiceDeleteModuleUser";
+    public static final String GET_MODULE_USER = ENDPOINT_PREFIX + "getModuleUser";
+    public static final String POST_MODULE_USER = ENDPOINT_PREFIX + "postModuleUser";
+    public static final String DELETE_MODULE_USER = ENDPOINT_PREFIX + "deleteModuleUser";
 
     public static final String GET_LOG = ENDPOINT_PREFIX + "getLog";
 
-    public static final String WEB_SERVICE_GET_GROUP = ENDPOINT_PREFIX + "webServiceGetGroup";
-    public static final String WEB_SERVICE_POST_GROUP = ENDPOINT_PREFIX + "webServicePostGroup";
-    public static final String WEB_SERVICE_PUT_GROUP = ENDPOINT_PREFIX + "webServicePutGroup";
-    public static final String WEB_SERVICE_DELETE_GROUP = ENDPOINT_PREFIX + "webServiceDeleteGroup";
+    public static final String GET_GROUP = ENDPOINT_PREFIX + "getGroup";
+    public static final String POST_GROUP = ENDPOINT_PREFIX + "postGroup";
+    public static final String PUT_GROUP = ENDPOINT_PREFIX + "putGroup";
+    public static final String DELETE_GROUP = ENDPOINT_PREFIX + "deleteGroup";
 
-    public static final String WEB_SERVICE_POST_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePostGroupMember";
-    public static final String WEB_SERVICE_PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePutGroupMember";
-    public static final String WEB_SERVICE_DELETE_GROUP_MEMBER = ENDPOINT_PREFIX + "webServiceDeleteGroupMember";
+    public static final String POST_GROUP_MEMBER = ENDPOINT_PREFIX + "postGroupMember";
+    public static final String PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "putGroupMember";
+    public static final String DELETE_GROUP_MEMBER = ENDPOINT_PREFIX + "deleteGroupMember";
 
     public static final String GET_TAG = ENDPOINT_PREFIX + "getTag";
     public static final String POST_TAG = ENDPOINT_PREFIX + "postTag";
