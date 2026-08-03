@@ -10,6 +10,8 @@ import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.models.exceptions.types.OperationException;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 /**
  * Created at: 19/04/2026
  * Author: Vitor Guimarães TI
@@ -42,10 +44,25 @@ public class EffectiveUserService {
      * ADMIN may pass {@code optionalUserIdFromRequest} or {@code null} to list across all users.
      */
     public Long resolveListFilterUserId(User caller, Long optionalUserIdFromRequest) {
+        List<Long> resolved = resolveListFilterUserIds(
+            caller,
+            optionalUserIdFromRequest == null ? null : List.of(optionalUserIdFromRequest)
+        );
+        return resolved == null || resolved.isEmpty() ? null : resolved.get(0);
+    }
+
+    /**
+     * Optional multi-value filter user ids for listings: non-admin is always scoped to {@code caller.getId()};
+     * ADMIN may pass a list or {@code null}/empty to list across all users.
+     */
+    public List<Long> resolveListFilterUserIds(User caller, List<Long> optionalUserIdsFromRequest) {
         if (caller.getRole() != EnumUserRole.ADMIN) {
-            return caller.getId();
+            return List.of(caller.getId());
         }
-        return optionalUserIdFromRequest;
+        if (optionalUserIdsFromRequest == null || optionalUserIdsFromRequest.isEmpty()) {
+            return null;
+        }
+        return optionalUserIdsFromRequest;
     }
 
     /**

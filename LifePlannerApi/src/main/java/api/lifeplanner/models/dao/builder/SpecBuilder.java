@@ -8,6 +8,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
+import java.util.Collection;
 import java.util.function.Function;
 
 /**
@@ -28,6 +29,33 @@ public final class SpecBuilder {
             return spec;
         }
         return spec.and(specDao.apply(specField));
+    }
+
+    /**
+     * Applies OR of per-value Specifications when the collection is non-null and non-empty (multi-value filters).
+     */
+    public static <T, V> Specification<T> applyAny(
+        Specification<T> spec,
+        Collection<V> values,
+        Function<V, Specification<T>> specDao
+    ) {
+        if (values == null || values.isEmpty()) {
+            return spec;
+        }
+
+        Specification<T> combined = null;
+        for (V value : values) {
+            if (value == null) {
+                continue;
+            }
+            Specification<T> next = specDao.apply(value);
+            combined = combined == null ? next : combined.or(next);
+        }
+
+        if (combined == null) {
+            return spec;
+        }
+        return spec.and(combined);
     }
 
     /**
