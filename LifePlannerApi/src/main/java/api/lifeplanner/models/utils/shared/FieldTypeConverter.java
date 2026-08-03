@@ -4,6 +4,7 @@ import api.lifeplanner.models.annotations.BaseFieldAnnotation;
 import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.exceptions.types.FailureException;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -45,9 +46,9 @@ public final class FieldTypeConverter {
     }
 
     /**
-     * Splits a comma-separated query value into a typed list for multi-value filters.
+     * Splits a comma-separated query value into a typed {@link MultiValue} for multi-value filters.
      */
-    public static List<Object> fromCommaSeparated(BaseFieldAnnotation annotation, String rawValue) {
+    public static MultiValue<Object> fromCommaSeparated(BaseFieldAnnotation annotation, String rawValue) {
         String[] parts = rawValue.split(",");
         List<Object> values = new ArrayList<>();
 
@@ -63,7 +64,7 @@ public final class FieldTypeConverter {
             throw new FailureException(EnumMessageFailure.FEX00026, annotation.fieldName().name());
         }
 
-        return values;
+        return MultiValue.of(values);
     }
 
     public static Long parseLong(String fieldName, String rawValue) {

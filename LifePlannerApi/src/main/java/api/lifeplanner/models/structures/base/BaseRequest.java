@@ -4,6 +4,7 @@ import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.exceptions.types.FailureException;
 import api.lifeplanner.models.annotations.BaseFieldAnnotation;
 import api.lifeplanner.models.enums.api.EnumTypeData;
+import api.lifeplanner.models.structures.filters.MultiValue;
 import api.lifeplanner.models.structures.pagination.PaginationRequest;
 import api.lifeplanner.models.utils.shared.SystemUtils;
 import java.lang.reflect.Field;
@@ -48,7 +49,7 @@ public abstract class BaseRequest {
                 Object value = field.get(this);
 
                 if (annotation.required()) {
-                    if (value == null || (value instanceof String && ((String) value).isBlank())) {
+                    if (isMissingRequiredValue(value)) {
                         throw new FailureException(EnumMessageFailure.FEX00020, annotation.fieldName().name());
                     }
                 }
@@ -63,6 +64,16 @@ public abstract class BaseRequest {
                 throw new FailureException(EnumMessageFailure.FEX00000);
             }
         }
+    }
+
+    private boolean isMissingRequiredValue(Object value) {
+        if (value == null) {
+            return true;
+        }
+        if (value instanceof String && ((String) value).isBlank()) {
+            return true;
+        }
+        return value instanceof MultiValue && ((MultiValue<?>) value).isEmpty();
     }
 
     /**
@@ -83,20 +94,28 @@ public abstract class BaseRequest {
 
         EnumTypeData type = annotation.type();
 
-        if (type.supportsMultiValue() && value instanceof List<?> list) {
-            if (list.isEmpty()) {
-                throw new FailureException(EnumMessageFailure.FEX00026, annotation.fieldName().name());
-            }
-            for (Object item : list) {
-                if (item == null || item instanceof Map<?, ?>) {
-                    throw new FailureException(EnumMessageFailure.FEX00022, annotation.fieldName().name(), type.name());
-                }
-                validateScalarType(annotation, item);
-            }
+        if (type.supportsMultiValue() && value instanceof MultiValue) {
+            validateMultiValueItems(annotation, (MultiValue<?>) value);
             return;
         }
 
         validateScalarType(annotation, value);
+    }
+
+    private void validateMultiValueItems(BaseFieldAnnotation annotation, MultiValue<?> multi) {
+        EnumTypeData type = annotation.type();
+        String fieldName = annotation.fieldName().name();
+
+        if (multi.isEmpty()) {
+            throw new FailureException(EnumMessageFailure.FEX00026, fieldName);
+        }
+
+        for (Object item : multi.values()) {
+            if (item == null || item instanceof Map) {
+                throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+            }
+            validateScalarType(annotation, item);
+        }
     }
 
     private void validateScalarType(BaseFieldAnnotation annotation, Object value) {
@@ -222,8 +241,15 @@ public abstract class BaseRequest {
             return;
         }
 
-        if (value instanceof List<?> list) {
-            for (Object item : list) {
+        if (value instanceof MultiValue) {
+            for (Object item : ((MultiValue<?>) value).values()) {
+                validateLengthValue(annotation, item);
+            }
+            return;
+        }
+
+        if (value instanceof List) {
+            for (Object item : (List<?>) value) {
                 validateLengthValue(annotation, item);
             }
             return;

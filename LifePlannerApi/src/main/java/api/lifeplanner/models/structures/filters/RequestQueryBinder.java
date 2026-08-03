@@ -99,7 +99,7 @@ public final class RequestQueryBinder {
             }
 
             Object converted;
-            if (List.class.isAssignableFrom(field.getType()) && annotation.type().supportsMultiValue()) {
+            if (MultiValue.class.isAssignableFrom(field.getType()) && annotation.type().supportsMultiValue()) {
                 converted = FieldTypeConverter.fromCommaSeparated(annotation, rawValue.trim());
             } else {
                 converted = FieldTypeConverter.fromString(annotation, rawValue.trim());

@@ -1,6 +1,7 @@
 package api.lifeplanner.models.dao.builder;
 
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 import api.lifeplanner.models.structures.pagination.PaginationRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -56,6 +57,17 @@ public final class SpecBuilder {
             return spec;
         }
         return spec.and(combined);
+    }
+
+    /**
+     * Applies OR filters from a {@link MultiValue} wrapper (null / empty = no-op).
+     */
+    public static <T, V> Specification<T> applyAny(
+        Specification<T> spec,
+        MultiValue<V> multiValue,
+        Function<V, Specification<T>> specDao
+    ) {
+        return applyAny(spec, multiValue == null ? null : multiValue.values(), specDao);
     }
 
     /**
