@@ -4,18 +4,18 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.sys.tag.webServiceDeleteTag.handler.HandlerDeleteTag;
-import api.lifeplanner.services.sys.tag.webServiceDeleteTag.structures.RequestDeleteTag;
-import api.lifeplanner.services.sys.tag.webServiceDeleteTag.structures.ResponseDeleteTag;
-import api.lifeplanner.services.sys.tag.webServiceGetTag.handler.HandlerGetTag;
-import api.lifeplanner.services.sys.tag.webServiceGetTag.structures.RequestGetTag;
-import api.lifeplanner.services.sys.tag.webServiceGetTag.structures.ResponseGetTag;
-import api.lifeplanner.services.sys.tag.webServicePostTag.handler.HandlerPostTag;
-import api.lifeplanner.services.sys.tag.webServicePostTag.structures.RequestPostTag;
-import api.lifeplanner.services.sys.tag.webServicePostTag.structures.ResponsePostTag;
-import api.lifeplanner.services.sys.tag.webServicePutTag.handler.HandlerPutTag;
-import api.lifeplanner.services.sys.tag.webServicePutTag.structures.RequestPutTag;
-import api.lifeplanner.services.sys.tag.webServicePutTag.structures.ResponsePutTag;
+import api.lifeplanner.services.sys.tag.delete.handler.HandlerDeleteTag;
+import api.lifeplanner.services.sys.tag.delete.structures.RequestDeleteTag;
+import api.lifeplanner.services.sys.tag.delete.structures.ResponseDeleteTag;
+import api.lifeplanner.services.sys.tag.get.handler.HandlerGetTag;
+import api.lifeplanner.services.sys.tag.get.structures.RequestGetTag;
+import api.lifeplanner.services.sys.tag.get.structures.ResponseGetTag;
+import api.lifeplanner.services.sys.tag.post.handler.HandlerPostTag;
+import api.lifeplanner.services.sys.tag.post.structures.RequestPostTag;
+import api.lifeplanner.services.sys.tag.post.structures.ResponsePostTag;
+import api.lifeplanner.services.sys.tag.put.handler.HandlerPutTag;
+import api.lifeplanner.services.sys.tag.put.structures.RequestPutTag;
+import api.lifeplanner.services.sys.tag.put.structures.ResponsePutTag;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +58,7 @@ public class TagController {
      * Web Service Get Tag
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TAG)
+    @GetMapping(EnumTypeEndpoint.GET_TAG)
     public BaseResponse<List<ResponseGetTag>> getTag(
         @RequestBody(required = false) RequestGetTag request,
         HttpServletRequest httpRequest,
@@ -74,7 +74,7 @@ public class TagController {
      * Web Service Post Tag
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_TAG)
+    @PostMapping(EnumTypeEndpoint.POST_TAG)
     public BaseResponse<List<ResponsePostTag>> postTag(
         @RequestBody(required = true) RequestPostTag request,
         @RequestAttribute("user") User currentUser
@@ -88,7 +88,7 @@ public class TagController {
      * Web Service Put Tag
      */
 
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_TAG)
+    @PutMapping(EnumTypeEndpoint.PUT_TAG)
     public BaseResponse<List<ResponsePutTag>> putTag(
         @RequestBody(required = true) RequestPutTag request,
         @RequestAttribute("user") User currentUser
@@ -102,7 +102,7 @@ public class TagController {
      * Web Service Delete Tag
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TAG)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TAG)
     public BaseResponse<List<ResponseDeleteTag>> deleteTag(
         @RequestBody(required = true) RequestDeleteTag request,
         @RequestAttribute("user") User currentUser

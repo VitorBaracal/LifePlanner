@@ -10,7 +10,7 @@ public final class EnumTypeEndpoint {
 
     public static final String ENDPOINT_PREFIX = "/api/v1/";
 
-    public static final String WEB_SERVICE_POST_AUTH = ENDPOINT_PREFIX + "webServicePostAuth";
+    public static final String AUTH = ENDPOINT_PREFIX + "auth";
 
     public static final String WEB_SERVICE_GET_USER = ENDPOINT_PREFIX + "webServiceGetUser";
     public static final String WEB_SERVICE_POST_USER = ENDPOINT_PREFIX + "webServicePostUser";
@@ -21,7 +21,7 @@ public final class EnumTypeEndpoint {
     public static final String WEB_SERVICE_POST_MODULE_USER = ENDPOINT_PREFIX + "webServicePostModuleUser";
     public static final String WEB_SERVICE_DELETE_MODULE_USER = ENDPOINT_PREFIX + "webServiceDeleteModuleUser";
 
-    public static final String WEB_SERVICE_GET_LOG = ENDPOINT_PREFIX + "webServiceGetLog";
+    public static final String GET_LOG = ENDPOINT_PREFIX + "getLog";
 
     public static final String WEB_SERVICE_GET_GROUP = ENDPOINT_PREFIX + "webServiceGetGroup";
     public static final String WEB_SERVICE_POST_GROUP = ENDPOINT_PREFIX + "webServicePostGroup";
@@ -32,10 +32,10 @@ public final class EnumTypeEndpoint {
     public static final String WEB_SERVICE_PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePutGroupMember";
     public static final String WEB_SERVICE_DELETE_GROUP_MEMBER = ENDPOINT_PREFIX + "webServiceDeleteGroupMember";
 
-    public static final String WEB_SERVICE_GET_TAG = ENDPOINT_PREFIX + "webServiceGetTag";
-    public static final String WEB_SERVICE_POST_TAG = ENDPOINT_PREFIX + "webServicePostTag";
-    public static final String WEB_SERVICE_PUT_TAG = ENDPOINT_PREFIX + "webServicePutTag";
-    public static final String WEB_SERVICE_DELETE_TAG = ENDPOINT_PREFIX + "webServiceDeleteTag";
+    public static final String GET_TAG = ENDPOINT_PREFIX + "getTag";
+    public static final String POST_TAG = ENDPOINT_PREFIX + "postTag";
+    public static final String PUT_TAG = ENDPOINT_PREFIX + "putTag";
+    public static final String DELETE_TAG = ENDPOINT_PREFIX + "deleteTag";
 
     public static final String WEB_SERVICE_GET_SPRINT = ENDPOINT_PREFIX + "webServiceGetSprint";
     public static final String WEB_SERVICE_POST_SPRINT = ENDPOINT_PREFIX + "webServicePostSprint";
