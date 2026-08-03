@@ -9,6 +9,7 @@ import api.lifeplanner.models.utils.shared.SystemUtils;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -55,19 +56,7 @@ public abstract class BaseRequest {
                 if (value != null) {
 
                     validateType(annotation, value);
-
-                    if (annotation.length() > 0) {
-
-                        String valueStr = String.valueOf(value);
-
-                        if (value instanceof Number) {
-                            valueStr = valueStr.replace("-", "");
-                        }
-
-                        if (valueStr.length() > annotation.length()) {
-                            throw new FailureException(EnumMessageFailure.FEX00021, annotation.fieldName().name(), annotation.length());
-                        }
-                    }
+                    validateLength(annotation, value);
                 }
 
             } catch (IllegalAccessException e) {
@@ -93,6 +82,26 @@ public abstract class BaseRequest {
     private void validateType(BaseFieldAnnotation annotation, Object value) {
 
         EnumTypeData type = annotation.type();
+
+        if (type.supportsMultiValue() && value instanceof List<?> list) {
+            if (list.isEmpty()) {
+                throw new FailureException(EnumMessageFailure.FEX00026, annotation.fieldName().name());
+            }
+            for (Object item : list) {
+                if (item == null || item instanceof Map<?, ?>) {
+                    throw new FailureException(EnumMessageFailure.FEX00022, annotation.fieldName().name(), type.name());
+                }
+                validateScalarType(annotation, item);
+            }
+            return;
+        }
+
+        validateScalarType(annotation, value);
+    }
+
+    private void validateScalarType(BaseFieldAnnotation annotation, Object value) {
+
+        EnumTypeData type = annotation.type();
         String fieldName = annotation.fieldName().name();
 
         switch (type) {
@@ -113,6 +122,20 @@ public abstract class BaseRequest {
 
             case LONG: {
                 if (!(value instanceof Long)) {
+                    throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+                }
+                break;
+            }
+
+            case BOOLEAN: {
+                if (!(value instanceof Boolean)) {
+                    throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+                }
+                break;
+            }
+
+            case DECIMAL: {
+                if (!(value instanceof Number)) {
                     throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
                 }
                 break;
@@ -191,6 +214,33 @@ public abstract class BaseRequest {
 
             default:
                 break;
+        }
+    }
+
+    private void validateLength(BaseFieldAnnotation annotation, Object value) {
+        if (annotation.length() <= 0) {
+            return;
+        }
+
+        if (value instanceof List<?> list) {
+            for (Object item : list) {
+                validateLengthValue(annotation, item);
+            }
+            return;
+        }
+
+        validateLengthValue(annotation, value);
+    }
+
+    private void validateLengthValue(BaseFieldAnnotation annotation, Object value) {
+        String valueStr = String.valueOf(value);
+
+        if (value instanceof Number) {
+            valueStr = valueStr.replace("-", "");
+        }
+
+        if (valueStr.length() > annotation.length()) {
+            throw new FailureException(EnumMessageFailure.FEX00021, annotation.fieldName().name(), annotation.length());
         }
     }
 }
