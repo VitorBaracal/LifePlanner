@@ -3,6 +3,7 @@ package api.lifeplanner.models.structures.field;
 import api.lifeplanner.models.annotations.BaseFieldAnnotation;
 import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -56,6 +57,10 @@ public final class StructureBuilder {
         fieldDescriptor.put("type", annotation.type());
         fieldDescriptor.put("required", annotation.required());
         fieldDescriptor.put("length", annotation.length());
+
+        if (MultiValue.class.isAssignableFrom(field.getType()) && annotation.type().supportsMultiValue()) {
+            fieldDescriptor.put("multiValue", true);
+        }
 
         if (annotation.type() == EnumTypeData.ENUM) {
             Class<?> enumClass = annotation.enumClass();
