@@ -4,18 +4,18 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.handler.HandlerDeleteSprint;
-import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.structures.RequestDeleteSprint;
-import api.lifeplanner.services.tsk.sprint.webServiceDeleteSprint.structures.ResponseDeleteSprint;
-import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.handler.HandlerGetSprint;
-import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.RequestGetSprint;
-import api.lifeplanner.services.tsk.sprint.webServiceGetSprint.structures.ResponseGetSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePostSprint.handler.HandlerPostSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePostSprint.structures.RequestPostSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePostSprint.structures.ResponsePostSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePutSprint.handler.HandlerPutSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePutSprint.structures.RequestPutSprint;
-import api.lifeplanner.services.tsk.sprint.webServicePutSprint.structures.ResponsePutSprint;
+import api.lifeplanner.services.tsk.sprint.delete.handler.HandlerDeleteSprint;
+import api.lifeplanner.services.tsk.sprint.delete.structures.RequestDeleteSprint;
+import api.lifeplanner.services.tsk.sprint.delete.structures.ResponseDeleteSprint;
+import api.lifeplanner.services.tsk.sprint.get.handler.HandlerGetSprint;
+import api.lifeplanner.services.tsk.sprint.get.structures.RequestGetSprint;
+import api.lifeplanner.services.tsk.sprint.get.structures.ResponseGetSprint;
+import api.lifeplanner.services.tsk.sprint.post.handler.HandlerPostSprint;
+import api.lifeplanner.services.tsk.sprint.post.structures.RequestPostSprint;
+import api.lifeplanner.services.tsk.sprint.post.structures.ResponsePostSprint;
+import api.lifeplanner.services.tsk.sprint.put.handler.HandlerPutSprint;
+import api.lifeplanner.services.tsk.sprint.put.structures.RequestPutSprint;
+import api.lifeplanner.services.tsk.sprint.put.structures.ResponsePutSprint;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +58,7 @@ public class SprintController {
      * Web Service Get Sprint
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_SPRINT)
+    @GetMapping(EnumTypeEndpoint.GET_SPRINT)
     public BaseResponse<List<ResponseGetSprint>> getSprint(
         @RequestBody(required = false) RequestGetSprint request,
         HttpServletRequest httpRequest,
@@ -74,7 +74,7 @@ public class SprintController {
      * Web Service Post Sprint
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_SPRINT)
+    @PostMapping(EnumTypeEndpoint.POST_SPRINT)
     public BaseResponse<List<ResponsePostSprint>> postSprint(
         @RequestBody(required = true) RequestPostSprint request,
         @RequestAttribute("user") User currentUser
@@ -88,7 +88,7 @@ public class SprintController {
      * Web Service Put Sprint
      */
 
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_SPRINT)
+    @PutMapping(EnumTypeEndpoint.PUT_SPRINT)
     public BaseResponse<List<ResponsePutSprint>> putSprint(
         @RequestBody(required = true) RequestPutSprint request,
         @RequestAttribute("user") User currentUser
@@ -102,7 +102,7 @@ public class SprintController {
      * Web Service Delete Sprint
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_SPRINT)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_SPRINT)
     public BaseResponse<List<ResponseDeleteSprint>> deleteSprint(
         @RequestBody(required = true) RequestDeleteSprint request,
         @RequestAttribute("user") User currentUser

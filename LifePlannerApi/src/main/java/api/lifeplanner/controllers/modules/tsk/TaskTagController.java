@@ -3,12 +3,12 @@ package api.lifeplanner.controllers.modules.tsk;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.services.tsk.tasktag.webServiceDeleteTaskTag.handler.HandlerDeleteTaskTag;
-import api.lifeplanner.services.tsk.tasktag.webServiceDeleteTaskTag.structures.RequestDeleteTaskTag;
-import api.lifeplanner.services.tsk.tasktag.webServiceDeleteTaskTag.structures.ResponseDeleteTaskTag;
-import api.lifeplanner.services.tsk.tasktag.webServicePostTaskTag.handler.HandlerPostTaskTag;
-import api.lifeplanner.services.tsk.tasktag.webServicePostTaskTag.structures.RequestPostTaskTag;
-import api.lifeplanner.services.tsk.tasktag.webServicePostTaskTag.structures.ResponsePostTaskTag;
+import api.lifeplanner.services.tsk.tasktag.delete.handler.HandlerDeleteTaskTag;
+import api.lifeplanner.services.tsk.tasktag.delete.structures.RequestDeleteTaskTag;
+import api.lifeplanner.services.tsk.tasktag.delete.structures.ResponseDeleteTaskTag;
+import api.lifeplanner.services.tsk.tasktag.post.handler.HandlerPostTaskTag;
+import api.lifeplanner.services.tsk.tasktag.post.structures.RequestPostTaskTag;
+import api.lifeplanner.services.tsk.tasktag.post.structures.ResponsePostTaskTag;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
@@ -38,7 +38,7 @@ public class TaskTagController {
      * Web Service Post Task Tag
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_TASK_TAG)
+    @PostMapping(EnumTypeEndpoint.POST_TASK_TAG)
     public BaseResponse<List<ResponsePostTaskTag>> postTaskTag(
         @RequestBody(required = true) RequestPostTaskTag request,
         @RequestAttribute("user") User currentUser
@@ -52,7 +52,7 @@ public class TaskTagController {
      * Web Service Delete Task Tag
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TASK_TAG)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TASK_TAG)
     public BaseResponse<List<ResponseDeleteTaskTag>> deleteTaskTag(
         @RequestBody(required = true) RequestDeleteTaskTag request,
         @RequestAttribute("user") User currentUser

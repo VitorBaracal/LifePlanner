@@ -4,18 +4,18 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.tsk.task.webServiceDeleteTask.handler.HandlerDeleteTask;
-import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.RequestDeleteTask;
-import api.lifeplanner.services.tsk.task.webServiceDeleteTask.structures.ResponseDeleteTask;
-import api.lifeplanner.services.tsk.task.webServiceGetTask.handler.HandlerGetTask;
-import api.lifeplanner.services.tsk.task.webServiceGetTask.structures.RequestGetTask;
-import api.lifeplanner.services.tsk.task.webServiceGetTask.structures.ResponseGetTask;
-import api.lifeplanner.services.tsk.task.webServicePostTask.handler.HandlerPostTask;
-import api.lifeplanner.services.tsk.task.webServicePostTask.structures.RequestPostTask;
-import api.lifeplanner.services.tsk.task.webServicePostTask.structures.ResponsePostTask;
-import api.lifeplanner.services.tsk.task.webServicePutTask.handler.HandlerPutTask;
-import api.lifeplanner.services.tsk.task.webServicePutTask.structures.RequestPutTask;
-import api.lifeplanner.services.tsk.task.webServicePutTask.structures.ResponsePutTask;
+import api.lifeplanner.services.tsk.task.delete.handler.HandlerDeleteTask;
+import api.lifeplanner.services.tsk.task.delete.structures.RequestDeleteTask;
+import api.lifeplanner.services.tsk.task.delete.structures.ResponseDeleteTask;
+import api.lifeplanner.services.tsk.task.get.handler.HandlerGetTask;
+import api.lifeplanner.services.tsk.task.get.structures.RequestGetTask;
+import api.lifeplanner.services.tsk.task.get.structures.ResponseGetTask;
+import api.lifeplanner.services.tsk.task.post.handler.HandlerPostTask;
+import api.lifeplanner.services.tsk.task.post.structures.RequestPostTask;
+import api.lifeplanner.services.tsk.task.post.structures.ResponsePostTask;
+import api.lifeplanner.services.tsk.task.put.handler.HandlerPutTask;
+import api.lifeplanner.services.tsk.task.put.structures.RequestPutTask;
+import api.lifeplanner.services.tsk.task.put.structures.ResponsePutTask;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -58,7 +58,7 @@ public class TaskController {
      * Web Service Get Task
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TASK)
+    @GetMapping(EnumTypeEndpoint.GET_TASK)
     public BaseResponse<List<ResponseGetTask>> getTask(
         @RequestBody(required = false) RequestGetTask request,
         HttpServletRequest httpRequest,
@@ -74,7 +74,7 @@ public class TaskController {
      * Web Service Post Task
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_TASK)
+    @PostMapping(EnumTypeEndpoint.POST_TASK)
     public BaseResponse<List<ResponsePostTask>> postTask(
         @RequestBody(required = true) RequestPostTask request,
         @RequestAttribute("user") User currentUser
@@ -88,7 +88,7 @@ public class TaskController {
      * Web Service Put Task
      */
 
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_TASK)
+    @PutMapping(EnumTypeEndpoint.PUT_TASK)
     public BaseResponse<List<ResponsePutTask>> putTask(
         @RequestBody(required = true) RequestPutTask request,
         @RequestAttribute("user") User currentUser
@@ -102,7 +102,7 @@ public class TaskController {
      * Web Service Delete Task
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TASK)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TASK)
     public BaseResponse<List<ResponseDeleteTask>> deleteTask(
         @RequestBody(required = true) RequestDeleteTask request,
         @RequestAttribute("user") User currentUser

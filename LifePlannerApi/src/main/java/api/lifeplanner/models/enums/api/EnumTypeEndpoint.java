@@ -37,22 +37,22 @@ public final class EnumTypeEndpoint {
     public static final String PUT_TAG = ENDPOINT_PREFIX + "putTag";
     public static final String DELETE_TAG = ENDPOINT_PREFIX + "deleteTag";
 
-    public static final String WEB_SERVICE_GET_SPRINT = ENDPOINT_PREFIX + "webServiceGetSprint";
-    public static final String WEB_SERVICE_POST_SPRINT = ENDPOINT_PREFIX + "webServicePostSprint";
-    public static final String WEB_SERVICE_PUT_SPRINT = ENDPOINT_PREFIX + "webServicePutSprint";
-    public static final String WEB_SERVICE_DELETE_SPRINT = ENDPOINT_PREFIX + "webServiceDeleteSprint";
+    public static final String GET_SPRINT = ENDPOINT_PREFIX + "getSprint";
+    public static final String POST_SPRINT = ENDPOINT_PREFIX + "postSprint";
+    public static final String PUT_SPRINT = ENDPOINT_PREFIX + "putSprint";
+    public static final String DELETE_SPRINT = ENDPOINT_PREFIX + "deleteSprint";
 
-    public static final String WEB_SERVICE_GET_TASK = ENDPOINT_PREFIX + "webServiceGetTask";
-    public static final String WEB_SERVICE_POST_TASK = ENDPOINT_PREFIX + "webServicePostTask";
-    public static final String WEB_SERVICE_PUT_TASK = ENDPOINT_PREFIX + "webServicePutTask";
-    public static final String WEB_SERVICE_DELETE_TASK = ENDPOINT_PREFIX + "webServiceDeleteTask";
+    public static final String GET_TASK = ENDPOINT_PREFIX + "getTask";
+    public static final String POST_TASK = ENDPOINT_PREFIX + "postTask";
+    public static final String PUT_TASK = ENDPOINT_PREFIX + "putTask";
+    public static final String DELETE_TASK = ENDPOINT_PREFIX + "deleteTask";
 
-    public static final String WEB_SERVICE_POST_TASK_TAG = ENDPOINT_PREFIX + "webServicePostTaskTag";
-    public static final String WEB_SERVICE_DELETE_TASK_TAG = ENDPOINT_PREFIX + "webServiceDeleteTaskTag";
+    public static final String POST_TASK_TAG = ENDPOINT_PREFIX + "postTaskTag";
+    public static final String DELETE_TASK_TAG = ENDPOINT_PREFIX + "deleteTaskTag";
 
-    public static final String WEB_SERVICE_GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceGetTaskDependency";
-    public static final String WEB_SERVICE_POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServicePostTaskDependency";
-    public static final String WEB_SERVICE_DELETE_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceDeleteTaskDependency";
+    public static final String GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "getTaskDependency";
+    public static final String POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "postTaskDependency";
+    public static final String DELETE_TASK_DEPENDENCY = ENDPOINT_PREFIX + "deleteTaskDependency";
 
     private EnumTypeEndpoint() { }
 }
