@@ -1,17 +1,17 @@
 package api.lifeplanner.controllers.modules.usr;
 
-import api.lifeplanner.services.usr.user.webServiceGetUser.structures.RequestGetUser;
-import api.lifeplanner.services.usr.user.webServiceGetUser.handler.HandlerGetUser;
-import api.lifeplanner.services.usr.user.webServiceGetUser.structures.ResponseGetUser;
-import api.lifeplanner.services.usr.user.webServicePostUser.structures.RequestPostUser;
-import api.lifeplanner.services.usr.user.webServicePostUser.handler.HandlerPostUser;
-import api.lifeplanner.services.usr.user.webServicePostUser.structures.ResponsePostUser;
-import api.lifeplanner.services.usr.user.webServicePutUser.structures.RequestPutUser;
-import api.lifeplanner.services.usr.user.webServicePutUser.handler.HandlerPutUser;
-import api.lifeplanner.services.usr.user.webServicePutUser.structures.ResponsePutUser;
-import api.lifeplanner.services.usr.user.webServiceDeleteUser.structures.RequestDeleteUser;
-import api.lifeplanner.services.usr.user.webServiceDeleteUser.handler.HandlerDeleteUser;
-import api.lifeplanner.services.usr.user.webServiceDeleteUser.structures.ResponseDeleteUser;
+import api.lifeplanner.services.usr.user.get.structures.RequestGetUser;
+import api.lifeplanner.services.usr.user.get.handler.HandlerGetUser;
+import api.lifeplanner.services.usr.user.get.structures.ResponseGetUser;
+import api.lifeplanner.services.usr.user.post.structures.RequestPostUser;
+import api.lifeplanner.services.usr.user.post.handler.HandlerPostUser;
+import api.lifeplanner.services.usr.user.post.structures.ResponsePostUser;
+import api.lifeplanner.services.usr.user.put.structures.RequestPutUser;
+import api.lifeplanner.services.usr.user.put.handler.HandlerPutUser;
+import api.lifeplanner.services.usr.user.put.structures.ResponsePutUser;
+import api.lifeplanner.services.usr.user.delete.structures.RequestDeleteUser;
+import api.lifeplanner.services.usr.user.delete.handler.HandlerDeleteUser;
+import api.lifeplanner.services.usr.user.delete.structures.ResponseDeleteUser;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
 import api.lifeplanner.models.structures.base.BaseResponse;
@@ -46,7 +46,7 @@ public class UserController {
      * Web Service Get User
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_USER)
+    @GetMapping(EnumTypeEndpoint.GET_USER)
     public BaseResponse<List<ResponseGetUser>> getUser(
         @RequestBody(required = false) RequestGetUser request,
         HttpServletRequest httpRequest
@@ -62,7 +62,7 @@ public class UserController {
      * Web Service Post User
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_USER)
+    @PostMapping(EnumTypeEndpoint.POST_USER)
     public BaseResponse<List<ResponsePostUser>> postUser(@RequestBody(required = true) RequestPostUser request) {
 
         request.validate();
@@ -74,7 +74,7 @@ public class UserController {
      * Web Service Put User
      */
 
-    @PutMapping(EnumTypeEndpoint.WEB_SERVICE_PUT_USER)
+    @PutMapping(EnumTypeEndpoint.PUT_USER)
     public BaseResponse<List<ResponsePutUser>> putUser(@RequestBody(required = true) RequestPutUser request) {
 
         request.validate();
@@ -86,7 +86,7 @@ public class UserController {
      * Web Service Delete User
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_USER)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_USER)
     public BaseResponse<List<ResponseDeleteUser>> deleteUser(@RequestBody(required = true) RequestDeleteUser request) {
 
         request.validate();

@@ -4,15 +4,15 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.handler.HandlerDeleteTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.RequestDeleteTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServiceDeleteTaskDependency.structures.ResponseDeleteTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.handler.HandlerGetTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.RequestGetTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServiceGetTaskDependency.structures.ResponseGetTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.handler.HandlerPostTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.RequestPostTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.webServicePostTaskDependency.structures.ResponsePostTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.delete.handler.HandlerDeleteTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.delete.structures.RequestDeleteTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.delete.structures.ResponseDeleteTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.get.handler.HandlerGetTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.get.structures.RequestGetTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.get.structures.ResponseGetTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.post.handler.HandlerPostTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.post.structures.RequestPostTaskDependency;
+import api.lifeplanner.services.tsk.taskdependency.post.structures.ResponsePostTaskDependency;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -51,7 +51,7 @@ public class TaskDependencyController {
      * Web Service Get Task Dependency
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_TASK_DEPENDENCY)
+    @GetMapping(EnumTypeEndpoint.GET_TASK_DEPENDENCY)
     public BaseResponse<List<ResponseGetTaskDependency>> getTaskDependency(
         @RequestBody(required = false) RequestGetTaskDependency request,
         HttpServletRequest httpRequest,
@@ -67,7 +67,7 @@ public class TaskDependencyController {
      * Web Service Post Task Dependency
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_TASK_DEPENDENCY)
+    @PostMapping(EnumTypeEndpoint.POST_TASK_DEPENDENCY)
     public BaseResponse<List<ResponsePostTaskDependency>> postTaskDependency(
         @RequestBody(required = true) RequestPostTaskDependency request,
         @RequestAttribute("user") User currentUser
@@ -81,7 +81,7 @@ public class TaskDependencyController {
      * Web Service Delete Task Dependency
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_TASK_DEPENDENCY)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TASK_DEPENDENCY)
     public BaseResponse<List<ResponseDeleteTaskDependency>> deleteTaskDependency(
         @RequestBody(required = true) RequestDeleteTaskDependency request,
         @RequestAttribute("user") User currentUser

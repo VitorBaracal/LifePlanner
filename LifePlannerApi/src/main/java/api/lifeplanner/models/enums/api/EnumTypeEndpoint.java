@@ -3,56 +3,111 @@ package api.lifeplanner.models.enums.api;
 /**
  * Created at: 05/02/2026
  * Author: Vitor Guimarães TI
- * Description: Enum responsible for storing API endpoint paths.
+ * Description: API endpoint paths aligned with {@code services/{module}/{entity}/{method}} packages.
  */
 
 public final class EnumTypeEndpoint {
 
     public static final String ENDPOINT_PREFIX = "/api/v1/";
 
-    public static final String WEB_SERVICE_POST_AUTH = ENDPOINT_PREFIX + "webServicePostAuth";
+    /**
+     * Module: Sys
+     * Entity: Auth
+     * Package: services/sys/auth
+     */
+    public static final String AUTH = ENDPOINT_PREFIX + "auth";
 
-    public static final String WEB_SERVICE_GET_USER = ENDPOINT_PREFIX + "webServiceGetUser";
-    public static final String WEB_SERVICE_POST_USER = ENDPOINT_PREFIX + "webServicePostUser";
-    public static final String WEB_SERVICE_PUT_USER = ENDPOINT_PREFIX + "webServicePutUser";
-    public static final String WEB_SERVICE_DELETE_USER = ENDPOINT_PREFIX + "webServiceDeleteUser";
+    /**
+     * Module: Sys
+     * Entity: Log
+     * Package: services/sys/log
+     */
+    public static final String GET_LOG = ENDPOINT_PREFIX + "getLog";
 
-    public static final String WEB_SERVICE_GET_MODULE_USER = ENDPOINT_PREFIX + "webServiceGetModuleUser";
-    public static final String WEB_SERVICE_POST_MODULE_USER = ENDPOINT_PREFIX + "webServicePostModuleUser";
-    public static final String WEB_SERVICE_DELETE_MODULE_USER = ENDPOINT_PREFIX + "webServiceDeleteModuleUser";
+    /**
+     * Module: Sys
+     * Entity: Tag
+     * Package: services/sys/tag
+     */
+    public static final String GET_TAG = ENDPOINT_PREFIX + "getTag";
+    public static final String POST_TAG = ENDPOINT_PREFIX + "postTag";
+    public static final String PUT_TAG = ENDPOINT_PREFIX + "putTag";
+    public static final String DELETE_TAG = ENDPOINT_PREFIX + "deleteTag";
 
-    public static final String WEB_SERVICE_GET_LOG = ENDPOINT_PREFIX + "webServiceGetLog";
+    /**
+     * Module: Tsk
+     * Entity: Sprint
+     * Package: services/tsk/sprint
+     */
+    public static final String GET_SPRINT = ENDPOINT_PREFIX + "getSprint";
+    public static final String POST_SPRINT = ENDPOINT_PREFIX + "postSprint";
+    public static final String PUT_SPRINT = ENDPOINT_PREFIX + "putSprint";
+    public static final String DELETE_SPRINT = ENDPOINT_PREFIX + "deleteSprint";
 
-    public static final String WEB_SERVICE_GET_GROUP = ENDPOINT_PREFIX + "webServiceGetGroup";
-    public static final String WEB_SERVICE_POST_GROUP = ENDPOINT_PREFIX + "webServicePostGroup";
-    public static final String WEB_SERVICE_PUT_GROUP = ENDPOINT_PREFIX + "webServicePutGroup";
-    public static final String WEB_SERVICE_DELETE_GROUP = ENDPOINT_PREFIX + "webServiceDeleteGroup";
+    /**
+     * Module: Tsk
+     * Entity: Task
+     * Package: services/tsk/task
+     */
+    public static final String GET_TASK = ENDPOINT_PREFIX + "getTask";
+    public static final String POST_TASK = ENDPOINT_PREFIX + "postTask";
+    public static final String PUT_TASK = ENDPOINT_PREFIX + "putTask";
+    public static final String DELETE_TASK = ENDPOINT_PREFIX + "deleteTask";
 
-    public static final String WEB_SERVICE_POST_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePostGroupMember";
-    public static final String WEB_SERVICE_PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "webServicePutGroupMember";
-    public static final String WEB_SERVICE_DELETE_GROUP_MEMBER = ENDPOINT_PREFIX + "webServiceDeleteGroupMember";
+    /**
+     * Module: Tsk
+     * Entity: TaskDependency
+     * Package: services/tsk/taskdependency
+     */
+    public static final String GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "getTaskDependency";
+    public static final String POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "postTaskDependency";
+    public static final String DELETE_TASK_DEPENDENCY = ENDPOINT_PREFIX + "deleteTaskDependency";
 
-    public static final String WEB_SERVICE_GET_TAG = ENDPOINT_PREFIX + "webServiceGetTag";
-    public static final String WEB_SERVICE_POST_TAG = ENDPOINT_PREFIX + "webServicePostTag";
-    public static final String WEB_SERVICE_PUT_TAG = ENDPOINT_PREFIX + "webServicePutTag";
-    public static final String WEB_SERVICE_DELETE_TAG = ENDPOINT_PREFIX + "webServiceDeleteTag";
+    /**
+     * Module: Tsk
+     * Entity: TaskTag
+     * Package: services/tsk/tasktag
+     */
+    public static final String POST_TASK_TAG = ENDPOINT_PREFIX + "postTaskTag";
+    public static final String DELETE_TASK_TAG = ENDPOINT_PREFIX + "deleteTaskTag";
 
-    public static final String WEB_SERVICE_GET_SPRINT = ENDPOINT_PREFIX + "webServiceGetSprint";
-    public static final String WEB_SERVICE_POST_SPRINT = ENDPOINT_PREFIX + "webServicePostSprint";
-    public static final String WEB_SERVICE_PUT_SPRINT = ENDPOINT_PREFIX + "webServicePutSprint";
-    public static final String WEB_SERVICE_DELETE_SPRINT = ENDPOINT_PREFIX + "webServiceDeleteSprint";
+    /**
+     * Module: Usr
+     * Entity: GroupMember
+     * Package: services/usr/groupmember
+     */
+    public static final String POST_GROUP_MEMBER = ENDPOINT_PREFIX + "postGroupMember";
+    public static final String PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "putGroupMember";
+    public static final String DELETE_GROUP_MEMBER = ENDPOINT_PREFIX + "deleteGroupMember";
 
-    public static final String WEB_SERVICE_GET_TASK = ENDPOINT_PREFIX + "webServiceGetTask";
-    public static final String WEB_SERVICE_POST_TASK = ENDPOINT_PREFIX + "webServicePostTask";
-    public static final String WEB_SERVICE_PUT_TASK = ENDPOINT_PREFIX + "webServicePutTask";
-    public static final String WEB_SERVICE_DELETE_TASK = ENDPOINT_PREFIX + "webServiceDeleteTask";
+    /**
+     * Module: Usr
+     * Entity: ModuleUser
+     * Package: services/usr/moduleuser
+     */
+    public static final String GET_MODULE_USER = ENDPOINT_PREFIX + "getModuleUser";
+    public static final String POST_MODULE_USER = ENDPOINT_PREFIX + "postModuleUser";
+    public static final String DELETE_MODULE_USER = ENDPOINT_PREFIX + "deleteModuleUser";
 
-    public static final String WEB_SERVICE_POST_TASK_TAG = ENDPOINT_PREFIX + "webServicePostTaskTag";
-    public static final String WEB_SERVICE_DELETE_TASK_TAG = ENDPOINT_PREFIX + "webServiceDeleteTaskTag";
+    /**
+     * Module: Usr
+     * Entity: User
+     * Package: services/usr/user
+     */
+    public static final String GET_USER = ENDPOINT_PREFIX + "getUser";
+    public static final String POST_USER = ENDPOINT_PREFIX + "postUser";
+    public static final String PUT_USER = ENDPOINT_PREFIX + "putUser";
+    public static final String DELETE_USER = ENDPOINT_PREFIX + "deleteUser";
 
-    public static final String WEB_SERVICE_GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceGetTaskDependency";
-    public static final String WEB_SERVICE_POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServicePostTaskDependency";
-    public static final String WEB_SERVICE_DELETE_TASK_DEPENDENCY = ENDPOINT_PREFIX + "webServiceDeleteTaskDependency";
+    /**
+     * Module: Usr
+     * Entity: Group
+     * Package: services/usr/usergroup
+     */
+    public static final String GET_GROUP = ENDPOINT_PREFIX + "getGroup";
+    public static final String POST_GROUP = ENDPOINT_PREFIX + "postGroup";
+    public static final String PUT_GROUP = ENDPOINT_PREFIX + "putGroup";
+    public static final String DELETE_GROUP = ENDPOINT_PREFIX + "deleteGroup";
 
     private EnumTypeEndpoint() { }
 }

@@ -3,9 +3,9 @@ package api.lifeplanner.controllers.modules.sys;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.sys.log.webServiceGetLog.handler.HandlerGetLog;
-import api.lifeplanner.services.sys.log.webServiceGetLog.structures.RequestGetLog;
-import api.lifeplanner.services.sys.log.webServiceGetLog.structures.ResponseGetLog;
+import api.lifeplanner.services.sys.log.get.handler.HandlerGetLog;
+import api.lifeplanner.services.sys.log.get.structures.RequestGetLog;
+import api.lifeplanner.services.sys.log.get.structures.ResponseGetLog;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -33,7 +33,7 @@ public class LogController {
      * Web Service Get Log
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_LOG)
+    @GetMapping(EnumTypeEndpoint.GET_LOG)
     public BaseResponse<List<ResponseGetLog>> getLog(
         @RequestBody(required = false) RequestGetLog request,
         HttpServletRequest httpRequest

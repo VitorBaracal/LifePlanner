@@ -1,0 +1,92 @@
+package api.lifeplanner.services.tsk.sprint.get.structures;
+
+import api.lifeplanner.models.entities.modules.tsk.Sprint;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+
+import java.time.LocalDateTime;
+
+/**
+ * Created at: 26/04/2026
+ * Author: Vitor Guimarães TI
+ * Description: HTTP response DTO for GET Sprint (Tsk). Projected field set for a single Sprint row.
+ */
+
+@JsonPropertyOrder({ "id", "user", "group", "name", "description", "status", "priority", "startDate", "dueDate", "completedAt", "createdAt", "updatedAt" })
+public class ResponseGetSprint {
+
+    private final Long id;
+    private final Long user;
+    private final Long group;
+    private final String name;
+    private final String description;
+    private final String status;
+    private final String priority;
+    private final LocalDateTime startDate;
+    private final LocalDateTime dueDate;
+    private final LocalDateTime completedAt;
+    private final LocalDateTime createdAt;
+    private final LocalDateTime updatedAt;
+
+    public ResponseGetSprint(Sprint sprint) {
+        this.id = sprint.getId();
+        this.user = sprint.getUser().getId();
+        this.group = sprint.getGroup() != null ? sprint.getGroup().getId() : null;
+        this.name = sprint.getName();
+        this.description = sprint.getDescription();
+        this.status = sprint.getStatus().name();
+        this.priority = sprint.getPriority().name();
+        this.startDate = sprint.getStartDate();
+        this.dueDate = sprint.getDueDate();
+        this.completedAt = sprint.getCompletedAt();
+        this.createdAt = sprint.getCreatedAt();
+        this.updatedAt = sprint.getUpdatedAt();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUser() {
+        return user;
+    }
+
+    public Long getGroup() {
+        return group;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public LocalDateTime getStartDate() {
+        return startDate;
+    }
+
+    public LocalDateTime getDueDate() {
+        return dueDate;
+    }
+
+    public LocalDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+}

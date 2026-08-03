@@ -3,15 +3,15 @@ package api.lifeplanner.controllers.modules.usr;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.handler.HandlerDeleteModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.structures.RequestDeleteModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServiceDeleteModuleUser.structures.ResponseDeleteModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServiceGetModuleUser.handler.HandlerGetModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServiceGetModuleUser.structures.RequestGetModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServiceGetModuleUser.structures.ResponseGetModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServicePostModuleUser.handler.HandlerPostModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServicePostModuleUser.structures.RequestPostModuleUser;
-import api.lifeplanner.services.usr.moduleuser.webServicePostModuleUser.structures.ResponsePostModuleUser;
+import api.lifeplanner.services.usr.moduleuser.delete.handler.HandlerDeleteModuleUser;
+import api.lifeplanner.services.usr.moduleuser.delete.structures.RequestDeleteModuleUser;
+import api.lifeplanner.services.usr.moduleuser.delete.structures.ResponseDeleteModuleUser;
+import api.lifeplanner.services.usr.moduleuser.get.handler.HandlerGetModuleUser;
+import api.lifeplanner.services.usr.moduleuser.get.structures.RequestGetModuleUser;
+import api.lifeplanner.services.usr.moduleuser.get.structures.ResponseGetModuleUser;
+import api.lifeplanner.services.usr.moduleuser.post.handler.HandlerPostModuleUser;
+import api.lifeplanner.services.usr.moduleuser.post.structures.RequestPostModuleUser;
+import api.lifeplanner.services.usr.moduleuser.post.structures.ResponsePostModuleUser;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,7 +49,7 @@ public class ModuleUserController {
      * Web Service Get ModuleUser
      */
 
-    @GetMapping(EnumTypeEndpoint.WEB_SERVICE_GET_MODULE_USER)
+    @GetMapping(EnumTypeEndpoint.GET_MODULE_USER)
     public BaseResponse<List<ResponseGetModuleUser>> getModuleUser(
         @RequestBody(required = false) RequestGetModuleUser request,
         HttpServletRequest httpRequest
@@ -65,7 +65,7 @@ public class ModuleUserController {
      * Web Service Post ModuleUser
      */
 
-    @PostMapping(EnumTypeEndpoint.WEB_SERVICE_POST_MODULE_USER)
+    @PostMapping(EnumTypeEndpoint.POST_MODULE_USER)
     public BaseResponse<List<ResponsePostModuleUser>> postModuleUser(@RequestBody(required = true) RequestPostModuleUser request) {
 
         request.validate();
@@ -77,7 +77,7 @@ public class ModuleUserController {
      * Web Service Delete ModuleUser
      */
 
-    @DeleteMapping(EnumTypeEndpoint.WEB_SERVICE_DELETE_MODULE_USER)
+    @DeleteMapping(EnumTypeEndpoint.DELETE_MODULE_USER)
     public BaseResponse<List<ResponseDeleteModuleUser>> deleteModuleUser(@RequestBody(required = true) RequestDeleteModuleUser request) {
 
         request.validate();
