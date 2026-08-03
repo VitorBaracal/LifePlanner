@@ -33,15 +33,15 @@ public class HandlerGetUser {
 
         Specification<User> spec = (root, query, cb) -> cb.conjunction();
 
-        spec = SpecBuilder.applyIf(spec, request.getId(), UserDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getName(), UserDao::selectWhereName);
-        spec = SpecBuilder.applyIf(spec, request.getUsername(), UserDao::selectWhereUserName);
-        spec = SpecBuilder.applyIf(spec, request.getCpf(), cpf -> UserDao.selectWhereCpf(SystemUtils.onlyDigits(cpf)));
-        spec = SpecBuilder.applyIf(spec, request.getCnpj(), cnpj -> UserDao.selectWhereCnpj(SystemUtils.onlyDigits(cnpj)));
-        spec = SpecBuilder.applyIf(spec, request.getEmail(), UserDao::selectWhereEmail);
-        spec = SpecBuilder.applyIf(spec, request.getStatus(), UserDao::selectWhereStatus);
-        spec = SpecBuilder.applyIf(spec, request.getRole(), UserDao::selectWhereRole);
-        spec = SpecBuilder.applyIf(spec, request.getPlan(), UserDao::selectWherePlan);
+        spec = SpecBuilder.applyAny(spec, request.getId(), UserDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getName(), UserDao::selectWhereName);
+        spec = SpecBuilder.applyAny(spec, request.getUsername(), UserDao::selectWhereUserName);
+        spec = SpecBuilder.applyAny(spec, request.getCpf(), cpf -> UserDao.selectWhereCpf(SystemUtils.onlyDigits(cpf)));
+        spec = SpecBuilder.applyAny(spec, request.getCnpj(), cnpj -> UserDao.selectWhereCnpj(SystemUtils.onlyDigits(cnpj)));
+        spec = SpecBuilder.applyAny(spec, request.getEmail(), UserDao::selectWhereEmail);
+        spec = SpecBuilder.applyAny(spec, request.getStatus(), UserDao::selectWhereStatus);
+        spec = SpecBuilder.applyAny(spec, request.getRole(), UserDao::selectWhereRole);
+        spec = SpecBuilder.applyAny(spec, request.getPlan(), UserDao::selectWherePlan);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, UserDao.CREATED_DATE_AXIS);
         spec = SpecBuilder.applyUpdatedDateFilters(spec, request, UserDao.UPDATED_DATE_AXIS);
 

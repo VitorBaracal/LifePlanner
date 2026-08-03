@@ -8,6 +8,7 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.models.exceptions.types.OperationException;
+import api.lifeplanner.models.structures.filters.MultiValue;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -63,6 +64,17 @@ public class EffectiveUserService {
             return null;
         }
         return optionalUserIdsFromRequest;
+    }
+
+    /**
+     * Same as {@link #resolveListFilterUserIds(User, List)} using {@link MultiValue}.
+     */
+    public MultiValue<Long> resolveListFilterUserIds(User caller, MultiValue<Long> optionalUserIdsFromRequest) {
+        List<Long> resolved = resolveListFilterUserIds(
+            caller,
+            optionalUserIdsFromRequest == null ? null : optionalUserIdsFromRequest.values()
+        );
+        return resolved == null || resolved.isEmpty() ? null : MultiValue.of(resolved);
     }
 
     /**

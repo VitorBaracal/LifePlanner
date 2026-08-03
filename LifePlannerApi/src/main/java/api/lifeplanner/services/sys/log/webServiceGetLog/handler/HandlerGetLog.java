@@ -31,16 +31,16 @@ public class HandlerGetLog {
 
         Specification<Log> spec = (root, query, cb) -> cb.conjunction();
 
-        spec = SpecBuilder.applyIf(spec, request.getId(), LogDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getEndpoint(), LogDao::selectWhereEndpoint);
-        spec = SpecBuilder.applyIf(spec, request.getMethod(), LogDao::selectWhereHttpMethod);
-        spec = SpecBuilder.applyIf(spec, request.getStatusCode(), LogDao::selectWhereStatusCode);
-        spec = SpecBuilder.applyIf(spec, request.getStatus(), LogDao::selectWhereStatus);
-        spec = SpecBuilder.applyIf(spec, request.getDuration(), LogDao::selectWhereDurationMs);
-        spec = SpecBuilder.applyIf(spec, request.getRelatedId(), LogDao::selectWhereRelatedId);
-        spec = SpecBuilder.applyIf(spec, request.getUserId(), LogDao::selectWhereUserId);
-        spec = SpecBuilder.applyIf(spec, request.getIp(), LogDao::selectWhereIpAddress);
-        spec = SpecBuilder.applyIf(spec, request.getErrorCode(), LogDao::selectWhereErrorCode);
+        spec = SpecBuilder.applyAny(spec, request.getId(), LogDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getEndpoint(), LogDao::selectWhereEndpoint);
+        spec = SpecBuilder.applyAny(spec, request.getMethod(), LogDao::selectWhereHttpMethod);
+        spec = SpecBuilder.applyAny(spec, request.getStatusCode(), LogDao::selectWhereStatusCode);
+        spec = SpecBuilder.applyAny(spec, request.getStatus(), LogDao::selectWhereStatus);
+        spec = SpecBuilder.applyAny(spec, request.getDuration(), LogDao::selectWhereDurationMs);
+        spec = SpecBuilder.applyAny(spec, request.getRelatedId(), LogDao::selectWhereRelatedId);
+        spec = SpecBuilder.applyAny(spec, request.getUserId(), LogDao::selectWhereUserId);
+        spec = SpecBuilder.applyAny(spec, request.getIp(), LogDao::selectWhereIpAddress);
+        spec = SpecBuilder.applyAny(spec, request.getErrorCode(), LogDao::selectWhereErrorCode);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, LogDao.CREATED_DATE_AXIS);
 
         return SpecBuilder.findAll(logDao, spec, request.getPagination(), Sort.by("id").ascending())

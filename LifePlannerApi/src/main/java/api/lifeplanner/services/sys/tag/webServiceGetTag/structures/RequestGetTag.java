@@ -5,6 +5,7 @@ import api.lifeplanner.models.enums.api.EnumFieldVisibility;
 import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 25/04/2026
@@ -23,7 +24,7 @@ public class RequestGetTag extends BaseFilters {
         length = 20,
         description = "Optional filter by tag id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -33,7 +34,7 @@ public class RequestGetTag extends BaseFilters {
         description = "Optional filter by owner user id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.MODULE_ID,
@@ -42,7 +43,7 @@ public class RequestGetTag extends BaseFilters {
         length = 20,
         description = "Optional filter by module id."
     )
-    private Long moduleId;
+    private MultiValue<Long> moduleId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -51,7 +52,7 @@ public class RequestGetTag extends BaseFilters {
         length = 50,
         description = "Optional filter by tag name (partial match, case-insensitive)."
     )
-    private String name;
+    private MultiValue<String> name;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.COLOR,
@@ -60,45 +61,45 @@ public class RequestGetTag extends BaseFilters {
         length = 7,
         description = "Optional filter by exact color value (e.g. hex #RRGGBB)."
     )
-    private String color;
+    private MultiValue<String> color;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public Long getModuleId() {
+    public MultiValue<Long> getModuleId() {
         return moduleId;
     }
 
-    public void setModuleId(Long moduleId) {
+    public void setModuleId(MultiValue<Long> moduleId) {
         this.moduleId = moduleId;
     }
 
-    public String getName() {
+    public MultiValue<String> getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(MultiValue<String> name) {
         this.name = name;
     }
 
-    public String getColor() {
+    public MultiValue<String> getColor() {
         return color;
     }
 
-    public void setColor(String color) {
+    public void setColor(MultiValue<String> color) {
         this.color = color;
     }
 }

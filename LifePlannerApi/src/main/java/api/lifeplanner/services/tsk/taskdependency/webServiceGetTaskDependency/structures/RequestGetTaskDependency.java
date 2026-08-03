@@ -6,6 +6,7 @@ import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.enums.modules.tsk.EnumTaskDependencyType;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 04/06/2026
@@ -24,7 +25,7 @@ public class RequestGetTaskDependency extends BaseFilters {
         length = 20,
         description = "Optional filter by dependency id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -34,7 +35,7 @@ public class RequestGetTaskDependency extends BaseFilters {
         description = "Optional filter by user who created the link (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.ORIGIN_TASK_ID,
@@ -43,7 +44,7 @@ public class RequestGetTaskDependency extends BaseFilters {
         length = 20,
         description = "Optional filter by origin task id."
     )
-    private Long originTaskId;
+    private MultiValue<Long> originTaskId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TARGET_TASK_ID,
@@ -52,7 +53,7 @@ public class RequestGetTaskDependency extends BaseFilters {
         length = 20,
         description = "Optional filter by target task id."
     )
-    private Long targetTaskId;
+    private MultiValue<Long> targetTaskId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TYPE,
@@ -62,45 +63,45 @@ public class RequestGetTaskDependency extends BaseFilters {
         length = 0,
         description = "Optional filter by dependency type."
     )
-    private String type;
+    private MultiValue<String> type;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public Long getOriginTaskId() {
+    public MultiValue<Long> getOriginTaskId() {
         return originTaskId;
     }
 
-    public void setOriginTaskId(Long originTaskId) {
+    public void setOriginTaskId(MultiValue<Long> originTaskId) {
         this.originTaskId = originTaskId;
     }
 
-    public Long getTargetTaskId() {
+    public MultiValue<Long> getTargetTaskId() {
         return targetTaskId;
     }
 
-    public void setTargetTaskId(Long targetTaskId) {
+    public void setTargetTaskId(MultiValue<Long> targetTaskId) {
         this.targetTaskId = targetTaskId;
     }
 
-    public String getType() {
+    public MultiValue<String> getType() {
         return type;
     }
 
-    public void setType(String type) {
+    public void setType(MultiValue<String> type) {
         this.type = type;
     }
 }

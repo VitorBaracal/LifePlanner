@@ -41,13 +41,16 @@ public class HandlerGetTaskDependency {
 
         Specification<TaskDependency> spec = (root, query, cb) -> cb.conjunction();
 
-        Long filterUserId = effectiveUserService.resolveListFilterUserId(caller, request.getUserId());
-        spec = SpecBuilder.applyIf(spec, filterUserId, TaskDependencyDao::selectWhereUserId);
+        spec = SpecBuilder.applyAny(
+            spec,
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            TaskDependencyDao::selectWhereUserId
+        );
 
-        spec = SpecBuilder.applyIf(spec, request.getId(), TaskDependencyDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getOriginTaskId(), TaskDependencyDao::selectWhereOriginTaskId);
-        spec = SpecBuilder.applyIf(spec, request.getTargetTaskId(), TaskDependencyDao::selectWhereTargetTaskId);
-        spec = SpecBuilder.applyIf(
+        spec = SpecBuilder.applyAny(spec, request.getId(), TaskDependencyDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getOriginTaskId(), TaskDependencyDao::selectWhereOriginTaskId);
+        spec = SpecBuilder.applyAny(spec, request.getTargetTaskId(), TaskDependencyDao::selectWhereTargetTaskId);
+        spec = SpecBuilder.applyAny(
             spec,
             request.getType(),
             type -> TaskDependencyDao.selectWhereType(EnumTaskDependencyType.valueOf(type.toUpperCase()))

@@ -6,6 +6,7 @@ import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 01/05/2026
@@ -23,7 +24,7 @@ public class RequestGetGroup extends BaseFilters {
         description = "Optional filter by group id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -33,7 +34,7 @@ public class RequestGetGroup extends BaseFilters {
         description = "Optional filter by group name (partial match, case-insensitive; admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private String name;
+    private MultiValue<String> name;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS,
@@ -44,29 +45,29 @@ public class RequestGetGroup extends BaseFilters {
         description = "Optional filter by group status (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private String status;
+    private MultiValue<String> status;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public String getName() {
+    public MultiValue<String> getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(MultiValue<String> name) {
         this.name = name;
     }
 
-    public String getStatus() {
+    public MultiValue<String> getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(MultiValue<String> status) {
         this.status = status;
     }
 }

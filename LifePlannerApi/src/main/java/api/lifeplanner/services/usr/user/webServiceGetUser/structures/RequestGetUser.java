@@ -7,10 +7,11 @@ import api.lifeplanner.models.enums.modules.usr.EnumUserPlan;
 import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 06/03/2026
- * Author: Vitor Guimar├úes TI
+ * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
  * Description: HTTP request DTO for GET User (Usr). Extends {@link BaseFilters}; carries optional filter fields and pagination for listing User records.
@@ -25,7 +26,7 @@ public class RequestGetUser extends BaseFilters {
         length = 20,
         description = "Optional filter by user id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -34,7 +35,7 @@ public class RequestGetUser extends BaseFilters {
         length = 120,
         description = "Optional filter by user name."
     )
-    private String name;
+    private MultiValue<String> name;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USERNAME,
@@ -43,7 +44,7 @@ public class RequestGetUser extends BaseFilters {
         length = 60,
         description = "Optional filter by username."
     )
-    private String username;
+    private MultiValue<String> username;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.CPF,
@@ -52,7 +53,7 @@ public class RequestGetUser extends BaseFilters {
         length = 14,
         description = "Optional filter by cpf."
     )
-    private String cpf;
+    private MultiValue<String> cpf;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.CNPJ,
@@ -61,7 +62,7 @@ public class RequestGetUser extends BaseFilters {
         length = 18,
         description = "Optional filter by cnpj."
     )
-    private String cnpj;
+    private MultiValue<String> cnpj;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.EMAIL,
@@ -70,7 +71,7 @@ public class RequestGetUser extends BaseFilters {
         length = 150,
         description = "Optional filter by email address."
     )
-    private String email;
+    private MultiValue<String> email;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS,
@@ -80,7 +81,7 @@ public class RequestGetUser extends BaseFilters {
         length = 20,
         description = "Optional filter by user status."
     )
-    private String status;
+    private MultiValue<String> status;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.ROLE,
@@ -90,7 +91,7 @@ public class RequestGetUser extends BaseFilters {
         length = 20,
         description = "Optional filter by user role."
     )
-    private String role;
+    private MultiValue<String> role;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.PLAN,
@@ -100,81 +101,77 @@ public class RequestGetUser extends BaseFilters {
         length = 20,
         description = "Optional filter by user plan type."
     )
-    private String plan;
+    private MultiValue<String> plan;
 
-    /**
-     * Getters and Setters
-     */
-
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public String getName() {
+    public MultiValue<String> getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(MultiValue<String> name) {
         this.name = name;
     }
 
-    public String getUsername() {
+    public MultiValue<String> getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {
+    public void setUsername(MultiValue<String> username) {
         this.username = username;
     }
 
-    public String getCpf() {
+    public MultiValue<String> getCpf() {
         return cpf;
     }
 
-    public void setCpf(String cpf) {
+    public void setCpf(MultiValue<String> cpf) {
         this.cpf = cpf;
     }
 
-    public String getCnpj() {
+    public MultiValue<String> getCnpj() {
         return cnpj;
     }
 
-    public void setCnpj(String cnpj) {
+    public void setCnpj(MultiValue<String> cnpj) {
         this.cnpj = cnpj;
     }
 
-    public String getEmail() {
+    public MultiValue<String> getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(MultiValue<String> email) {
         this.email = email;
     }
 
-    public String getStatus() {
+    public MultiValue<String> getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(MultiValue<String> status) {
         this.status = status;
     }
 
-    public String getRole() {
+    public MultiValue<String> getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(MultiValue<String> role) {
         this.role = role;
     }
 
-    public String getPlan() {
+    public MultiValue<String> getPlan() {
         return plan;
     }
 
-    public void setPlan(String plan) {
+    public void setPlan(MultiValue<String> plan) {
         this.plan = plan;
     }
 }
