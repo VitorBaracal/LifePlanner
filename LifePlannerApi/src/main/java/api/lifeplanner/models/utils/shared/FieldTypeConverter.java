@@ -5,6 +5,10 @@ import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.exceptions.types.FailureException;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Created at: 02/08/2026
  * Author: Vitor Guimarães TI
@@ -32,11 +36,34 @@ public final class FieldTypeConverter {
                 return parseInteger(fieldName, rawValue);
             case BOOLEAN:
                 return Boolean.valueOf(rawValue);
-            case ARRAY:
             case DECIMAL:
+                return parseDecimal(fieldName, rawValue);
+            case ARRAY:
             default:
                 throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
         }
+    }
+
+    /**
+     * Splits a comma-separated query value into a typed list for multi-value filters.
+     */
+    public static List<Object> fromCommaSeparated(BaseFieldAnnotation annotation, String rawValue) {
+        String[] parts = rawValue.split(",");
+        List<Object> values = new ArrayList<>();
+
+        for (String part : parts) {
+            String trimmed = part.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            values.add(fromString(annotation, trimmed));
+        }
+
+        if (values.isEmpty()) {
+            throw new FailureException(EnumMessageFailure.FEX00026, annotation.fieldName().name());
+        }
+
+        return values;
     }
 
     public static Long parseLong(String fieldName, String rawValue) {
@@ -52,6 +79,14 @@ public final class FieldTypeConverter {
             return Integer.valueOf(rawValue);
         } catch (NumberFormatException e) {
             throw new FailureException(EnumMessageFailure.FEX00022, fieldName, EnumTypeData.INTEGER.name());
+        }
+    }
+
+    public static BigDecimal parseDecimal(String fieldName, String rawValue) {
+        try {
+            return new BigDecimal(rawValue);
+        } catch (NumberFormatException e) {
+            throw new FailureException(EnumMessageFailure.FEX00022, fieldName, EnumTypeData.DECIMAL.name());
         }
     }
 }
