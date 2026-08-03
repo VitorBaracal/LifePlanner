@@ -75,22 +75,22 @@ public class RequestGetLog extends BaseFilters {
     private MultiValue<Integer> duration;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.RELATED_ID,
+        fieldName = EnumTypeField.RELATED,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by log related id."
     )
-    private MultiValue<Long> relatedId;
+    private MultiValue<Long> related;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by log user id."
     )
-    private MultiValue<Long> userId;
+    private MultiValue<Long> user;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.IP,
@@ -158,20 +158,20 @@ public class RequestGetLog extends BaseFilters {
         this.duration = duration;
     }
 
-    public MultiValue<Long> getRelatedId() {
-        return relatedId;
+    public MultiValue<Long> getRelated() {
+        return related;
     }
 
-    public void setRelatedId(MultiValue<Long> relatedId) {
-        this.relatedId = relatedId;
+    public void setRelated(MultiValue<Long> related) {
+        this.related = related;
     }
 
-    public MultiValue<Long> getUserId() {
-        return userId;
+    public MultiValue<Long> getUser() {
+        return user;
     }
 
-    public void setUserId(MultiValue<Long> userId) {
-        this.userId = userId;
+    public void setUser(MultiValue<Long> user) {
+        this.user = user;
     }
 
     public MultiValue<String> getIp() {

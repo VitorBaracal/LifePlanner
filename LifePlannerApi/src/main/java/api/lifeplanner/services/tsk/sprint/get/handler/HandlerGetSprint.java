@@ -41,12 +41,12 @@ public class HandlerGetSprint {
 
         spec = SpecBuilder.applyAny(
             spec,
-            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUser()),
             SprintDao::selectWhereUserId
         );
 
         spec = SpecBuilder.applyAny(spec, request.getId(), SprintDao::selectWhereId);
-        spec = SpecBuilder.applyAny(spec, request.getGroupId(), SprintDao::selectWhereGroupId);
+        spec = SpecBuilder.applyAny(spec, request.getGroup(), SprintDao::selectWhereGroupId);
         spec = SpecBuilder.applyAny(spec, request.getName(), SprintDao::selectWhereName);
         spec = SpecBuilder.applyAny(spec, request.getStatus(), s -> SprintDao.selectWhereStatus(EnumSprintStatus.valueOf(s.toUpperCase())));
         spec = SpecBuilder.applyAny(spec, request.getPriority(), p -> SprintDao.selectWherePriority(EnumSprintPriority.valueOf(p.toUpperCase())));

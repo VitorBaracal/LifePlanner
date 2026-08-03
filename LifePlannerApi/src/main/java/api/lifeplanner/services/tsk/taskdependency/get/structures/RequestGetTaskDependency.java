@@ -28,32 +28,32 @@ public class RequestGetTaskDependency extends BaseFilters {
     private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by user who created the link (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private MultiValue<Long> userId;
+    private MultiValue<Long> user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.ORIGIN_TASK_ID,
+        fieldName = EnumTypeField.ORIGIN_TASK,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by origin task id."
     )
-    private MultiValue<Long> originTaskId;
+    private MultiValue<Long> originTask;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.TARGET_TASK_ID,
+        fieldName = EnumTypeField.TARGET_TASK,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by target task id."
     )
-    private MultiValue<Long> targetTaskId;
+    private MultiValue<Long> targetTask;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TYPE,
@@ -73,28 +73,28 @@ public class RequestGetTaskDependency extends BaseFilters {
         this.id = id;
     }
 
-    public MultiValue<Long> getUserId() {
-        return userId;
+    public MultiValue<Long> getUser() {
+        return user;
     }
 
-    public void setUserId(MultiValue<Long> userId) {
-        this.userId = userId;
+    public void setUser(MultiValue<Long> user) {
+        this.user = user;
     }
 
-    public MultiValue<Long> getOriginTaskId() {
-        return originTaskId;
+    public MultiValue<Long> getOriginTask() {
+        return originTask;
     }
 
-    public void setOriginTaskId(MultiValue<Long> originTaskId) {
-        this.originTaskId = originTaskId;
+    public void setOriginTask(MultiValue<Long> originTask) {
+        this.originTask = originTask;
     }
 
-    public MultiValue<Long> getTargetTaskId() {
-        return targetTaskId;
+    public MultiValue<Long> getTargetTask() {
+        return targetTask;
     }
 
-    public void setTargetTaskId(MultiValue<Long> targetTaskId) {
-        this.targetTaskId = targetTaskId;
+    public void setTargetTask(MultiValue<Long> targetTask) {
+        this.targetTask = targetTask;
     }
 
     public MultiValue<String> getType() {

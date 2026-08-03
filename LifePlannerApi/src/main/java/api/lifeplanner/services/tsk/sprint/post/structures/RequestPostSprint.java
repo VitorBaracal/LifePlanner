@@ -17,14 +17,14 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostSprint extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional owner user id when creating for another account (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private Long user;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -82,12 +82,12 @@ public class RequestPostSprint extends BaseRequest {
     )
     private String dueDate;
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(Long user) {
+        this.user = user;
     }
 
     public String getName() {

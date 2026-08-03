@@ -15,13 +15,13 @@ import java.util.List;
  * Description: HTTP response DTO for GET Task (Tsk). Projected field set for a single Task row, including linked tags.
  */
 
-@JsonPropertyOrder({ "id", "userId", "groupId", "sprintId", "title", "description", "status", "priority", "startDate", "dueDate", "completedAt", "tags", "createdAt", "updatedAt" })
+@JsonPropertyOrder({ "id", "user", "group", "sprint", "title", "description", "status", "priority", "startDate", "dueDate", "completedAt", "tags", "createdAt", "updatedAt" })
 public class ResponseGetTask {
 
     private final Long id;
-    private final Long userId;
-    private final Long groupId;
-    private final Long sprintId;
+    private final Long user;
+    private final Long group;
+    private final Long sprint;
     private final String title;
     private final String description;
     private final String status;
@@ -35,9 +35,9 @@ public class ResponseGetTask {
 
     public ResponseGetTask(Task task, List<ResponseGetTaskTagItem> tags) {
         this.id = task.getId();
-        this.userId = task.getUser().getId();
-        this.groupId = task.getGroup() != null ? task.getGroup().getId() : null;
-        this.sprintId = task.getSprint().getId();
+        this.user = task.getUser().getId();
+        this.group = task.getGroup() != null ? task.getGroup().getId() : null;
+        this.sprint = task.getSprint().getId();
         this.title = task.getTitle();
         this.description = task.getDescription();
         this.status = task.getStatus().name();
@@ -54,16 +54,16 @@ public class ResponseGetTask {
         return id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public Long getGroupId() {
-        return groupId;
+    public Long getGroup() {
+        return group;
     }
 
-    public Long getSprintId() {
-        return sprintId;
+    public Long getSprint() {
+        return sprint;
     }
 
     public String getTitle() {

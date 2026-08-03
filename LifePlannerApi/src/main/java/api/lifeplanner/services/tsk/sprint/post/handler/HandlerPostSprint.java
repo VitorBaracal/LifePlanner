@@ -39,7 +39,7 @@ public class HandlerPostSprint {
     @Transactional
     public ResponsePostSprint execute(RequestPostSprint request, User caller) {
 
-        User user = effectiveUserService.resolveOwner(caller, request.getUserId());
+        User user = effectiveUserService.resolveOwner(caller, request.getUser());
 
         String trimmedName = request.getName().trim();
         if (sprintDao.existsByUserIdAndNameIgnoreCase(user.getId(), trimmedName)) {

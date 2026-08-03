@@ -51,13 +51,13 @@ public class HandlerGetTask {
 
         spec = SpecBuilder.applyAny(
             spec,
-            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUser()),
             TaskDao::selectWhereUserId
         );
 
         spec = SpecBuilder.applyAny(spec, request.getId(), TaskDao::selectWhereId);
-        spec = SpecBuilder.applyAny(spec, request.getGroupId(), TaskDao::selectWhereGroupId);
-        spec = SpecBuilder.applyAny(spec, request.getSprintId(), TaskDao::selectWhereSprintId);
+        spec = SpecBuilder.applyAny(spec, request.getGroup(), TaskDao::selectWhereGroupId);
+        spec = SpecBuilder.applyAny(spec, request.getSprint(), TaskDao::selectWhereSprintId);
         spec = SpecBuilder.applyAny(spec, request.getTitle(), TaskDao::selectWhereTitle);
         spec = SpecBuilder.applyAny(spec, request.getStatus(), s -> TaskDao.selectWhereStatus(EnumTaskStatus.valueOf(s.toUpperCase())));
         spec = SpecBuilder.applyAny(spec, request.getPriority(), p -> TaskDao.selectWherePriority(EnumTaskPriority.valueOf(p.toUpperCase())));
@@ -83,8 +83,8 @@ public class HandlerGetTask {
         List<TaskTag> taskTags = taskTagDao.findAllByTask_IdInFetchTag(taskIds);
 
         for (TaskTag taskTag : taskTags) {
-            Long taskId = taskTag.getTask().getId();
-            tagsByTaskId.computeIfAbsent(taskId, ignored -> new ArrayList<>())
+            Long task = taskTag.getTask().getId();
+            tagsByTaskId.computeIfAbsent(task, ignored -> new ArrayList<>())
                 .add(new ResponseGetTaskTagItem(taskTag.getTag()));
         }
 

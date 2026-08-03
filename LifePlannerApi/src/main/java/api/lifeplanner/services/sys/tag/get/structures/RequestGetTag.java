@@ -27,23 +27,23 @@ public class RequestGetTag extends BaseFilters {
     private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by owner user id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private MultiValue<Long> userId;
+    private MultiValue<Long> user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.MODULE_ID,
+        fieldName = EnumTypeField.MODULE,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by module id."
     )
-    private MultiValue<Long> moduleId;
+    private MultiValue<Long> module;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -71,20 +71,20 @@ public class RequestGetTag extends BaseFilters {
         this.id = id;
     }
 
-    public MultiValue<Long> getUserId() {
-        return userId;
+    public MultiValue<Long> getUser() {
+        return user;
     }
 
-    public void setUserId(MultiValue<Long> userId) {
-        this.userId = userId;
+    public void setUser(MultiValue<Long> user) {
+        this.user = user;
     }
 
-    public MultiValue<Long> getModuleId() {
-        return moduleId;
+    public MultiValue<Long> getModule() {
+        return module;
     }
 
-    public void setModuleId(MultiValue<Long> moduleId) {
-        this.moduleId = moduleId;
+    public void setModule(MultiValue<Long> module) {
+        this.module = module;
     }
 
     public MultiValue<String> getName() {

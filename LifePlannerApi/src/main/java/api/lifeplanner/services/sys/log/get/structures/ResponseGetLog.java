@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 
 @JsonPropertyOrder({
     "id", "endpoint", "method", "statusCode", "status", "durationMs",
-    "relatedId", "userId", "apikeyPrefix", "ip", "errorCode", "createdAt"
+    "related", "user", "apikeyPrefix", "ip", "errorCode", "createdAt"
 })
 public class ResponseGetLog {
 
@@ -25,8 +25,8 @@ public class ResponseGetLog {
     private final Integer statusCode;
     private final String status;
     private final Long durationMs;
-    private final Long relatedId;
-    private final Long userId;
+    private final Long related;
+    private final Long user;
     private final String apikeyPrefix;
     private final String ip;
     private final String errorCode;
@@ -39,8 +39,8 @@ public class ResponseGetLog {
         this.statusCode = log.getStatusCode();
         this.status = log.getStatus().toString();
         this.durationMs = log.getDurationMs();
-        this.relatedId = log.getRelatedId();
-        this.userId = log.getUser() != null ? log.getUser().getId() : null;
+        this.related = log.getRelatedId();
+        this.user = log.getUser() != null ? log.getUser().getId() : null;
         this.apikeyPrefix = log.getApikeyPrefix();
         this.ip = log.getIpAddress();
         this.errorCode = log.getErrorCode();
@@ -71,12 +71,12 @@ public class ResponseGetLog {
         return durationMs;
     }
 
-    public Long getRelatedId() {
-        return relatedId;
+    public Long getRelated() {
+        return related;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
     public String getApikeyPrefix() {

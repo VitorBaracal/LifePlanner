@@ -11,21 +11,21 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
  * Description: Tag summary embedded in GET Task (Tsk) responses for tags linked via tsk_task_tags.
  */
 
-@JsonPropertyOrder({ "tagId", "name", "color" })
+@JsonPropertyOrder({ "tag", "name", "color" })
 public class ResponseGetTaskTagItem {
 
-    private final Long tagId;
+    private final Long tag;
     private final String name;
     private final String color;
 
     public ResponseGetTaskTagItem(Tag tag) {
-        this.tagId = tag.getId();
+        this.tag = tag.getId();
         this.name = tag.getName();
         this.color = tag.getColor();
     }
 
-    public Long getTagId() {
-        return tagId;
+    public Long getTag() {
+        return tag;
     }
 
     public String getName() {

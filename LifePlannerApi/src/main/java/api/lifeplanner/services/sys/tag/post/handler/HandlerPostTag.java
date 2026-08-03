@@ -37,21 +37,21 @@ public class HandlerPostTag {
     @Transactional
     public ResponsePostTag execute(RequestPostTag request, User caller) {
 
-        User user = effectiveUserService.resolveOwner(caller, request.getUserId());
+        User user = effectiveUserService.resolveOwner(caller, request.getUser());
 
         Module module = null;
-        if (request.getModuleId() != null) {
-            module = moduleDao.findById(request.getModuleId())
-                .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00007, request.getModuleId()));
+        if (request.getModule() != null) {
+            module = moduleDao.findById(request.getModule())
+                .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00007, request.getModule()));
         }
 
         String name = request.getName().trim();
-        if (request.getModuleId() == null) {
+        if (request.getModule() == null) {
             if (tagDao.existsByUserIdAndNameIgnoreCaseAndModuleIsNull(user.getId(), name)) {
                 throw new OperationException(EnumMessageOperation.OEX00011);
             }
         } else {
-            if (tagDao.existsByUserIdAndNameIgnoreCaseAndModuleId(user.getId(), name, request.getModuleId())) {
+            if (tagDao.existsByUserIdAndNameIgnoreCaseAndModuleId(user.getId(), name, request.getModule())) {
                 throw new OperationException(EnumMessageOperation.OEX00011);
             }
         }

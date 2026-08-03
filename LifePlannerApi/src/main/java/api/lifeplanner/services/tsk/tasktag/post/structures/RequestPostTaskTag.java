@@ -16,36 +16,36 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostTaskTag extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.TASK_ID,
+        fieldName = EnumTypeField.TASK,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Id of the task to receive the tag."
     )
-    private Long taskId;
+    private Long task;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.TAG_ID,
+        fieldName = EnumTypeField.TAG,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Id of the tag to link to the task."
     )
-    private Long tagId;
+    private Long tag;
 
-    public Long getTaskId() {
-        return taskId;
+    public Long getTask() {
+        return task;
     }
 
-    public void setTaskId(Long taskId) {
-        this.taskId = taskId;
+    public void setTask(Long task) {
+        this.task = task;
     }
 
-    public Long getTagId() {
-        return tagId;
+    public Long getTag() {
+        return tag;
     }
 
-    public void setTagId(Long tagId) {
-        this.tagId = tagId;
+    public void setTag(Long tag) {
+        this.tag = tag;
     }
 }

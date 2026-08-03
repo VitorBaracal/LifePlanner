@@ -13,22 +13,22 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for GET TaskDependency (Tsk).
  */
 
-@JsonPropertyOrder({ "id", "originTaskId", "targetTaskId", "type", "userId", "createdAt" })
+@JsonPropertyOrder({ "id", "originTask", "targetTask", "type", "user", "createdAt" })
 public class ResponseGetTaskDependency {
 
     private final Long id;
-    private final Long originTaskId;
-    private final Long targetTaskId;
+    private final Long originTask;
+    private final Long targetTask;
     private final String type;
-    private final Long userId;
+    private final Long user;
     private final LocalDateTime createdAt;
 
     public ResponseGetTaskDependency(TaskDependency taskDependency) {
         this.id = taskDependency.getId();
-        this.originTaskId = taskDependency.getOriginTask().getId();
-        this.targetTaskId = taskDependency.getTargetTask().getId();
+        this.originTask = taskDependency.getOriginTask().getId();
+        this.targetTask = taskDependency.getTargetTask().getId();
         this.type = taskDependency.getType().name();
-        this.userId = taskDependency.getUser().getId();
+        this.user = taskDependency.getUser().getId();
         this.createdAt = taskDependency.getCreatedAt();
     }
 
@@ -36,20 +36,20 @@ public class ResponseGetTaskDependency {
         return id;
     }
 
-    public Long getOriginTaskId() {
-        return originTaskId;
+    public Long getOriginTask() {
+        return originTask;
     }
 
-    public Long getTargetTaskId() {
-        return targetTaskId;
+    public Long getTargetTask() {
+        return targetTask;
     }
 
     public String getType() {
         return type;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
     public LocalDateTime getCreatedAt() {

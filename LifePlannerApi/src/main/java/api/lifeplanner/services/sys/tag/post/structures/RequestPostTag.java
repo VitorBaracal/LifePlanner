@@ -17,23 +17,23 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostTag extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional owner user id when creating for another account (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private Long user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.MODULE_ID,
+        fieldName = EnumTypeField.MODULE,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional module id for the tag; omit for a global tag."
     )
-    private Long moduleId;
+    private Long module;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -53,20 +53,20 @@ public class RequestPostTag extends BaseRequest {
     )
     private String color;
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(Long user) {
+        this.user = user;
     }
 
-    public Long getModuleId() {
-        return moduleId;
+    public Long getModule() {
+        return module;
     }
 
-    public void setModuleId(Long moduleId) {
-        this.moduleId = moduleId;
+    public void setModule(Long module) {
+        this.module = module;
     }
 
     public String getName() {

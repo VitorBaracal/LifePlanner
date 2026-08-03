@@ -40,12 +40,12 @@ public class HandlerPostModuleUser {
     @Transactional
     public List<ResponsePostModuleUser> execute(RequestPostModuleUser request) {
 
-        User user = userDao.findById(request.getUserId())
+        User user = userDao.findById(request.getUser())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00004));
 
         List<ResponsePostModuleUser> response = new ArrayList<>();
 
-        for (Long moduleId : request.getModulesId()) {
+        for (Long moduleId : request.getModules()) {
 
             Module module = moduleDao.findById(moduleId)
                 .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00007, moduleId));

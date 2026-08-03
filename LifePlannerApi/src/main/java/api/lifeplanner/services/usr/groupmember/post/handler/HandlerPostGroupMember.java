@@ -39,12 +39,12 @@ public class HandlerPostGroupMember {
     @Transactional
     public ResponsePostGroupMember execute(RequestPostGroupMember request, User caller) {
 
-        Group group = groupDao.findById(request.getGroupId())
+        Group group = groupDao.findById(request.getGroup())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00020));
 
         EnumGroupMemberRole callerRole = GroupMemberUtils.resolveCallerRole(caller, group.getId(), groupMemberDao);
 
-        User targetUser = userDao.findById(request.getUserId())
+        User targetUser = userDao.findById(request.getUser())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00004));
 
         if (groupMemberDao.existsByUserId(targetUser.getId())) {

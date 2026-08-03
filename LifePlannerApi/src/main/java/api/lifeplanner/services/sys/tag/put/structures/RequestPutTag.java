@@ -43,13 +43,13 @@ public class RequestPutTag extends BaseRequest {
     private String color;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.MODULE_ID,
+        fieldName = EnumTypeField.MODULE,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional field to update the tag's module id."
     )
-    private Long moduleId;
+    private Long module;
 
     public Long getId() {
         return id;
@@ -75,11 +75,11 @@ public class RequestPutTag extends BaseRequest {
         this.color = color;
     }
 
-    public Long getModuleId() {
-        return moduleId;
+    public Long getModule() {
+        return module;
     }
 
-    public void setModuleId(Long moduleId) {
-        this.moduleId = moduleId;
+    public void setModule(Long module) {
+        this.module = module;
     }
 }

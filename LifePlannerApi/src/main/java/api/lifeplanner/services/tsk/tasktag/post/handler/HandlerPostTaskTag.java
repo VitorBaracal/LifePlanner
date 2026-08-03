@@ -41,12 +41,12 @@ public class HandlerPostTaskTag {
     @Transactional
     public ResponsePostTaskTag execute(RequestPostTaskTag request, User caller) {
 
-        Task task = taskDao.findById(request.getTaskId())
+        Task task = taskDao.findById(request.getTask())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00035));
 
         effectiveUserService.assertTaskAccess(caller, task);
 
-        Tag tag = tagDao.findById(request.getTagId())
+        Tag tag = tagDao.findById(request.getTag())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00010));
 
         effectiveUserService.assertTagAccess(caller, tag);

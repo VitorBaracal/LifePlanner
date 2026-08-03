@@ -47,11 +47,11 @@ public class HandlerPutTask {
         TaskUtils.assertSprintAcceptsTaskChanges(task.getSprint());
 
         EnumTaskStatus statusBefore = task.getStatus();
-        Long sprintId = task.getSprint().getId();
+        Long sprint = task.getSprint().getId();
 
         if (request.getTitle() != null) {
             String trimmedTitle = request.getTitle().trim();
-            if (taskDao.existsBySprint_IdAndTitleIgnoreCaseAndIdNot(sprintId, trimmedTitle, task.getId())) {
+            if (taskDao.existsBySprint_IdAndTitleIgnoreCaseAndIdNot(sprint, trimmedTitle, task.getId())) {
                 throw new OperationException(EnumMessageOperation.OEX00032);
             }
             task.setTitle(trimmedTitle);

@@ -18,36 +18,36 @@ import java.util.List;
 public class RequestPostModuleUser extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Id of the user to be related to the module"
     )
-    private Long userId;
+    private Long user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.MODULES_ID,
+        fieldName = EnumTypeField.MODULES,
         type = EnumTypeData.ARRAY,
         required = true,
         length = 0,
         description = "List of module ids to be related to the user"
     )
-    private List<Long> modulesId;
+    private List<Long> modules;
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(Long user) {
+        this.user = user;
     }
 
-    public List<Long> getModulesId() {
-        return modulesId;
+    public List<Long> getModules() {
+        return modules;
     }
 
-    public void setModulesId(List<Long> modulesId) {
-        this.modulesId = modulesId;
+    public void setModules(List<Long> modules) {
+        this.modules = modules;
     }
 }

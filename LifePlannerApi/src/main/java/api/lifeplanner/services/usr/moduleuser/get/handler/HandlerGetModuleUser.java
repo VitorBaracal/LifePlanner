@@ -32,8 +32,8 @@ public class HandlerGetModuleUser {
         Specification<ModuleUser> spec = (root, query, cb) -> cb.conjunction();
 
         spec = SpecBuilder.applyAny(spec, request.getId(), ModuleUserDao::selectWhereId);
-        spec = SpecBuilder.applyAny(spec, request.getUserId(), ModuleUserDao::selectWhereUserId);
-        spec = SpecBuilder.applyAny(spec, request.getModuleId(), ModuleUserDao::selectWhereModuleId);
+        spec = SpecBuilder.applyAny(spec, request.getUser(), ModuleUserDao::selectWhereUserId);
+        spec = SpecBuilder.applyAny(spec, request.getModule(), ModuleUserDao::selectWhereModuleId);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, ModuleUserDao.CREATED_DATE_AXIS);
 
         return SpecBuilder.findAll(moduleUserDao, spec, request.getPagination(), Sort.by("id").ascending())

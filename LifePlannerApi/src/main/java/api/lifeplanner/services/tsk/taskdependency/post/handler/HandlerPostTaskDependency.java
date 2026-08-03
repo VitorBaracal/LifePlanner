@@ -44,10 +44,10 @@ public class HandlerPostTaskDependency {
     @Transactional
     public ResponsePostTaskDependency execute(RequestPostTaskDependency request, User caller) {
 
-        Task origin = taskDao.findById(request.getOriginTaskId())
+        Task origin = taskDao.findById(request.getOriginTask())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00035));
 
-        Task target = taskDao.findById(request.getTargetTaskId())
+        Task target = taskDao.findById(request.getTargetTask())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00035));
 
         effectiveUserService.assertTaskAccess(caller, origin);

@@ -15,22 +15,22 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostGroupMember extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.GROUP_ID,
+        fieldName = EnumTypeField.GROUP,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Id of the group to add the member to."
     )
-    private Long groupId;
+    private Long group;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Id of the user to be added as a member."
     )
-    private Long userId;
+    private Long user;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.ROLE,
@@ -42,20 +42,20 @@ public class RequestPostGroupMember extends BaseRequest {
     )
     private String role;
 
-    public Long getGroupId() {
-        return groupId;
+    public Long getGroup() {
+        return group;
     }
 
-    public void setGroupId(Long groupId) {
-        this.groupId = groupId;
+    public void setGroup(Long group) {
+        this.group = group;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(Long user) {
+        this.user = user;
     }
 
     public String getRole() {

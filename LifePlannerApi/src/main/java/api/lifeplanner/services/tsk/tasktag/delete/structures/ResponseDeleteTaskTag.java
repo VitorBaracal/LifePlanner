@@ -13,22 +13,22 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for DELETE TaskTag (Tsk). Result payload with the link state before removal.
  */
 
-@JsonPropertyOrder({ "id", "taskId", "tagId", "tagName", "userId", "createdAt" })
+@JsonPropertyOrder({ "id", "task", "tag", "tagName", "user", "createdAt" })
 public class ResponseDeleteTaskTag {
 
     private final Long id;
-    private final Long taskId;
-    private final Long tagId;
+    private final Long task;
+    private final Long tag;
     private final String tagName;
-    private final Long userId;
+    private final Long user;
     private final LocalDateTime createdAt;
 
     public ResponseDeleteTaskTag(TaskTag taskTag) {
         this.id = taskTag.getId();
-        this.taskId = taskTag.getTask().getId();
-        this.tagId = taskTag.getTag().getId();
+        this.task = taskTag.getTask().getId();
+        this.tag = taskTag.getTag().getId();
         this.tagName = taskTag.getTag().getName();
-        this.userId = taskTag.getUser().getId();
+        this.user = taskTag.getUser().getId();
         this.createdAt = taskTag.getCreatedAt();
     }
 
@@ -36,20 +36,20 @@ public class ResponseDeleteTaskTag {
         return id;
     }
 
-    public Long getTaskId() {
-        return taskId;
+    public Long getTask() {
+        return task;
     }
 
-    public Long getTagId() {
-        return tagId;
+    public Long getTag() {
+        return tag;
     }
 
     public String getTagName() {
         return tagName;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
     public LocalDateTime getCreatedAt() {

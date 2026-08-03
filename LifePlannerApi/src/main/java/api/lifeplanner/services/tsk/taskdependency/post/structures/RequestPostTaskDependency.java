@@ -17,22 +17,22 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostTaskDependency extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.ORIGIN_TASK_ID,
+        fieldName = EnumTypeField.ORIGIN_TASK,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Origin task id (parent)."
     )
-    private Long originTaskId;
+    private Long originTask;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.TARGET_TASK_ID,
+        fieldName = EnumTypeField.TARGET_TASK,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Target task id (child)."
     )
-    private Long targetTaskId;
+    private Long targetTask;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TYPE,
@@ -44,20 +44,20 @@ public class RequestPostTaskDependency extends BaseRequest {
     )
     private String type;
 
-    public Long getOriginTaskId() {
-        return originTaskId;
+    public Long getOriginTask() {
+        return originTask;
     }
 
-    public void setOriginTaskId(Long originTaskId) {
-        this.originTaskId = originTaskId;
+    public void setOriginTask(Long originTask) {
+        this.originTask = originTask;
     }
 
-    public Long getTargetTaskId() {
-        return targetTaskId;
+    public Long getTargetTask() {
+        return targetTask;
     }
 
-    public void setTargetTaskId(Long targetTaskId) {
-        this.targetTaskId = targetTaskId;
+    public void setTargetTask(Long targetTask) {
+        this.targetTask = targetTask;
     }
 
     public String getType() {

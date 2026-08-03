@@ -27,24 +27,24 @@ public class RequestGetSprint extends BaseFilters {
     private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by owner user id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private MultiValue<Long> userId;
+    private MultiValue<Long> user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.GROUP_ID,
+        fieldName = EnumTypeField.GROUP,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional filter by group id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private MultiValue<Long> groupId;
+    private MultiValue<Long> group;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -101,20 +101,20 @@ public class RequestGetSprint extends BaseFilters {
         this.id = id;
     }
 
-    public MultiValue<Long> getUserId() {
-        return userId;
+    public MultiValue<Long> getUser() {
+        return user;
     }
 
-    public void setUserId(MultiValue<Long> userId) {
-        this.userId = userId;
+    public void setUser(MultiValue<Long> user) {
+        this.user = user;
     }
 
-    public MultiValue<Long> getGroupId() {
-        return groupId;
+    public MultiValue<Long> getGroup() {
+        return group;
     }
 
-    public void setGroupId(MultiValue<Long> groupId) {
-        this.groupId = groupId;
+    public void setGroup(MultiValue<Long> group) {
+        this.group = group;
     }
 
     public MultiValue<String> getName() {

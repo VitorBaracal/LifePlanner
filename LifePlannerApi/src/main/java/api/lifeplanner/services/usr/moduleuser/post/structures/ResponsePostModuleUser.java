@@ -13,20 +13,20 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for POST ModuleUser (Usr). Result payload for the ModuleUser create operation.
  */
 
-@JsonPropertyOrder({ "id", "userId", "moduleId", "moduleCode", "moduleName", "createdAt" })
+@JsonPropertyOrder({ "id", "user", "module", "moduleCode", "moduleName", "createdAt" })
 public class ResponsePostModuleUser {
 
     private final Long id;
-    private final Long userId;
-    private final Long moduleId;
+    private final Long user;
+    private final Long module;
     private final String moduleCode;
     private final String moduleName;
     private final LocalDateTime createdAt;
 
     public ResponsePostModuleUser(ModuleUser moduleUser) {
         this.id = moduleUser.getId();
-        this.userId = moduleUser.getUser().getId();
-        this.moduleId = moduleUser.getModule().getId();
+        this.user = moduleUser.getUser().getId();
+        this.module = moduleUser.getModule().getId();
         this.moduleCode = moduleUser.getModule().getCode();
         this.moduleName = moduleUser.getModule().getName();
         this.createdAt = moduleUser.getCreatedAt();
@@ -36,12 +36,12 @@ public class ResponsePostModuleUser {
         return id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public Long getModuleId() {
-        return moduleId;
+    public Long getModule() {
+        return module;
     }
 
     public String getModuleCode() {

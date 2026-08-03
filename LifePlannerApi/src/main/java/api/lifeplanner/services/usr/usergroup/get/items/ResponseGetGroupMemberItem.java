@@ -13,11 +13,11 @@ import java.time.LocalDateTime;
  * Description: Group member summary embedded in GET Group (Usr) responses.
  */
 
-@JsonPropertyOrder({ "memberId", "userId", "name", "username", "role", "status", "joinedAt" })
+@JsonPropertyOrder({ "memberId", "user", "name", "username", "role", "status", "joinedAt" })
 public class ResponseGetGroupMemberItem {
 
     private final Long memberId;
-    private final Long userId;
+    private final Long user;
     private final String name;
     private final String username;
     private final String role;
@@ -26,7 +26,7 @@ public class ResponseGetGroupMemberItem {
 
     public ResponseGetGroupMemberItem(GroupMember member) {
         this.memberId = member.getId();
-        this.userId = member.getUser().getId();
+        this.user = member.getUser().getId();
         this.name = member.getUser().getName();
         this.username = member.getUser().getUsername();
         this.role = member.getRole().name();
@@ -38,8 +38,8 @@ public class ResponseGetGroupMemberItem {
         return memberId;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
     public String getName() {

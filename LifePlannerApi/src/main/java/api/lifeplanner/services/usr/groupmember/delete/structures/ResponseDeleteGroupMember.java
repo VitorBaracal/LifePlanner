@@ -11,20 +11,20 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for DELETE GroupMember (Usr). Returns the details of the removed membership record.
  */
 
-@JsonPropertyOrder({ "id", "groupId", "userId", "role", "status", "createdAt" })
+@JsonPropertyOrder({ "id", "group", "user", "role", "status", "createdAt" })
 public class ResponseDeleteGroupMember {
 
     private final Long id;
-    private final Long groupId;
-    private final Long userId;
+    private final Long group;
+    private final Long user;
     private final String role;
     private final String status;
     private final LocalDateTime createdAt;
 
     public ResponseDeleteGroupMember(GroupMember member) {
         this.id = member.getId();
-        this.groupId = member.getGroup().getId();
-        this.userId = member.getUser().getId();
+        this.group = member.getGroup().getId();
+        this.user = member.getUser().getId();
         this.role = member.getRole().name();
         this.status = member.getStatus().name();
         this.createdAt = member.getCreatedAt();
@@ -34,12 +34,12 @@ public class ResponseDeleteGroupMember {
         return id;
     }
 
-    public Long getGroupId() {
-        return groupId;
+    public Long getGroup() {
+        return group;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
     public String getRole() {

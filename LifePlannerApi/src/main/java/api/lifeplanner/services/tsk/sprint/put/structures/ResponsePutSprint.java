@@ -11,12 +11,12 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for PUT Sprint (Tsk). Result payload for the Sprint update operation.
  */
 
-@JsonPropertyOrder({ "id", "userId", "groupId", "name", "description", "status", "priority", "startDate", "dueDate", "completedAt", "createdAt", "updatedAt" })
+@JsonPropertyOrder({ "id", "user", "group", "name", "description", "status", "priority", "startDate", "dueDate", "completedAt", "createdAt", "updatedAt" })
 public class ResponsePutSprint {
 
     private final Long id;
-    private final Long userId;
-    private final Long groupId;
+    private final Long user;
+    private final Long group;
     private final String name;
     private final String description;
     private final String status;
@@ -29,8 +29,8 @@ public class ResponsePutSprint {
 
     public ResponsePutSprint(Sprint sprint) {
         this.id = sprint.getId();
-        this.userId = sprint.getUser().getId();
-        this.groupId = sprint.getGroup() != null ? sprint.getGroup().getId() : null;
+        this.user = sprint.getUser().getId();
+        this.group = sprint.getGroup() != null ? sprint.getGroup().getId() : null;
         this.name = sprint.getName();
         this.description = sprint.getDescription();
         this.status = sprint.getStatus().name();
@@ -46,12 +46,12 @@ public class ResponsePutSprint {
         return id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public Long getGroupId() {
-        return groupId;
+    public Long getGroup() {
+        return group;
     }
 
     public String getName() {

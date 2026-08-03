@@ -13,12 +13,12 @@ import java.time.LocalDateTime;
  * Description: HTTP response DTO for POST Tag (Sys). Result payload for the Tag create operation.
  */
 
-@JsonPropertyOrder({ "id", "userId", "moduleId", "name", "color", "createdAt", "updatedAt" })
+@JsonPropertyOrder({ "id", "user", "module", "name", "color", "createdAt", "updatedAt" })
 public class ResponsePostTag {
 
     private final Long id;
-    private final Long userId;
-    private final Long moduleId;
+    private final Long user;
+    private final Long module;
     private final String name;
     private final String color;
     private final LocalDateTime createdAt;
@@ -26,8 +26,8 @@ public class ResponsePostTag {
 
     public ResponsePostTag(Tag tag) {
         this.id = tag.getId();
-        this.userId = tag.getUser().getId();
-        this.moduleId = tag.getModule() != null ? tag.getModule().getId() : null;
+        this.user = tag.getUser().getId();
+        this.module = tag.getModule() != null ? tag.getModule().getId() : null;
         this.name = tag.getName();
         this.color = tag.getColor();
         this.createdAt = tag.getCreatedAt();
@@ -38,12 +38,12 @@ public class ResponsePostTag {
         return id;
     }
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public Long getModuleId() {
-        return moduleId;
+    public Long getModule() {
+        return module;
     }
 
     public String getName() {

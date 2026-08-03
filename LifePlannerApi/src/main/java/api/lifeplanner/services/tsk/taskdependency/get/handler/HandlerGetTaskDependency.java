@@ -43,13 +43,13 @@ public class HandlerGetTaskDependency {
 
         spec = SpecBuilder.applyAny(
             spec,
-            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUser()),
             TaskDependencyDao::selectWhereUserId
         );
 
         spec = SpecBuilder.applyAny(spec, request.getId(), TaskDependencyDao::selectWhereId);
-        spec = SpecBuilder.applyAny(spec, request.getOriginTaskId(), TaskDependencyDao::selectWhereOriginTaskId);
-        spec = SpecBuilder.applyAny(spec, request.getTargetTaskId(), TaskDependencyDao::selectWhereTargetTaskId);
+        spec = SpecBuilder.applyAny(spec, request.getOriginTask(), TaskDependencyDao::selectWhereOriginTaskId);
+        spec = SpecBuilder.applyAny(spec, request.getTargetTask(), TaskDependencyDao::selectWhereTargetTaskId);
         spec = SpecBuilder.applyAny(
             spec,
             request.getType(),

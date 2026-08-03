@@ -39,12 +39,12 @@ public class HandlerGetTag {
 
         spec = SpecBuilder.applyAny(
             spec,
-            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUser()),
             TagDao::selectWhereUserId
         );
 
         spec = SpecBuilder.applyAny(spec, request.getId(), TagDao::selectWhereId);
-        spec = SpecBuilder.applyAny(spec, request.getModuleId(), TagDao::selectWhereModuleId);
+        spec = SpecBuilder.applyAny(spec, request.getModule(), TagDao::selectWhereModuleId);
         spec = SpecBuilder.applyAny(spec, request.getName(), TagDao::selectWhereName);
         spec = SpecBuilder.applyAny(spec, request.getColor(), TagDao::selectWhereColor);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, TagDao.CREATED_DATE_AXIS);

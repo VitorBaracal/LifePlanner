@@ -42,11 +42,11 @@ public class HandlerPutTag {
 
         effectiveUserService.assertTagAccess(caller, tag);
 
-        if (request.getName() != null || request.getModuleId() != null) {
+        if (request.getName() != null || request.getModule() != null) {
 
             String newName = request.getName() != null ? request.getName().trim() : tag.getName();
-            Long newModuleId = request.getModuleId() != null
-                ? request.getModuleId()
+            Long newModuleId = request.getModule() != null
+                ? request.getModule()
                 : (tag.getModule() != null ? tag.getModule().getId() : null);
 
             if (newModuleId == null) {
@@ -66,9 +66,9 @@ public class HandlerPutTag {
         if (request.getColor() != null) {
             tag.setColor(request.getColor());
         }
-        if (request.getModuleId() != null) {
-            Module module = moduleDao.findById(request.getModuleId())
-                .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00007, request.getModuleId()));
+        if (request.getModule() != null) {
+            Module module = moduleDao.findById(request.getModule())
+                .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00007, request.getModule()));
             tag.setModule(module);
         }
 

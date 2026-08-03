@@ -51,9 +51,9 @@ public class HandlerPostTask {
     @Transactional
     public ResponsePostTask execute(RequestPostTask request, User caller) {
 
-        User user = effectiveUserService.resolveOwner(caller, request.getUserId());
+        User user = effectiveUserService.resolveOwner(caller, request.getUser());
 
-        Sprint sprint = sprintDao.findById(request.getSprintId())
+        Sprint sprint = sprintDao.findById(request.getSprint())
             .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00012));
 
         effectiveUserService.assertSprintAccess(caller, sprint);

@@ -19,23 +19,23 @@ import api.lifeplanner.models.structures.base.BaseRequest;
 public class RequestPostTask extends BaseRequest {
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.USER_ID,
+        fieldName = EnumTypeField.USER,
         type = EnumTypeData.LONG,
         required = false,
         length = 20,
         description = "Optional owner user id when creating for another account (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private Long user;
 
     @BaseFieldAnnotation(
-        fieldName = EnumTypeField.SPRINT_ID,
+        fieldName = EnumTypeField.SPRINT,
         type = EnumTypeData.LONG,
         required = true,
         length = 20,
         description = "Sprint id the new task belongs to."
     )
-    private Long sprintId;
+    private Long sprint;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TITLE,
@@ -93,20 +93,20 @@ public class RequestPostTask extends BaseRequest {
     )
     private String dueDate;
 
-    public Long getUserId() {
-        return userId;
+    public Long getUser() {
+        return user;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setUser(Long user) {
+        this.user = user;
     }
 
-    public Long getSprintId() {
-        return sprintId;
+    public Long getSprint() {
+        return sprint;
     }
 
-    public void setSprintId(Long sprintId) {
-        this.sprintId = sprintId;
+    public void setSprint(Long sprint) {
+        this.sprint = sprint;
     }
 
     public String getTitle() {
