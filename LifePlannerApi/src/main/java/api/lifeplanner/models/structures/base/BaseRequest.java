@@ -4,11 +4,13 @@ import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.models.exceptions.types.FailureException;
 import api.lifeplanner.models.annotations.BaseFieldAnnotation;
 import api.lifeplanner.models.enums.api.EnumTypeData;
+import api.lifeplanner.models.structures.filters.MultiValue;
 import api.lifeplanner.models.structures.pagination.PaginationRequest;
 import api.lifeplanner.models.utils.shared.SystemUtils;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
@@ -47,7 +49,7 @@ public abstract class BaseRequest {
                 Object value = field.get(this);
 
                 if (annotation.required()) {
-                    if (value == null || (value instanceof String && ((String) value).isBlank())) {
+                    if (isMissingRequiredValue(value)) {
                         throw new FailureException(EnumMessageFailure.FEX00020, annotation.fieldName().name());
                     }
                 }
@@ -55,25 +57,23 @@ public abstract class BaseRequest {
                 if (value != null) {
 
                     validateType(annotation, value);
-
-                    if (annotation.length() > 0) {
-
-                        String valueStr = String.valueOf(value);
-
-                        if (value instanceof Number) {
-                            valueStr = valueStr.replace("-", "");
-                        }
-
-                        if (valueStr.length() > annotation.length()) {
-                            throw new FailureException(EnumMessageFailure.FEX00021, annotation.fieldName().name(), annotation.length());
-                        }
-                    }
+                    validateLength(annotation, value);
                 }
 
             } catch (IllegalAccessException e) {
                 throw new FailureException(EnumMessageFailure.FEX00000);
             }
         }
+    }
+
+    private boolean isMissingRequiredValue(Object value) {
+        if (value == null) {
+            return true;
+        }
+        if (value instanceof String && ((String) value).isBlank()) {
+            return true;
+        }
+        return value instanceof MultiValue && ((MultiValue<?>) value).isEmpty();
     }
 
     /**
@@ -91,6 +91,34 @@ public abstract class BaseRequest {
     }
 
     private void validateType(BaseFieldAnnotation annotation, Object value) {
+
+        EnumTypeData type = annotation.type();
+
+        if (type.supportsMultiValue() && value instanceof MultiValue) {
+            validateMultiValueItems(annotation, (MultiValue<?>) value);
+            return;
+        }
+
+        validateScalarType(annotation, value);
+    }
+
+    private void validateMultiValueItems(BaseFieldAnnotation annotation, MultiValue<?> multi) {
+        EnumTypeData type = annotation.type();
+        String fieldName = annotation.fieldName().name();
+
+        if (multi.isEmpty()) {
+            throw new FailureException(EnumMessageFailure.FEX00026, fieldName);
+        }
+
+        for (Object item : multi.values()) {
+            if (item == null || item instanceof Map) {
+                throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+            }
+            validateScalarType(annotation, item);
+        }
+    }
+
+    private void validateScalarType(BaseFieldAnnotation annotation, Object value) {
 
         EnumTypeData type = annotation.type();
         String fieldName = annotation.fieldName().name();
@@ -113,6 +141,20 @@ public abstract class BaseRequest {
 
             case LONG: {
                 if (!(value instanceof Long)) {
+                    throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+                }
+                break;
+            }
+
+            case BOOLEAN: {
+                if (!(value instanceof Boolean)) {
+                    throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
+                }
+                break;
+            }
+
+            case DECIMAL: {
+                if (!(value instanceof Number)) {
                     throw new FailureException(EnumMessageFailure.FEX00022, fieldName, type.name());
                 }
                 break;
@@ -191,6 +233,40 @@ public abstract class BaseRequest {
 
             default:
                 break;
+        }
+    }
+
+    private void validateLength(BaseFieldAnnotation annotation, Object value) {
+        if (annotation.length() <= 0) {
+            return;
+        }
+
+        if (value instanceof MultiValue) {
+            for (Object item : ((MultiValue<?>) value).values()) {
+                validateLengthValue(annotation, item);
+            }
+            return;
+        }
+
+        if (value instanceof List) {
+            for (Object item : (List<?>) value) {
+                validateLengthValue(annotation, item);
+            }
+            return;
+        }
+
+        validateLengthValue(annotation, value);
+    }
+
+    private void validateLengthValue(BaseFieldAnnotation annotation, Object value) {
+        String valueStr = String.valueOf(value);
+
+        if (value instanceof Number) {
+            valueStr = valueStr.replace("-", "");
+        }
+
+        if (valueStr.length() > annotation.length()) {
+            throw new FailureException(EnumMessageFailure.FEX00021, annotation.fieldName().name(), annotation.length());
         }
     }
 }

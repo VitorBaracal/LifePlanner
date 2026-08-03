@@ -39,14 +39,17 @@ public class HandlerGetSprint {
 
         Specification<Sprint> spec = (root, query, cb) -> cb.conjunction();
 
-        Long filterUserId = effectiveUserService.resolveListFilterUserId(caller, request.getUserId());
-        spec = SpecBuilder.applyIf(spec, filterUserId, SprintDao::selectWhereUserId);
+        spec = SpecBuilder.applyAny(
+            spec,
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            SprintDao::selectWhereUserId
+        );
 
-        spec = SpecBuilder.applyIf(spec, request.getId(), SprintDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getGroupId(), SprintDao::selectWhereGroupId);
-        spec = SpecBuilder.applyIf(spec, request.getName(), SprintDao::selectWhereName);
-        spec = SpecBuilder.applyIf(spec, request.getStatus(), s -> SprintDao.selectWhereStatus(EnumSprintStatus.valueOf(s.toUpperCase())));
-        spec = SpecBuilder.applyIf(spec, request.getPriority(), p -> SprintDao.selectWherePriority(EnumSprintPriority.valueOf(p.toUpperCase())));
+        spec = SpecBuilder.applyAny(spec, request.getId(), SprintDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getGroupId(), SprintDao::selectWhereGroupId);
+        spec = SpecBuilder.applyAny(spec, request.getName(), SprintDao::selectWhereName);
+        spec = SpecBuilder.applyAny(spec, request.getStatus(), s -> SprintDao.selectWhereStatus(EnumSprintStatus.valueOf(s.toUpperCase())));
+        spec = SpecBuilder.applyAny(spec, request.getPriority(), p -> SprintDao.selectWherePriority(EnumSprintPriority.valueOf(p.toUpperCase())));
         spec = SpecBuilder.applyIf(spec, request.getStartDate(), SprintDao::selectWhereStartDate);
         spec = SpecBuilder.applyIf(spec, request.getDueDate(), SprintDao::selectWhereDueDate);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, SprintDao.CREATED_DATE_AXIS);

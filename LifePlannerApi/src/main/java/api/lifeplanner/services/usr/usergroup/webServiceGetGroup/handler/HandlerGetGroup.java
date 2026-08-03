@@ -54,9 +54,9 @@ public class HandlerGetGroup {
         }
 
         Specification<Group> spec = (root, query, cb) -> cb.conjunction();
-        spec = SpecBuilder.applyIf(spec, request.getId(), GroupDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getName(), GroupDao::selectWhereName);
-        spec = SpecBuilder.applyIf(spec, request.getStatus(), GroupDao::selectWhereStatus);
+        spec = SpecBuilder.applyAny(spec, request.getId(), GroupDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getName(), GroupDao::selectWhereName);
+        spec = SpecBuilder.applyAny(spec, request.getStatus(), GroupDao::selectWhereStatus);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, GroupDao.CREATED_DATE_AXIS);
         spec = SpecBuilder.applyUpdatedDateFilters(spec, request, GroupDao.UPDATED_DATE_AXIS);
 

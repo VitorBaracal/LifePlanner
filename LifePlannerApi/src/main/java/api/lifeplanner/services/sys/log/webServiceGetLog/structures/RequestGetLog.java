@@ -6,6 +6,7 @@ import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.models.enums.modules.sys.EnumLogStatus;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 04/04/2026
@@ -24,7 +25,7 @@ public class RequestGetLog extends BaseFilters {
         length = 20,
         description = "Optional filter by log id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.ENDPOINT,
@@ -33,7 +34,7 @@ public class RequestGetLog extends BaseFilters {
         length = 255,
         description = "Optional filter by log endpoint."
     )
-    private String endpoint;
+    private MultiValue<String> endpoint;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.METHOD,
@@ -43,7 +44,7 @@ public class RequestGetLog extends BaseFilters {
         length = 10,
         description = "Optional filter by log method."
     )
-    private String method;
+    private MultiValue<String> method;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS_CODE,
@@ -52,7 +53,7 @@ public class RequestGetLog extends BaseFilters {
         length = 3,
         description = "Optional filter by log status code."
     )
-    private Integer statusCode;
+    private MultiValue<Integer> statusCode;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS,
@@ -62,7 +63,7 @@ public class RequestGetLog extends BaseFilters {
         length = 20,
         description = "Optional filter by log status."
     )
-    private String status;
+    private MultiValue<String> status;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.DURATION,
@@ -71,7 +72,7 @@ public class RequestGetLog extends BaseFilters {
         length = 255,
         description = "Optional filter by log ms duration."
     )
-    private Integer duration;
+    private MultiValue<Integer> duration;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.RELATED_ID,
@@ -80,7 +81,7 @@ public class RequestGetLog extends BaseFilters {
         length = 20,
         description = "Optional filter by log related id."
     )
-    private Long relatedId;
+    private MultiValue<Long> relatedId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -89,7 +90,7 @@ public class RequestGetLog extends BaseFilters {
         length = 20,
         description = "Optional filter by log user id."
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.IP,
@@ -98,7 +99,7 @@ public class RequestGetLog extends BaseFilters {
         length = 20,
         description = "Optional filter by log ip."
     )
-    private String ip;
+    private MultiValue<String> ip;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.ERROR_CODE,
@@ -107,85 +108,85 @@ public class RequestGetLog extends BaseFilters {
         length = 50,
         description = "Optional filter by log error code."
     )
-    private String errorCode;
+    private MultiValue<String> errorCode;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public String getEndpoint() {
+    public MultiValue<String> getEndpoint() {
         return endpoint;
     }
 
-    public void setEndpoint(String endpoint) {
+    public void setEndpoint(MultiValue<String> endpoint) {
         this.endpoint = endpoint;
     }
 
-    public String getMethod() {
+    public MultiValue<String> getMethod() {
         return method;
     }
 
-    public void setMethod(String method) {
+    public void setMethod(MultiValue<String> method) {
         this.method = method;
     }
 
-    public Integer getStatusCode() {
+    public MultiValue<Integer> getStatusCode() {
         return statusCode;
     }
 
-    public void setStatusCode(Integer statusCode) {
+    public void setStatusCode(MultiValue<Integer> statusCode) {
         this.statusCode = statusCode;
     }
 
-    public String getStatus() {
+    public MultiValue<String> getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(MultiValue<String> status) {
         this.status = status;
     }
 
-    public Integer getDuration() {
+    public MultiValue<Integer> getDuration() {
         return duration;
     }
 
-    public void setDuration(Integer duration) {
+    public void setDuration(MultiValue<Integer> duration) {
         this.duration = duration;
     }
 
-    public Long getRelatedId() {
+    public MultiValue<Long> getRelatedId() {
         return relatedId;
     }
 
-    public void setRelatedId(Long relatedId) {
+    public void setRelatedId(MultiValue<Long> relatedId) {
         this.relatedId = relatedId;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public String getIp() {
+    public MultiValue<String> getIp() {
         return ip;
     }
 
-    public void setIp(String ip) {
+    public void setIp(MultiValue<String> ip) {
         this.ip = ip;
     }
 
-    public String getErrorCode() {
+    public MultiValue<String> getErrorCode() {
         return errorCode;
     }
 
-    public void setErrorCode(String errorCode) {
+    public void setErrorCode(MultiValue<String> errorCode) {
         this.errorCode = errorCode;
     }
 }

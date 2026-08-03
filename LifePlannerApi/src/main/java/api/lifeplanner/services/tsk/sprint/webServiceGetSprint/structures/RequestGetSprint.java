@@ -7,6 +7,7 @@ import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.enums.modules.tsk.EnumSprintPriority;
 import api.lifeplanner.models.enums.modules.tsk.EnumSprintStatus;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 26/04/2026
@@ -23,7 +24,7 @@ public class RequestGetSprint extends BaseFilters {
         length = 20,
         description = "Optional filter by sprint id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -33,7 +34,7 @@ public class RequestGetSprint extends BaseFilters {
         description = "Optional filter by owner user id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.GROUP_ID,
@@ -43,7 +44,7 @@ public class RequestGetSprint extends BaseFilters {
         description = "Optional filter by group id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long groupId;
+    private MultiValue<Long> groupId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.NAME,
@@ -52,7 +53,7 @@ public class RequestGetSprint extends BaseFilters {
         length = 200,
         description = "Optional filter by sprint name (partial match, case-insensitive)."
     )
-    private String name;
+    private MultiValue<String> name;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS,
@@ -62,7 +63,7 @@ public class RequestGetSprint extends BaseFilters {
         length = 0,
         description = "Optional filter by sprint status."
     )
-    private String status;
+    private MultiValue<String> status;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.PRIORITY,
@@ -72,7 +73,7 @@ public class RequestGetSprint extends BaseFilters {
         length = 0,
         description = "Optional filter by sprint priority."
     )
-    private String priority;
+    private MultiValue<String> priority;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.START_DATE,
@@ -92,51 +93,51 @@ public class RequestGetSprint extends BaseFilters {
     )
     private String dueDate;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public Long getGroupId() {
+    public MultiValue<Long> getGroupId() {
         return groupId;
     }
 
-    public void setGroupId(Long groupId) {
+    public void setGroupId(MultiValue<Long> groupId) {
         this.groupId = groupId;
     }
 
-    public String getName() {
+    public MultiValue<String> getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(MultiValue<String> name) {
         this.name = name;
     }
 
-    public String getStatus() {
+    public MultiValue<String> getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(MultiValue<String> status) {
         this.status = status;
     }
 
-    public String getPriority() {
+    public MultiValue<String> getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(MultiValue<String> priority) {
         this.priority = priority;
     }
 

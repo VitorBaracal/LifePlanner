@@ -4,6 +4,7 @@ import api.lifeplanner.models.annotations.BaseFieldAnnotation;
 import api.lifeplanner.models.enums.api.EnumTypeData;
 import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 19/04/2026
@@ -22,7 +23,7 @@ public class RequestGetModuleUser extends BaseFilters {
         length = 20,
         description = "Optional filter by module-user relationship id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -31,7 +32,7 @@ public class RequestGetModuleUser extends BaseFilters {
         length = 20,
         description = "Optional filter by user id."
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.MODULE_ID,
@@ -40,29 +41,29 @@ public class RequestGetModuleUser extends BaseFilters {
         length = 20,
         description = "Optional filter by module id."
     )
-    private Long moduleId;
+    private MultiValue<Long> moduleId;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public Long getModuleId() {
+    public MultiValue<Long> getModuleId() {
         return moduleId;
     }
 
-    public void setModuleId(Long moduleId) {
+    public void setModuleId(MultiValue<Long> moduleId) {
         this.moduleId = moduleId;
     }
 }

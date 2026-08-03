@@ -7,6 +7,7 @@ import api.lifeplanner.models.enums.api.EnumTypeField;
 import api.lifeplanner.models.enums.modules.tsk.EnumTaskPriority;
 import api.lifeplanner.models.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.models.structures.filters.MultiValue;
 
 /**
  * Created at: 05/05/2026
@@ -25,7 +26,7 @@ public class RequestGetTask extends BaseFilters {
         length = 20,
         description = "Optional filter by task id."
     )
-    private Long id;
+    private MultiValue<Long> id;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.USER_ID,
@@ -35,7 +36,7 @@ public class RequestGetTask extends BaseFilters {
         description = "Optional filter by owner user id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long userId;
+    private MultiValue<Long> userId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.GROUP_ID,
@@ -45,7 +46,7 @@ public class RequestGetTask extends BaseFilters {
         description = "Optional filter by group id (admin only).",
         visibility = EnumFieldVisibility.ADMIN_ONLY
     )
-    private Long groupId;
+    private MultiValue<Long> groupId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.SPRINT_ID,
@@ -54,7 +55,7 @@ public class RequestGetTask extends BaseFilters {
         length = 20,
         description = "Optional filter by sprint id."
     )
-    private Long sprintId;
+    private MultiValue<Long> sprintId;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.TITLE,
@@ -63,7 +64,7 @@ public class RequestGetTask extends BaseFilters {
         length = 200,
         description = "Optional filter by task title (partial match, case-insensitive)."
     )
-    private String title;
+    private MultiValue<String> title;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.STATUS,
@@ -73,7 +74,7 @@ public class RequestGetTask extends BaseFilters {
         length = 0,
         description = "Optional filter by task status."
     )
-    private String status;
+    private MultiValue<String> status;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.PRIORITY,
@@ -83,7 +84,7 @@ public class RequestGetTask extends BaseFilters {
         length = 0,
         description = "Optional filter by task priority."
     )
-    private String priority;
+    private MultiValue<String> priority;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.START_DATE,
@@ -112,59 +113,59 @@ public class RequestGetTask extends BaseFilters {
     )
     private String completedAt;
 
-    public Long getId() {
+    public MultiValue<Long> getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(MultiValue<Long> id) {
         this.id = id;
     }
 
-    public Long getUserId() {
+    public MultiValue<Long> getUserId() {
         return userId;
     }
 
-    public void setUserId(Long userId) {
+    public void setUserId(MultiValue<Long> userId) {
         this.userId = userId;
     }
 
-    public Long getGroupId() {
+    public MultiValue<Long> getGroupId() {
         return groupId;
     }
 
-    public void setGroupId(Long groupId) {
+    public void setGroupId(MultiValue<Long> groupId) {
         this.groupId = groupId;
     }
 
-    public Long getSprintId() {
+    public MultiValue<Long> getSprintId() {
         return sprintId;
     }
 
-    public void setSprintId(Long sprintId) {
+    public void setSprintId(MultiValue<Long> sprintId) {
         this.sprintId = sprintId;
     }
 
-    public String getTitle() {
+    public MultiValue<String> getTitle() {
         return title;
     }
 
-    public void setTitle(String title) {
+    public void setTitle(MultiValue<String> title) {
         this.title = title;
     }
 
-    public String getStatus() {
+    public MultiValue<String> getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(MultiValue<String> status) {
         this.status = status;
     }
 
-    public String getPriority() {
+    public MultiValue<String> getPriority() {
         return priority;
     }
 
-    public void setPriority(String priority) {
+    public void setPriority(MultiValue<String> priority) {
         this.priority = priority;
     }
 

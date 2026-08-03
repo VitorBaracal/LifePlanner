@@ -49,15 +49,18 @@ public class HandlerGetTask {
 
         Specification<Task> spec = (root, query, cb) -> cb.conjunction();
 
-        Long filterUserId = effectiveUserService.resolveListFilterUserId(caller, request.getUserId());
-        spec = SpecBuilder.applyIf(spec, filterUserId, TaskDao::selectWhereUserId);
+        spec = SpecBuilder.applyAny(
+            spec,
+            effectiveUserService.resolveListFilterUserIds(caller, request.getUserId()),
+            TaskDao::selectWhereUserId
+        );
 
-        spec = SpecBuilder.applyIf(spec, request.getId(), TaskDao::selectWhereId);
-        spec = SpecBuilder.applyIf(spec, request.getGroupId(), TaskDao::selectWhereGroupId);
-        spec = SpecBuilder.applyIf(spec, request.getSprintId(), TaskDao::selectWhereSprintId);
-        spec = SpecBuilder.applyIf(spec, request.getTitle(), TaskDao::selectWhereTitle);
-        spec = SpecBuilder.applyIf(spec, request.getStatus(), s -> TaskDao.selectWhereStatus(EnumTaskStatus.valueOf(s.toUpperCase())));
-        spec = SpecBuilder.applyIf(spec, request.getPriority(), p -> TaskDao.selectWherePriority(EnumTaskPriority.valueOf(p.toUpperCase())));
+        spec = SpecBuilder.applyAny(spec, request.getId(), TaskDao::selectWhereId);
+        spec = SpecBuilder.applyAny(spec, request.getGroupId(), TaskDao::selectWhereGroupId);
+        spec = SpecBuilder.applyAny(spec, request.getSprintId(), TaskDao::selectWhereSprintId);
+        spec = SpecBuilder.applyAny(spec, request.getTitle(), TaskDao::selectWhereTitle);
+        spec = SpecBuilder.applyAny(spec, request.getStatus(), s -> TaskDao.selectWhereStatus(EnumTaskStatus.valueOf(s.toUpperCase())));
+        spec = SpecBuilder.applyAny(spec, request.getPriority(), p -> TaskDao.selectWherePriority(EnumTaskPriority.valueOf(p.toUpperCase())));
         spec = SpecBuilder.applyIf(spec, request.getStartDate(), TaskDao::selectWhereStartDate);
         spec = SpecBuilder.applyIf(spec, request.getDueDate(), TaskDao::selectWhereDueDate);
         spec = SpecBuilder.applyIf(spec, request.getCompletedAt(), TaskDao::selectWhereCompletedAt);
