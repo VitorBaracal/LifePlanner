@@ -57,7 +57,8 @@ public enum EnumMessageOperation {
     OEX00051("OEX00051", "This task already belongs to a recurrence series."),
     OEX00052("OEX00052", "Horizon must be between 1 and 12."),
     OEX00053("OEX00053", "Interval value must be at least 1."),
-    OEX00054("OEX00054", "Cannot create recurrence occurrences beyond the series end date.");
+    OEX00054("OEX00054", "Cannot create recurrence occurrences beyond the series end date."),
+    OEX00055("OEX00055", "Task is already finished.");
 
     private final String code;
     private final String template;

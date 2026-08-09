@@ -5,6 +5,9 @@ import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.tsk.task.delete.handler.HandlerDeleteTask;
+import api.lifeplanner.services.tsk.task.finish.handler.HandlerFinishTask;
+import api.lifeplanner.services.tsk.task.finish.structures.RequestFinishTask;
+import api.lifeplanner.services.tsk.task.finish.structures.ResponseFinishTask;
 import api.lifeplanner.services.tsk.task.delete.structures.RequestDeleteTask;
 import api.lifeplanner.services.tsk.task.delete.structures.ResponseDeleteTask;
 import api.lifeplanner.services.tsk.task.get.handler.HandlerGetTask;
@@ -30,7 +33,7 @@ import java.util.List;
 
 /**
  * Created at: 05/05/2026
- * Author: Vitor Guimarães TI
+ * Author: Vitor GuimarÃ£es TI
  * Description: Controller for task resource API endpoints.
  */
 
@@ -41,17 +44,20 @@ public class TaskController {
     private final HandlerPostTask handlerPostTask;
     private final HandlerPutTask handlerPutTask;
     private final HandlerDeleteTask handlerDeleteTask;
+    private final HandlerFinishTask handlerFinishTask;
 
     public TaskController(
         HandlerGetTask handlerGetTask,
         HandlerPostTask handlerPostTask,
         HandlerPutTask handlerPutTask,
-        HandlerDeleteTask handlerDeleteTask
+        HandlerDeleteTask handlerDeleteTask,
+        HandlerFinishTask handlerFinishTask
     ) {
         this.handlerGetTask = handlerGetTask;
         this.handlerPostTask = handlerPostTask;
         this.handlerPutTask = handlerPutTask;
         this.handlerDeleteTask = handlerDeleteTask;
+        this.handlerFinishTask = handlerFinishTask;
     }
 
     /**
@@ -109,6 +115,20 @@ public class TaskController {
     ) {
         request.validate();
         ResponseDeleteTask response = handlerDeleteTask.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Finish Task
+     */
+
+    @PostMapping(EnumTypeEndpoint.FINISH_TASK)
+    public BaseResponse<List<ResponseFinishTask>> finishTask(
+        @RequestBody(required = true) RequestFinishTask request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseFinishTask response = handlerFinishTask.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }

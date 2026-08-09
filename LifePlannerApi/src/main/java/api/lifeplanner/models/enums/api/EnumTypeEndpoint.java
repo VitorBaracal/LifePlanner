@@ -53,6 +53,7 @@ public final class EnumTypeEndpoint {
     public static final String POST_TASK = ENDPOINT_PREFIX + "postTask";
     public static final String PUT_TASK = ENDPOINT_PREFIX + "putTask";
     public static final String DELETE_TASK = ENDPOINT_PREFIX + "deleteTask";
+    public static final String FINISH_TASK = ENDPOINT_PREFIX + "finishTask";
 
     /**
      * Module: Tsk
