@@ -34,6 +34,10 @@ public class Task {
     @JoinColumn(name = "sprint_id", nullable = false)
     private Sprint sprint;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "recurrence_id", nullable = true)
+    private TaskRecurrence recurrence;
+
     @Column(nullable = false, length = 200)
     private String title;
 
@@ -101,6 +105,13 @@ public class Task {
         this.sprint = sprint;
     }
 
+    public TaskRecurrence getRecurrence() {
+        return recurrence;
+    }
+
+    public void setRecurrence(TaskRecurrence recurrence) {
+        this.recurrence = recurrence;
+    }
     public String getTitle() {
         return title;
     }

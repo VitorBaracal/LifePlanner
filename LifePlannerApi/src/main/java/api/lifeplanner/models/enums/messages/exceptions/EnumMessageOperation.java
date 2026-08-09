@@ -52,7 +52,12 @@ public enum EnumMessageOperation {
     OEX00044("OEX00044", "A dependency already exists for this origin, target, and type."),
     OEX00045("OEX00045", "Task already has a parent (CHILDREN dependency)."),
     OEX00046("OEX00046", "Invalid dependency: cycle or self-reference detected."),
-    OEX00049("OEX00049", "Origin and target tasks must belong to the same sprint and user.");
+    OEX00049("OEX00049", "Origin and target tasks must belong to the same sprint and user."),
+    OEX00050("OEX00050", "Task recurrence not found with the provided ID."),
+    OEX00051("OEX00051", "This task already belongs to a recurrence series."),
+    OEX00052("OEX00052", "Horizon must be between 1 and 12."),
+    OEX00053("OEX00053", "Interval value must be at least 1."),
+    OEX00054("OEX00054", "Cannot create recurrence occurrences beyond the series end date.");
 
     private final String code;
     private final String template;
