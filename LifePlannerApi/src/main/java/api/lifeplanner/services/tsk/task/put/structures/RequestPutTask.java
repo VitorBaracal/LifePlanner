@@ -50,7 +50,7 @@ public class RequestPutTask extends BaseRequest {
         required = false,
         enumClass = EnumTaskStatus.class,
         length = 0,
-        description = "Optional field to update the task status (FINISHED sets completion time)."
+        description = "Optional field to update the task status. FINISHED is not accepted; use finishTask."
     )
     private String status;
 
