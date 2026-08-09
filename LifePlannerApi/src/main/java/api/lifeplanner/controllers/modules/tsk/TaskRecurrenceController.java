@@ -4,6 +4,9 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.models.structures.base.BaseResponse;
 import api.lifeplanner.models.structures.filters.RequestQueryBinder;
+import api.lifeplanner.services.tsk.taskrecurrence.delete.handler.HandlerDeleteTaskRecurrence;
+import api.lifeplanner.services.tsk.taskrecurrence.delete.structures.RequestDeleteTaskRecurrence;
+import api.lifeplanner.services.tsk.taskrecurrence.delete.structures.ResponseDeleteTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.get.handler.HandlerGetTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.get.structures.RequestGetTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.get.structures.ResponseGetTaskRecurrence;
@@ -14,6 +17,7 @@ import api.lifeplanner.services.tsk.taskrecurrence.put.handler.HandlerPutTaskRec
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -36,15 +40,18 @@ public class TaskRecurrenceController {
     private final HandlerGetTaskRecurrence handlerGetTaskRecurrence;
     private final HandlerPostTaskRecurrence handlerPostTaskRecurrence;
     private final HandlerPutTaskRecurrence handlerPutTaskRecurrence;
+    private final HandlerDeleteTaskRecurrence handlerDeleteTaskRecurrence;
 
     public TaskRecurrenceController(
         HandlerGetTaskRecurrence handlerGetTaskRecurrence,
         HandlerPostTaskRecurrence handlerPostTaskRecurrence,
-        HandlerPutTaskRecurrence handlerPutTaskRecurrence
+        HandlerPutTaskRecurrence handlerPutTaskRecurrence,
+        HandlerDeleteTaskRecurrence handlerDeleteTaskRecurrence
     ) {
         this.handlerGetTaskRecurrence = handlerGetTaskRecurrence;
         this.handlerPostTaskRecurrence = handlerPostTaskRecurrence;
         this.handlerPutTaskRecurrence = handlerPutTaskRecurrence;
+        this.handlerDeleteTaskRecurrence = handlerDeleteTaskRecurrence;
     }
 
     /**
@@ -88,6 +95,20 @@ public class TaskRecurrenceController {
     ) {
         request.validate();
         ResponsePutTaskRecurrence response = handlerPutTaskRecurrence.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Delete Task Recurrence
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TASK_RECURRENCE)
+    public BaseResponse<List<ResponseDeleteTaskRecurrence>> deleteTaskRecurrence(
+        @RequestBody(required = true) RequestDeleteTaskRecurrence request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseDeleteTaskRecurrence response = handlerDeleteTaskRecurrence.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
