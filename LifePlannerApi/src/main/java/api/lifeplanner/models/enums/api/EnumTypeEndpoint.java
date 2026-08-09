@@ -65,6 +65,12 @@ public final class EnumTypeEndpoint {
 
     /**
      * Module: Tsk
+     * Entity: TaskRecurrence
+     * Package: services/tsk/taskrecurrence
+     */
+    public static final String GET_TASK_RECURRENCE = ENDPOINT_PREFIX + "getTaskRecurrence";
+    /**
+     * Module: Tsk
      * Entity: TaskTag
      * Package: services/tsk/tasktag
      */
