@@ -15,14 +15,12 @@ import api.lifeplanner.services.tsk.task.put.structures.ResponsePutTask;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDateTime;
-
 /**
  * Created at: 13/05/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Event handler for PUT Task (Tsk) endpoint. Updates mutable fields; sprint, user, and group are immutable. Rejects updates in finished sprints. Title unique per sprint.
+ * Description: Event handler for PUT Task (Tsk) endpoint. Updates mutable fields; sprint, user, and group are immutable. Rejects updates in finished sprints. Title unique per sprint. FINISHED status must use finishTask.
  */
 
 @Service
@@ -81,14 +79,16 @@ public class HandlerPutTask {
         }
 
         if (request.getStatus() != null) {
-            task.setStatus(EnumTaskStatus.valueOf(request.getStatus().toUpperCase()));
+            EnumTaskStatus newStatus = EnumTaskStatus.valueOf(request.getStatus().toUpperCase());
+            if (newStatus == EnumTaskStatus.FINISHED) {
+                throw new OperationException(EnumMessageOperation.OEX00056);
+            }
+            task.setStatus(newStatus);
         }
 
         EnumTaskStatus statusAfter = task.getStatus();
 
-        if (statusAfter == EnumTaskStatus.FINISHED && statusBefore != EnumTaskStatus.FINISHED) {
-            task.setCompletedAt(LocalDateTime.now());
-        } else if (statusAfter != EnumTaskStatus.FINISHED && statusBefore == EnumTaskStatus.FINISHED) {
+        if (statusAfter != EnumTaskStatus.FINISHED && statusBefore == EnumTaskStatus.FINISHED) {
             task.setCompletedAt(null);
         }
 
