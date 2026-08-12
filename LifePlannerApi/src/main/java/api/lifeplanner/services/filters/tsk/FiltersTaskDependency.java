@@ -1,43 +1,33 @@
-package api.lifeplanner.services.tsk.taskdependency.get.handler;
+package api.lifeplanner.services.filters.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.tsk.TaskDependencyDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskDependency;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.taskdependency.get.structures.RequestGetTaskDependency;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
-import api.lifeplanner.services.tsk.taskdependency.get.structures.RequestGetTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.get.structures.ResponseGetTaskDependency;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Component;
 
 /**
- * Created at: 04/06/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskDependency
- * Description: Event handler for GET TaskDependency (Tsk) endpoint.
+ * Description: Builds JPA {@link Specification} filters for GET TaskDependency from {@link RequestGetTaskDependency}, including caller scope.
  */
 
-@Service
-public class HandlerGetTaskDependency {
+@Component
+public class FiltersTaskDependency {
 
-    private final TaskDependencyDao taskDependencyDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerGetTaskDependency(
-        TaskDependencyDao taskDependencyDao,
-        EffectiveUserService effectiveUserService
-    ) {
-        this.taskDependencyDao = taskDependencyDao;
+    public FiltersTaskDependency(EffectiveUserService effectiveUserService) {
         this.effectiveUserService = effectiveUserService;
     }
 
-    @Transactional(readOnly = true)
-    public Page<ResponseGetTaskDependency> execute(RequestGetTaskDependency request, User caller) {
+    public Specification<TaskDependency> build(RequestGetTaskDependency request, User caller) {
 
         Specification<TaskDependency> spec = (root, query, cb) -> cb.conjunction();
 
@@ -57,7 +47,6 @@ public class HandlerGetTaskDependency {
         );
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, TaskDependencyDao.CREATED_DATE_AXIS);
 
-        return SpecBuilder.findAll(taskDependencyDao, spec, request.getPagination(), Sort.by("id").ascending())
-            .map(ResponseGetTaskDependency::new);
+        return spec;
     }
 }

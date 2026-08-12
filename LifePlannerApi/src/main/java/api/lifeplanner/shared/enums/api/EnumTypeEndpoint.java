@@ -58,7 +58,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskDependency
-     * Package: services/tsk/taskdependency
+     * Package: services/core/tsk/taskdependency (get) | services/tsk/taskdependency (post, delete pending)
      */
     public static final String GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "getTaskDependency";
     public static final String POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "postTaskDependency";
