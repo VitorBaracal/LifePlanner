@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.user.delete.structures;
+package api.lifeplanner.services.core.usr.user.delete.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;

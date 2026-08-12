@@ -1,31 +1,32 @@
-package api.lifeplanner.services.usr.user.delete.handler;
-
-import api.lifeplanner.services.usr.user.delete.structures.RequestDeleteUser;
-import api.lifeplanner.services.usr.user.delete.structures.ResponseDeleteUser;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.user.delete.structures.RequestDeleteUser;
+import api.lifeplanner.services.core.usr.user.delete.structures.ResponseDeleteUser;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 09/02/2026
- * Author: Vitor Guimar├úes TI
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
- * Description: Event handler for DELETE User (Usr) endpoint. Loads the User, deletes with {@link UserDao}, throws OperationException if not found.
+ * Description: Business service that deletes a user after verifying it exists.
  */
 
 @Service
-public class HandlerDeleteUser {
+public class ServiceDeleteUser {
 
     private final UserDao userDao;
 
-    public HandlerDeleteUser(UserDao userDao) {
+    public ServiceDeleteUser(UserDao userDao) {
         this.userDao = userDao;
     }
 
+    @Transactional
     public ResponseDeleteUser execute(RequestDeleteUser request) {
 
         User user = userDao.findById(request.getId())
