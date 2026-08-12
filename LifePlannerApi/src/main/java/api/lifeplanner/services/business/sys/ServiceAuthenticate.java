@@ -1,14 +1,14 @@
-package api.lifeplanner.services.sys.auth.post.handler;
+package api.lifeplanner.services.business.sys;
 
 import api.lifeplanner.controllers.middlewares.security.JwtService;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.sys.auth.post.structures.RequestPostAuth;
+import api.lifeplanner.services.core.sys.auth.post.structures.ResponsePostAuth;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.shared.PasswordCrypto;
-import api.lifeplanner.services.sys.auth.post.structures.RequestPostAuth;
-import api.lifeplanner.services.sys.auth.post.structures.ResponsePostAuth;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -16,19 +16,19 @@ import java.time.ZoneId;
 import java.util.Date;
 
 /**
- * Created at: 04/06/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Sys
- * Description: Event handler for POST Auth (Sys) endpoint. Validates credentials and issues a JWT for active users.
+ * Description: Business service that validates credentials and issues a JWT for active users.
  */
 
 @Service
-public class HandlerPostAuth {
+public class ServiceAuthenticate {
 
     private final JwtService jwtService;
     private final UserDao userDao;
 
-    public HandlerPostAuth(JwtService jwtService, UserDao userDao) {
+    public ServiceAuthenticate(JwtService jwtService, UserDao userDao) {
         this.jwtService = jwtService;
         this.userDao = userDao;
     }

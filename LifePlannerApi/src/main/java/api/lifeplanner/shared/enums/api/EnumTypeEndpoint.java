@@ -13,7 +13,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Sys
      * Entity: Auth
-     * Package: services/sys/auth
+     * Package: services/core/sys/auth
      */
     public static final String AUTH = ENDPOINT_PREFIX + "auth";
 

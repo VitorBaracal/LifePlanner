@@ -1,8 +1,8 @@
-package api.lifeplanner.services.sys.auth.post.structures;
+package api.lifeplanner.services.core.sys.auth.post.structures;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.sys.auth.post.items.ResponsePostAuthAuthenticationItem;
-import api.lifeplanner.services.sys.auth.post.items.ResponsePostAuthUserItem;
+import api.lifeplanner.services.core.sys.auth.post.items.ResponsePostAuthAuthenticationItem;
+import api.lifeplanner.services.core.sys.auth.post.items.ResponsePostAuthUserItem;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDateTime;
