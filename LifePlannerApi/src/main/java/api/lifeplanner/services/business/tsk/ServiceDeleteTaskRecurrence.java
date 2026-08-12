@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskrecurrence.delete.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
@@ -6,31 +6,31 @@ import api.lifeplanner.models.dao.modules.tsk.TaskRecurrenceDao;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.taskrecurrence.delete.structures.RequestDeleteTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.delete.structures.ResponseDeleteTaskRecurrence;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.taskrecurrence.delete.structures.RequestDeleteTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.delete.structures.ResponseDeleteTaskRecurrence;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 /**
- * Created at: 09/08/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskRecurrence
- * Description: Event handler for DELETE TaskRecurrence (Tsk) endpoint.
+ * Description: Business service that deletes a recurrence series and clears links on related tasks.
  */
 
 @Service
-public class HandlerDeleteTaskRecurrence {
+public class ServiceDeleteTaskRecurrence {
 
     private final TaskRecurrenceDao taskRecurrenceDao;
     private final TaskDao taskDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerDeleteTaskRecurrence(
+    public ServiceDeleteTaskRecurrence(
         TaskRecurrenceDao taskRecurrenceDao,
         TaskDao taskDao,
         EffectiveUserService effectiveUserService

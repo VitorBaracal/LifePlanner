@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskrecurrence.delete.structures;
+package api.lifeplanner.services.core.tsk.taskrecurrence.delete.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
