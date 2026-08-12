@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.sprint.put.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceUpdateSprint;
+import api.lifeplanner.services.business.tsk.sprint.ServiceUpdateSprint;
 import api.lifeplanner.services.core.tsk.sprint.put.structures.RequestPutSprint;
 import api.lifeplanner.services.core.tsk.sprint.put.structures.ResponsePutSprint;
 import org.springframework.stereotype.Service;

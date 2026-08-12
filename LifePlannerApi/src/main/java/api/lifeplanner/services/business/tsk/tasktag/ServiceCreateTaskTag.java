@@ -1,0 +1,67 @@
+package api.lifeplanner.services.business.tsk.tasktag;
+
+import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.models.dao.modules.sys.TagDao;
+import api.lifeplanner.models.dao.modules.tsk.TaskDao;
+import api.lifeplanner.models.dao.modules.tsk.TaskTagDao;
+import api.lifeplanner.models.entities.modules.sys.Tag;
+import api.lifeplanner.models.entities.modules.tsk.Task;
+import api.lifeplanner.models.entities.modules.tsk.TaskTag;
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.tasktag.post.structures.RequestPostTaskTag;
+import api.lifeplanner.services.core.tsk.tasktag.post.structures.ResponsePostTaskTag;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.exceptions.types.OperationException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
+ * Module: Tsk
+ * Entity: TaskTag
+ * Description: Business service that links a tag to a task after access and uniqueness checks.
+ */
+
+@Service
+public class ServiceCreateTaskTag {
+
+    private final TaskDao taskDao;
+    private final TagDao tagDao;
+    private final TaskTagDao taskTagDao;
+    private final EffectiveUserService effectiveUserService;
+
+    public ServiceCreateTaskTag(TaskDao taskDao, TagDao tagDao, TaskTagDao taskTagDao, EffectiveUserService effectiveUserService) {
+        this.taskDao = taskDao;
+        this.tagDao = tagDao;
+        this.taskTagDao = taskTagDao;
+        this.effectiveUserService = effectiveUserService;
+    }
+
+    @Transactional
+    public ResponsePostTaskTag execute(RequestPostTaskTag request, User caller) {
+
+        Task task = taskDao.findById(request.getTask())
+            .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00035));
+
+        effectiveUserService.assertTaskAccess(caller, task);
+
+        Tag tag = tagDao.findById(request.getTag())
+            .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00010));
+
+        effectiveUserService.assertTagAccess(caller, tag);
+
+        if (!task.getUser().getId().equals(tag.getUser().getId())) {
+            throw new OperationException(EnumMessageOperation.OEX00041);
+        }
+
+        if (taskTagDao.existsByTask_IdAndTag_Id(task.getId(), tag.getId())) {
+            throw new OperationException(EnumMessageOperation.OEX00040);
+        }
+
+        TaskTag taskTag = new TaskTag(task, tag, caller);
+        taskTagDao.save(taskTag);
+
+        return new ResponsePostTaskTag(taskTag);
+    }
+}

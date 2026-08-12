@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.taskrecurrence.delete.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceDeleteTaskRecurrence;
+import api.lifeplanner.services.business.tsk.taskrecurrence.ServiceDeleteTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.delete.structures.RequestDeleteTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.delete.structures.ResponseDeleteTaskRecurrence;
 import org.springframework.stereotype.Service;

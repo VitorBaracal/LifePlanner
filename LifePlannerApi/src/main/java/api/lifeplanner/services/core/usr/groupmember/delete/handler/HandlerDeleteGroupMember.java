@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.usr.groupmember.delete.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.usr.ServiceDeleteGroupMember;
+import api.lifeplanner.services.business.usr.groupmember.ServiceDeleteGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.delete.structures.RequestDeleteGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.delete.structures.ResponseDeleteGroupMember;
 import org.springframework.stereotype.Service;

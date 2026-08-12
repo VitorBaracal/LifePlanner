@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.taskrecurrence.put.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceUpdateTaskRecurrence;
+import api.lifeplanner.services.business.tsk.taskrecurrence.ServiceUpdateTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.tasktag.post.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceCreateTaskTag;
+import api.lifeplanner.services.business.tsk.tasktag.ServiceCreateTaskTag;
 import api.lifeplanner.services.core.tsk.tasktag.post.structures.RequestPostTaskTag;
 import api.lifeplanner.services.core.tsk.tasktag.post.structures.ResponsePostTaskTag;
 import org.springframework.stereotype.Service;

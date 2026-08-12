@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.sys.tag.put.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.sys.ServiceUpdateTag;
+import api.lifeplanner.services.business.sys.tag.ServiceUpdateTag;
 import api.lifeplanner.services.core.sys.tag.put.structures.RequestPutTag;
 import api.lifeplanner.services.core.sys.tag.put.structures.ResponsePutTag;
 import org.springframework.stereotype.Service;

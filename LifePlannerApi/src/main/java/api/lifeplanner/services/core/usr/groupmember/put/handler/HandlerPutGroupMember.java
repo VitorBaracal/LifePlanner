@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.usr.groupmember.put.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.usr.ServiceUpdateGroupMember;
+import api.lifeplanner.services.business.usr.groupmember.ServiceUpdateGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.put.structures.RequestPutGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.put.structures.ResponsePutGroupMember;
 import org.springframework.stereotype.Service;

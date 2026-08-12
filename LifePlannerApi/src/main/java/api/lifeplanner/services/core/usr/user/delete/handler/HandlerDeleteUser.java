@@ -1,6 +1,6 @@
 package api.lifeplanner.services.core.usr.user.delete.handler;
 
-import api.lifeplanner.services.business.usr.ServiceDeleteUser;
+import api.lifeplanner.services.business.usr.user.ServiceDeleteUser;
 import api.lifeplanner.services.core.usr.user.delete.structures.RequestDeleteUser;
 import api.lifeplanner.services.core.usr.user.delete.structures.ResponseDeleteUser;
 import org.springframework.stereotype.Service;

@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.tasktag.delete.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceDeleteTaskTag;
+import api.lifeplanner.services.business.tsk.tasktag.ServiceDeleteTaskTag;
 import api.lifeplanner.services.core.tsk.tasktag.delete.structures.RequestDeleteTaskTag;
 import api.lifeplanner.services.core.tsk.tasktag.delete.structures.ResponseDeleteTaskTag;
 import org.springframework.stereotype.Service;
