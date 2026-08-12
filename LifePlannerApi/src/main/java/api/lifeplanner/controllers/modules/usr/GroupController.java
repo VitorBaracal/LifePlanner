@@ -10,9 +10,9 @@ import api.lifeplanner.services.usr.usergroup.delete.structures.ResponseDeleteGr
 import api.lifeplanner.services.core.usr.usergroup.get.handler.HandlerGetGroup;
 import api.lifeplanner.services.core.usr.usergroup.get.structures.RequestGetGroup;
 import api.lifeplanner.services.core.usr.usergroup.get.structures.ResponseGetGroup;
-import api.lifeplanner.services.usr.usergroup.post.handler.HandlerPostGroup;
-import api.lifeplanner.services.usr.usergroup.post.structures.RequestPostGroup;
-import api.lifeplanner.services.usr.usergroup.post.structures.ResponsePostGroup;
+import api.lifeplanner.services.core.usr.usergroup.post.handler.HandlerPostGroup;
+import api.lifeplanner.services.core.usr.usergroup.post.structures.RequestPostGroup;
+import api.lifeplanner.services.core.usr.usergroup.post.structures.ResponsePostGroup;
 import api.lifeplanner.services.usr.usergroup.put.handler.HandlerPutGroup;
 import api.lifeplanner.services.usr.usergroup.put.structures.RequestPutGroup;
 import api.lifeplanner.services.usr.usergroup.put.structures.ResponsePutGroup;
