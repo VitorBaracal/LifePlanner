@@ -1,33 +1,33 @@
-package api.lifeplanner.services.usr.usergroup.delete.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.GroupDao;
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.usr.Group;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.usergroup.delete.structures.RequestDeleteGroup;
+import api.lifeplanner.services.core.usr.usergroup.delete.structures.ResponseDeleteGroup;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.GroupUtils;
-import api.lifeplanner.services.usr.usergroup.delete.structures.RequestDeleteGroup;
-import api.lifeplanner.services.usr.usergroup.delete.structures.ResponseDeleteGroup;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 01/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: Group
- * Description: Soft-deletes a group by setting status to INACTIVE. Only the OWNER or a system ADMIN may call this endpoint.
+ * Description: Business service that soft-deletes a group by setting status to INACTIVE.
  */
 
 @Service
-public class HandlerDeleteGroup {
+public class ServiceDeleteGroup {
 
     private final GroupDao groupDao;
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerDeleteGroup(GroupDao groupDao, GroupMemberDao groupMemberDao) {
+    public ServiceDeleteGroup(GroupDao groupDao, GroupMemberDao groupMemberDao) {
         this.groupDao = groupDao;
         this.groupMemberDao = groupMemberDao;
     }
