@@ -10,9 +10,9 @@ import api.lifeplanner.services.tsk.taskdependency.delete.structures.ResponseDel
 import api.lifeplanner.services.core.tsk.taskdependency.get.handler.HandlerGetTaskDependency;
 import api.lifeplanner.services.core.tsk.taskdependency.get.structures.RequestGetTaskDependency;
 import api.lifeplanner.services.core.tsk.taskdependency.get.structures.ResponseGetTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.post.handler.HandlerPostTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.post.structures.RequestPostTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.post.structures.ResponsePostTaskDependency;
+import api.lifeplanner.services.core.tsk.taskdependency.post.handler.HandlerPostTaskDependency;
+import api.lifeplanner.services.core.tsk.taskdependency.post.structures.RequestPostTaskDependency;
+import api.lifeplanner.services.core.tsk.taskdependency.post.structures.ResponsePostTaskDependency;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
