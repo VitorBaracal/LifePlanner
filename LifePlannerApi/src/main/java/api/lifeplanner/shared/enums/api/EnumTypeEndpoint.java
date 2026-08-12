@@ -58,7 +58,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskDependency
-     * Package: services/core/tsk/taskdependency
+     * Package: services/core/tsk/taskDependency
      */
     public static final String GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "getTaskDependency";
     public static final String POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "postTaskDependency";
@@ -67,7 +67,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskRecurrence
-     * Package: services/core/tsk/taskrecurrence
+     * Package: services/core/tsk/taskRecurrence
      */
     public static final String GET_TASK_RECURRENCE = ENDPOINT_PREFIX + "getTaskRecurrence";
     public static final String POST_TASK_RECURRENCE = ENDPOINT_PREFIX + "postTaskRecurrence";
@@ -76,7 +76,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskTag
-     * Package: services/core/tsk/tasktag
+     * Package: services/core/tsk/taskTag
      */
     public static final String POST_TASK_TAG = ENDPOINT_PREFIX + "postTaskTag";
     public static final String DELETE_TASK_TAG = ENDPOINT_PREFIX + "deleteTaskTag";
@@ -84,7 +84,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: GroupMember
-     * Package: services/core/usr/groupmember
+     * Package: services/core/usr/groupMember
      */
     public static final String POST_GROUP_MEMBER = ENDPOINT_PREFIX + "postGroupMember";
     public static final String PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "putGroupMember";
@@ -93,7 +93,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: ModuleUser
-     * Package: services/core/usr/moduleuser
+     * Package: services/core/usr/moduleUser
      */
     public static final String GET_MODULE_USER = ENDPOINT_PREFIX + "getModuleUser";
     public static final String POST_MODULE_USER = ENDPOINT_PREFIX + "postModuleUser";
@@ -112,7 +112,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: Group
-     * Package: services/core/usr/usergroup
+     * Package: services/core/usr/userGroup
      */
     public static final String GET_GROUP = ENDPOINT_PREFIX + "getGroup";
     public static final String POST_GROUP = ENDPOINT_PREFIX + "postGroup";

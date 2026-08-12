@@ -3,7 +3,7 @@ package api.lifeplanner.services.filters.usr;
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.usr.GroupDao;
 import api.lifeplanner.models.entities.modules.usr.Group;
-import api.lifeplanner.services.core.usr.usergroup.get.structures.RequestGetGroup;
+import api.lifeplanner.services.core.usr.userGroup.get.structures.RequestGetGroup;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
