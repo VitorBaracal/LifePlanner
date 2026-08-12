@@ -1,35 +1,35 @@
-package api.lifeplanner.services.tsk.task.put.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.task.put.structures.RequestPutTask;
+import api.lifeplanner.services.core.tsk.task.put.structures.ResponsePutTask;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.TaskUtils;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
-import api.lifeplanner.services.tsk.task.put.structures.RequestPutTask;
-import api.lifeplanner.services.tsk.task.put.structures.ResponsePutTask;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 13/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Event handler for PUT Task (Tsk) endpoint. Updates mutable fields; sprint, user, and group are immutable. Rejects updates in finished sprints. Title unique per sprint. FINISHED status must use finishTask.
+ * Description: Business service that updates a task; FINISHED status must use finishTask.
  */
 
 @Service
-public class HandlerPutTask {
+public class ServiceUpdateTask {
 
     private final TaskDao taskDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerPutTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
+    public ServiceUpdateTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
         this.taskDao = taskDao;
         this.effectiveUserService = effectiveUserService;
     }
