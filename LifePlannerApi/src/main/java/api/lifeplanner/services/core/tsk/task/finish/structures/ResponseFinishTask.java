@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.task.finish.structures;
+package api.lifeplanner.services.core.tsk.task.finish.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

@@ -47,7 +47,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: Task
-     * Package: services/core/tsk/task (get, post, put, delete) | services/tsk/task (finish pending)
+     * Package: services/core/tsk/task
      */
     public static final String GET_TASK = ENDPOINT_PREFIX + "getTask";
     public static final String POST_TASK = ENDPOINT_PREFIX + "postTask";

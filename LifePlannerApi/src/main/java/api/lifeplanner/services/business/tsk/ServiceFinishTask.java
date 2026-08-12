@@ -1,40 +1,40 @@
-package api.lifeplanner.services.tsk.task.finish.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
 import api.lifeplanner.models.dao.modules.tsk.TaskDependencyDao;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.task.finish.structures.RequestFinishTask;
+import api.lifeplanner.services.core.tsk.task.finish.structures.ResponseFinishTask;
+import api.lifeplanner.services.tsk.taskrecurrence.support.TaskRecurrenceService;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.TaskDependencyUtils;
 import api.lifeplanner.shared.utils.modules.TaskUtils;
-import api.lifeplanner.services.tsk.task.finish.structures.RequestFinishTask;
-import api.lifeplanner.services.tsk.task.finish.structures.ResponseFinishTask;
-import api.lifeplanner.services.tsk.taskrecurrence.support.TaskRecurrenceService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
 /**
- * Created at: 09/08/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Event handler for finishTask (Tsk) endpoint. Sets FINISHED/completedAt, enforces child resolution, then advances recurrence horizon when applicable.
+ * Description: Business service that finishes a task, enforces dependency resolution, and advances recurrence.
  */
 
 @Service
-public class HandlerFinishTask {
+public class ServiceFinishTask {
 
     private final TaskDao taskDao;
     private final TaskDependencyDao taskDependencyDao;
     private final EffectiveUserService effectiveUserService;
     private final TaskRecurrenceService taskRecurrenceService;
 
-    public HandlerFinishTask(
+    public ServiceFinishTask(
         TaskDao taskDao,
         TaskDependencyDao taskDependencyDao,
         EffectiveUserService effectiveUserService,
