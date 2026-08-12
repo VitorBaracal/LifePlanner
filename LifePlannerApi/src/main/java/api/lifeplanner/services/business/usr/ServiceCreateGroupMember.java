@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.groupmember.post.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.GroupDao;
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
@@ -6,31 +6,31 @@ import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.Group;
 import api.lifeplanner.models.entities.modules.usr.GroupMember;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.groupmember.post.structures.RequestPostGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.post.structures.ResponsePostGroupMember;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.GroupMemberUtils;
-import api.lifeplanner.services.usr.groupmember.post.structures.RequestPostGroupMember;
-import api.lifeplanner.services.usr.groupmember.post.structures.ResponsePostGroupMember;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 01/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: GroupMember
- * Description: Validates caller permissions (OWNER or MANAGER), ensures the target user is not already in a group, and creates the membership. OWNER role may not be assigned.
+ * Description: Business service that adds a user to a group with role and permission checks.
  */
 
 @Service
-public class HandlerPostGroupMember {
+public class ServiceCreateGroupMember {
 
     private final GroupDao groupDao;
     private final GroupMemberDao groupMemberDao;
     private final UserDao userDao;
 
-    public HandlerPostGroupMember(GroupDao groupDao, GroupMemberDao groupMemberDao, UserDao userDao) {
+    public ServiceCreateGroupMember(GroupDao groupDao, GroupMemberDao groupMemberDao, UserDao userDao) {
         this.groupDao = groupDao;
         this.groupMemberDao = groupMemberDao;
         this.userDao = userDao;
