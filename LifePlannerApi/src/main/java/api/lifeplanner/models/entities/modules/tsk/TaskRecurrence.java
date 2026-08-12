@@ -1,7 +1,7 @@
 package api.lifeplanner.models.entities.modules.tsk;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskRecurrenceInterval;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

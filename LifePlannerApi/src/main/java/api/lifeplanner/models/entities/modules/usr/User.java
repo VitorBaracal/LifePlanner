@@ -1,8 +1,8 @@
 package api.lifeplanner.models.entities.modules.usr;
 
-import api.lifeplanner.models.enums.modules.usr.EnumUserPlan;
-import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
-import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserPlan;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
 import java.time.LocalDateTime;
 import jakarta.persistence.*;
 

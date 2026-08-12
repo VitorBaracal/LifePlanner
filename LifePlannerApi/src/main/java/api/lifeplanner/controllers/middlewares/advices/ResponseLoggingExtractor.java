@@ -1,6 +1,6 @@
 package api.lifeplanner.controllers.middlewares.advices;
 
-import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.shared.structures.base.BaseResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.MethodParameter;
 import org.springframework.http.MediaType;

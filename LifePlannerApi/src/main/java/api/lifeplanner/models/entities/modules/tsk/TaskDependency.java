@@ -1,7 +1,7 @@
 package api.lifeplanner.models.entities.modules.tsk;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskDependencyType;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

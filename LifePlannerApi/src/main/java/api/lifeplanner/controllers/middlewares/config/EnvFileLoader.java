@@ -1,7 +1,7 @@
 package api.lifeplanner.controllers.middlewares.config;
 
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
-import api.lifeplanner.models.exceptions.types.FailureException;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
+import api.lifeplanner.shared.exceptions.types.FailureException;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;

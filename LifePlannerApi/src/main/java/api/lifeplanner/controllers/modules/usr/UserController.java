@@ -14,9 +14,9 @@ import api.lifeplanner.services.usr.user.delete.handler.HandlerDeleteUser;
 import api.lifeplanner.services.usr.user.delete.structures.ResponseDeleteUser;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.*;
-import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.models.structures.filters.RequestQueryBinder;
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
+import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;

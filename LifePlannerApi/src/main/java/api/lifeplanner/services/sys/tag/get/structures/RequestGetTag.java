@@ -1,11 +1,11 @@
 package api.lifeplanner.services.sys.tag.get.structures;
 
-import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumFieldVisibility;
-import api.lifeplanner.models.enums.api.EnumTypeData;
-import api.lifeplanner.models.enums.api.EnumTypeField;
-import api.lifeplanner.models.structures.filters.BaseFilters;
-import api.lifeplanner.models.structures.filters.MultiValue;
+import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
+import api.lifeplanner.shared.enums.api.EnumFieldVisibility;
+import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.api.EnumTypeField;
+import api.lifeplanner.shared.structures.filters.BaseFilters;
+import api.lifeplanner.shared.structures.filters.MultiValue;
 
 /**
  * Created at: 25/04/2026

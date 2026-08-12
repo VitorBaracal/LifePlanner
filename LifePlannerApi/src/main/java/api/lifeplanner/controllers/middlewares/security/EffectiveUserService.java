@@ -5,10 +5,10 @@ import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
-import api.lifeplanner.models.exceptions.types.OperationException;
-import api.lifeplanner.models.structures.filters.MultiValue;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
+import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.structures.filters.MultiValue;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

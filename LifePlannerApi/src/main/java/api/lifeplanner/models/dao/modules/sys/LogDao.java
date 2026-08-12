@@ -2,7 +2,7 @@ package api.lifeplanner.models.dao.modules.sys;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
 import api.lifeplanner.models.entities.modules.sys.Log;
-import api.lifeplanner.models.enums.modules.sys.EnumHttpMethod;
+import api.lifeplanner.shared.enums.modules.sys.EnumHttpMethod;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

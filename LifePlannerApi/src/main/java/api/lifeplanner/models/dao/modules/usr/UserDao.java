@@ -1,7 +1,7 @@
 package api.lifeplanner.models.dao.modules.usr;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
-import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import api.lifeplanner.models.entities.modules.usr.User;

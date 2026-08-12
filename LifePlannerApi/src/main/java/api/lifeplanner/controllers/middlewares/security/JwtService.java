@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.middlewares.security;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
-import api.lifeplanner.models.exceptions.types.FailureException;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
+import api.lifeplanner.shared.exceptions.types.FailureException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;

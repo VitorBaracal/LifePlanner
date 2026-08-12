@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.modules.tsk;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
-import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.services.tsk.tasktag.delete.handler.HandlerDeleteTaskTag;
 import api.lifeplanner.services.tsk.tasktag.delete.structures.RequestDeleteTaskTag;
 import api.lifeplanner.services.tsk.tasktag.delete.structures.ResponseDeleteTaskTag;

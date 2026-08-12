@@ -5,15 +5,15 @@ import api.lifeplanner.services.usr.user.put.structures.ResponsePutUser;
 
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageFailure;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.models.enums.modules.usr.EnumUserPlan;
-import api.lifeplanner.models.enums.modules.usr.EnumUserRole;
-import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
-import api.lifeplanner.models.exceptions.types.FailureException;
-import api.lifeplanner.models.exceptions.types.OperationException;
-import api.lifeplanner.models.utils.shared.PasswordCrypto;
-import api.lifeplanner.models.utils.shared.SystemUtils;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserPlan;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
+import api.lifeplanner.shared.exceptions.types.FailureException;
+import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.utils.shared.PasswordCrypto;
+import api.lifeplanner.shared.utils.shared.SystemUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

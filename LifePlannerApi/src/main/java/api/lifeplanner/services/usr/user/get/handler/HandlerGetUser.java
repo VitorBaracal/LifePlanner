@@ -6,7 +6,7 @@ import api.lifeplanner.services.usr.user.get.structures.ResponseGetUser;
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.utils.shared.SystemUtils;
+import api.lifeplanner.shared.utils.shared.SystemUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;

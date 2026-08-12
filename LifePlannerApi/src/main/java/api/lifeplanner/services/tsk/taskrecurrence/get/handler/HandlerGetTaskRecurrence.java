@@ -5,7 +5,7 @@ import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.tsk.TaskRecurrenceDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskRecurrenceInterval;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
 import api.lifeplanner.services.tsk.taskrecurrence.get.structures.RequestGetTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.get.structures.ResponseGetTaskRecurrence;
 import org.springframework.data.domain.Page;

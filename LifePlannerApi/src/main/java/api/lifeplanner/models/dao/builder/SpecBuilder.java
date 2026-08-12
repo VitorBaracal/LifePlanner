@@ -1,8 +1,8 @@
 package api.lifeplanner.models.dao.builder;
 
-import api.lifeplanner.models.structures.filters.BaseFilters;
-import api.lifeplanner.models.structures.filters.MultiValue;
-import api.lifeplanner.models.structures.pagination.PaginationRequest;
+import api.lifeplanner.shared.structures.filters.BaseFilters;
+import api.lifeplanner.shared.structures.filters.MultiValue;
+import api.lifeplanner.shared.structures.pagination.PaginationRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;

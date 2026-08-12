@@ -1,11 +1,11 @@
 package api.lifeplanner.services.usr.groupmember.put.structures;
 
-import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumTypeData;
-import api.lifeplanner.models.enums.api.EnumTypeField;
-import api.lifeplanner.models.enums.modules.usr.EnumGroupMemberRole;
-import api.lifeplanner.models.enums.modules.usr.EnumUserStatus;
-import api.lifeplanner.models.structures.base.BaseRequest;
+import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
+import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.api.EnumTypeField;
+import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
+import api.lifeplanner.shared.structures.base.BaseRequest;
 
 /**
  * Created at: 01/05/2026
