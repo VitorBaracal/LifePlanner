@@ -112,7 +112,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: Group
-     * Package: services/usr/usergroup
+     * Package: services/core/usr/usergroup (get) | services/usr/usergroup (post, put, delete pending)
      */
     public static final String GET_GROUP = ENDPOINT_PREFIX + "getGroup";
     public static final String POST_GROUP = ENDPOINT_PREFIX + "postGroup";

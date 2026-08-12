@@ -1,8 +1,8 @@
-package api.lifeplanner.services.usr.usergroup.get.structures;
+package api.lifeplanner.services.core.usr.usergroup.get.structures;
 
 import api.lifeplanner.models.entities.modules.usr.Group;
 import api.lifeplanner.models.entities.modules.usr.GroupMember;
-import api.lifeplanner.services.usr.usergroup.get.items.ResponseGetGroupMemberItem;
+import api.lifeplanner.services.core.usr.usergroup.get.items.ResponseGetGroupMemberItem;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDateTime;
