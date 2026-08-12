@@ -9,9 +9,9 @@ import api.lifeplanner.services.usr.groupmember.delete.structures.ResponseDelete
 import api.lifeplanner.services.core.usr.groupmember.post.handler.HandlerPostGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.post.structures.RequestPostGroupMember;
 import api.lifeplanner.services.core.usr.groupmember.post.structures.ResponsePostGroupMember;
-import api.lifeplanner.services.usr.groupmember.put.handler.HandlerPutGroupMember;
-import api.lifeplanner.services.usr.groupmember.put.structures.RequestPutGroupMember;
-import api.lifeplanner.services.usr.groupmember.put.structures.ResponsePutGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.put.handler.HandlerPutGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.put.structures.RequestPutGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.put.structures.ResponsePutGroupMember;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;

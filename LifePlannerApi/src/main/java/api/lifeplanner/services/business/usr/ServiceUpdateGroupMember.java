@@ -1,32 +1,32 @@
-package api.lifeplanner.services.usr.groupmember.put.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.usr.GroupMember;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.groupmember.put.structures.RequestPutGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.put.structures.ResponsePutGroupMember;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.GroupMemberUtils;
-import api.lifeplanner.services.usr.groupmember.put.structures.RequestPutGroupMember;
-import api.lifeplanner.services.usr.groupmember.put.structures.ResponsePutGroupMember;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 01/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: GroupMember
- * Description: Scopes lookup to the caller's group, validates OWNER/MANAGER permissions, blocks editing the OWNER entry, then applies role and/or status changes.
+ * Description: Business service that updates a group membership role and/or status with permission checks.
  */
 
 @Service
-public class HandlerPutGroupMember {
+public class ServiceUpdateGroupMember {
 
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerPutGroupMember(GroupMemberDao groupMemberDao) {
+    public ServiceUpdateGroupMember(GroupMemberDao groupMemberDao) {
         this.groupMemberDao = groupMemberDao;
     }
 
