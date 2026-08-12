@@ -1,31 +1,31 @@
-package api.lifeplanner.services.usr.groupmember.delete.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.usr.GroupMember;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.groupmember.delete.structures.RequestDeleteGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.delete.structures.ResponseDeleteGroupMember;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.GroupMemberUtils;
-import api.lifeplanner.services.usr.groupmember.delete.structures.RequestDeleteGroupMember;
-import api.lifeplanner.services.usr.groupmember.delete.structures.ResponseDeleteGroupMember;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 01/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: GroupMember
- * Description: Scopes lookup to the caller's group, validates OWNER/MANAGER permissions, blocks removal of the OWNER entry, and hard-deletes the row.
+ * Description: Business service that removes a group membership after permission checks.
  */
 
 @Service
-public class HandlerDeleteGroupMember {
+public class ServiceDeleteGroupMember {
 
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerDeleteGroupMember(GroupMemberDao groupMemberDao) {
+    public ServiceDeleteGroupMember(GroupMemberDao groupMemberDao) {
         this.groupMemberDao = groupMemberDao;
     }
 
