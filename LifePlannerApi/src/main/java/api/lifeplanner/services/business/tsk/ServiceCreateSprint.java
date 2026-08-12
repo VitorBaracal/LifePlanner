@@ -1,36 +1,36 @@
-package api.lifeplanner.services.tsk.sprint.post.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.sprint.post.structures.RequestPostSprint;
+import api.lifeplanner.services.core.tsk.sprint.post.structures.ResponsePostSprint;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
-import api.lifeplanner.services.tsk.sprint.post.structures.RequestPostSprint;
-import api.lifeplanner.services.tsk.sprint.post.structures.ResponsePostSprint;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 26/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Sprint
- * Description: Event handler for POST Sprint (Tsk) endpoint. Validates input, resolves User, auto-assigns the caller's group if they belong to one, and persists the entity; completedAt is not set on create (remains null).
+ * Description: Business service that creates a sprint with schedule validation and optional group assignment.
  */
 
 @Service
-public class HandlerPostSprint {
+public class ServiceCreateSprint {
 
     private final EffectiveUserService effectiveUserService;
     private final SprintDao sprintDao;
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerPostSprint(EffectiveUserService effectiveUserService, SprintDao sprintDao, GroupMemberDao groupMemberDao) {
+    public ServiceCreateSprint(EffectiveUserService effectiveUserService, SprintDao sprintDao, GroupMemberDao groupMemberDao) {
         this.effectiveUserService = effectiveUserService;
         this.sprintDao = sprintDao;
         this.groupMemberDao = groupMemberDao;

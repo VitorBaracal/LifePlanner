@@ -10,9 +10,9 @@ import api.lifeplanner.services.tsk.sprint.delete.structures.ResponseDeleteSprin
 import api.lifeplanner.services.core.tsk.sprint.get.handler.HandlerGetSprint;
 import api.lifeplanner.services.core.tsk.sprint.get.structures.RequestGetSprint;
 import api.lifeplanner.services.core.tsk.sprint.get.structures.ResponseGetSprint;
-import api.lifeplanner.services.tsk.sprint.post.handler.HandlerPostSprint;
-import api.lifeplanner.services.tsk.sprint.post.structures.RequestPostSprint;
-import api.lifeplanner.services.tsk.sprint.post.structures.ResponsePostSprint;
+import api.lifeplanner.services.core.tsk.sprint.post.handler.HandlerPostSprint;
+import api.lifeplanner.services.core.tsk.sprint.post.structures.RequestPostSprint;
+import api.lifeplanner.services.core.tsk.sprint.post.structures.ResponsePostSprint;
 import api.lifeplanner.services.tsk.sprint.put.handler.HandlerPutSprint;
 import api.lifeplanner.services.tsk.sprint.put.structures.RequestPutSprint;
 import api.lifeplanner.services.tsk.sprint.put.structures.ResponsePutSprint;
