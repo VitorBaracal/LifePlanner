@@ -1,31 +1,31 @@
-package api.lifeplanner.services.tsk.task.delete.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.task.delete.structures.RequestDeleteTask;
+import api.lifeplanner.services.core.tsk.task.delete.structures.ResponseDeleteTask;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.task.delete.structures.RequestDeleteTask;
-import api.lifeplanner.services.tsk.task.delete.structures.ResponseDeleteTask;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 13/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Event handler for DELETE Task (Tsk) endpoint. Loads the Task by id, deletes it, and returns the previous state; throws OperationException if not found.
+ * Description: Business service that deletes a task after access checks.
  */
 
 @Service
-public class HandlerDeleteTask {
+public class ServiceDeleteTask {
 
     private final TaskDao taskDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerDeleteTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
+    public ServiceDeleteTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
         this.taskDao = taskDao;
         this.effectiveUserService = effectiveUserService;
     }
