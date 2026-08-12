@@ -1,31 +1,31 @@
-package api.lifeplanner.services.tsk.tasktag.delete.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskTagDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskTag;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.tasktag.delete.structures.RequestDeleteTaskTag;
+import api.lifeplanner.services.core.tsk.tasktag.delete.structures.ResponseDeleteTaskTag;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.tasktag.delete.structures.RequestDeleteTaskTag;
-import api.lifeplanner.services.tsk.tasktag.delete.structures.ResponseDeleteTaskTag;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 16/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskTag
- * Description: Event handler for DELETE TaskTag (Tsk) endpoint. Loads the link, enforces task access, deletes the row, and returns the previous state.
+ * Description: Business service that removes a task–tag link after access checks.
  */
 
 @Service
-public class HandlerDeleteTaskTag {
+public class ServiceDeleteTaskTag {
 
     private final TaskTagDao taskTagDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerDeleteTaskTag(TaskTagDao taskTagDao, EffectiveUserService effectiveUserService) {
+    public ServiceDeleteTaskTag(TaskTagDao taskTagDao, EffectiveUserService effectiveUserService) {
         this.taskTagDao = taskTagDao;
         this.effectiveUserService = effectiveUserService;
     }

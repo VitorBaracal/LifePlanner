@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.tasktag.delete.structures;
+package api.lifeplanner.services.core.tsk.tasktag.delete.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.TaskTag;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
