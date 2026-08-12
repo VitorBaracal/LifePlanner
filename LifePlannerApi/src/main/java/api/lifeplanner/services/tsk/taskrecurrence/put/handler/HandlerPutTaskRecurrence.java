@@ -9,7 +9,7 @@ import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.support.TaskRecurrenceService;
+import api.lifeplanner.services.business.tsk.support.TaskRecurrenceService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

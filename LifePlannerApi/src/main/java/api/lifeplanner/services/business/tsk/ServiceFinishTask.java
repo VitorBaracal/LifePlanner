@@ -7,7 +7,7 @@ import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.services.core.tsk.task.finish.structures.RequestFinishTask;
 import api.lifeplanner.services.core.tsk.task.finish.structures.ResponseFinishTask;
-import api.lifeplanner.services.tsk.taskrecurrence.support.TaskRecurrenceService;
+import api.lifeplanner.services.business.tsk.support.TaskRecurrenceService;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;

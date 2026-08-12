@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskrecurrence.post.structures;
+package api.lifeplanner.services.core.tsk.taskrecurrence.post.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

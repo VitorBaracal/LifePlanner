@@ -10,9 +10,9 @@ import api.lifeplanner.services.tsk.taskrecurrence.delete.structures.ResponseDel
 import api.lifeplanner.services.core.tsk.taskrecurrence.get.handler.HandlerGetTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.get.structures.RequestGetTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.get.structures.ResponseGetTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.post.handler.HandlerPostTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.post.structures.RequestPostTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.post.structures.ResponsePostTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.post.handler.HandlerPostTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.RequestPostTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.ResponsePostTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.put.handler.HandlerPutTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
 import api.lifeplanner.services.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;

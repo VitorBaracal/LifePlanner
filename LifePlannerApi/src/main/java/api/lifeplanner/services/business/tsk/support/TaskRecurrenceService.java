@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskrecurrence.support;
+package api.lifeplanner.services.business.tsk.support;
 
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
 import api.lifeplanner.models.dao.modules.tsk.TaskDependencyDao;
