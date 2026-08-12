@@ -1,10 +1,10 @@
 package api.lifeplanner.services.tsk.taskdependency.post.structures;
 
-import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumTypeData;
-import api.lifeplanner.models.enums.api.EnumTypeField;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskDependencyType;
-import api.lifeplanner.models.structures.base.BaseRequest;
+import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
+import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.api.EnumTypeField;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
+import api.lifeplanner.shared.structures.base.BaseRequest;
 
 /**
  * Created at: 04/06/2026

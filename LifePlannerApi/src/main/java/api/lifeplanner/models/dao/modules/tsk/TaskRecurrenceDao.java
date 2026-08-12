@@ -2,7 +2,7 @@ package api.lifeplanner.models.dao.modules.tsk;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskRecurrenceInterval;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

@@ -1,7 +1,7 @@
 package api.lifeplanner.controllers.modules.sys;
 
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
-import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.services.sys.auth.post.handler.HandlerPostAuth;
 import api.lifeplanner.services.sys.auth.post.structures.RequestPostAuth;
 import api.lifeplanner.services.sys.auth.post.structures.ResponsePostAuth;

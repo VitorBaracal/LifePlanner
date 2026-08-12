@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.middlewares.interceptors;
 
 import api.lifeplanner.models.entities.modules.sys.Log;
-import api.lifeplanner.models.structures.logs.LogService;
-import api.lifeplanner.models.structures.logs.StructureLogBuilder;
+import api.lifeplanner.shared.structures.logs.LogService;
+import api.lifeplanner.shared.structures.logs.StructureLogBuilder;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;

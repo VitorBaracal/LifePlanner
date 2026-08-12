@@ -7,12 +7,12 @@ import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.tsk.TaskDependency;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskDependencyType;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskRecurrenceInterval;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskStatus;
-import api.lifeplanner.models.exceptions.types.OperationException;
-import api.lifeplanner.models.utils.modules.TaskUtils;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
+import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.utils.modules.TaskUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

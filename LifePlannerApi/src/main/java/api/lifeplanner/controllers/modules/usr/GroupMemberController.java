@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.modules.usr;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
-import api.lifeplanner.models.structures.base.BaseResponse;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.services.usr.groupmember.delete.handler.HandlerDeleteGroupMember;
 import api.lifeplanner.services.usr.groupmember.delete.structures.RequestDeleteGroupMember;
 import api.lifeplanner.services.usr.groupmember.delete.structures.ResponseDeleteGroupMember;

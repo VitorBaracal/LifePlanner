@@ -5,8 +5,8 @@ import api.lifeplanner.services.usr.user.delete.structures.ResponseDeleteUser;
 
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.models.exceptions.types.OperationException;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.exceptions.types.OperationException;
 import org.springframework.stereotype.Service;
 
 /**

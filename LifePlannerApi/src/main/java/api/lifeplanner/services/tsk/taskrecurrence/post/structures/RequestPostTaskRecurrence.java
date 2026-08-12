@@ -1,10 +1,10 @@
 package api.lifeplanner.services.tsk.taskrecurrence.post.structures;
 
-import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumTypeData;
-import api.lifeplanner.models.enums.api.EnumTypeField;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskRecurrenceInterval;
-import api.lifeplanner.models.structures.base.BaseRequest;
+import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
+import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.api.EnumTypeField;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
+import api.lifeplanner.shared.structures.base.BaseRequest;
 
 /**
  * Created at: 09/08/2026

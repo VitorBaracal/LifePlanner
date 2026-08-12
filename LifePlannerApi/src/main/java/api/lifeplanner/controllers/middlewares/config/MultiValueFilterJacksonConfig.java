@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.middlewares.config;
 
-import api.lifeplanner.models.structures.filters.MultiValue;
-import api.lifeplanner.models.structures.filters.MultiValueDeserializer;
-import api.lifeplanner.models.structures.filters.MultiValueListDeserializer;
+import api.lifeplanner.shared.structures.filters.MultiValue;
+import api.lifeplanner.shared.structures.filters.MultiValueDeserializer;
+import api.lifeplanner.shared.structures.filters.MultiValueListDeserializer;
 import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

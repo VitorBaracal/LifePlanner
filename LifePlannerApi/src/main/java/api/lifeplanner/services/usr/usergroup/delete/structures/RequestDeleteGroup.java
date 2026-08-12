@@ -1,9 +1,9 @@
 package api.lifeplanner.services.usr.usergroup.delete.structures;
 
-import api.lifeplanner.models.annotations.BaseFieldAnnotation;
-import api.lifeplanner.models.enums.api.EnumTypeData;
-import api.lifeplanner.models.enums.api.EnumTypeField;
-import api.lifeplanner.models.structures.base.BaseRequest;
+import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
+import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.api.EnumTypeField;
+import api.lifeplanner.shared.structures.base.BaseRequest;
 
 /**
  * Created at: 01/05/2026

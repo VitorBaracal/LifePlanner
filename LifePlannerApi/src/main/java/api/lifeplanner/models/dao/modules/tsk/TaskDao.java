@@ -2,9 +2,9 @@ package api.lifeplanner.models.dao.modules.tsk;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
 import api.lifeplanner.models.entities.modules.tsk.Task;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskDependencyType;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskPriority;
-import api.lifeplanner.models.enums.modules.tsk.EnumTaskStatus;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskPriority;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

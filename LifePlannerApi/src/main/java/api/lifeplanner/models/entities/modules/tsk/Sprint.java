@@ -2,8 +2,8 @@ package api.lifeplanner.models.entities.modules.tsk;
 
 import api.lifeplanner.models.entities.modules.usr.Group;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.models.enums.modules.tsk.EnumSprintPriority;
-import api.lifeplanner.models.enums.modules.tsk.EnumSprintStatus;
+import api.lifeplanner.shared.enums.modules.tsk.EnumSprintPriority;
+import api.lifeplanner.shared.enums.modules.tsk.EnumSprintStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

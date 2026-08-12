@@ -1,7 +1,7 @@
 package api.lifeplanner.models.dao.modules.usr;
 
 import api.lifeplanner.models.entities.modules.usr.GroupMember;
-import api.lifeplanner.models.enums.modules.usr.EnumGroupMemberRole;
+import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

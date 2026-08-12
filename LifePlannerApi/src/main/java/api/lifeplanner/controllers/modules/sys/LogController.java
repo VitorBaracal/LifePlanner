@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.modules.sys;
 
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
-import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.models.structures.filters.RequestQueryBinder;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
+import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.sys.log.get.handler.HandlerGetLog;
 import api.lifeplanner.services.sys.log.get.structures.RequestGetLog;
 import api.lifeplanner.services.sys.log.get.structures.ResponseGetLog;

@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.middlewares.interceptors;
 
-import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.models.structures.field.StructureBuilder;
-import api.lifeplanner.models.structures.filters.BaseFilters;
+import api.lifeplanner.shared.structures.base.BaseResponse;
+import api.lifeplanner.shared.structures.field.StructureBuilder;
+import api.lifeplanner.shared.structures.filters.BaseFilters;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;

@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.modules.usr;
 
-import api.lifeplanner.models.enums.api.EnumTypeEndpoint;
-import api.lifeplanner.models.structures.base.BaseResponse;
-import api.lifeplanner.models.structures.filters.RequestQueryBinder;
+import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
+import api.lifeplanner.shared.structures.base.BaseResponse;
+import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.usr.moduleuser.delete.handler.HandlerDeleteModuleUser;
 import api.lifeplanner.services.usr.moduleuser.delete.structures.RequestDeleteModuleUser;
 import api.lifeplanner.services.usr.moduleuser.delete.structures.ResponseDeleteModuleUser;
