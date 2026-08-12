@@ -1,7 +1,7 @@
-package api.lifeplanner.services.tsk.task.get.structures;
+package api.lifeplanner.services.core.tsk.task.get.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.Task;
-import api.lifeplanner.services.tsk.task.get.items.ResponseGetTaskTagItem;
+import api.lifeplanner.services.core.tsk.task.get.items.ResponseGetTaskTagItem;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import java.time.LocalDateTime;

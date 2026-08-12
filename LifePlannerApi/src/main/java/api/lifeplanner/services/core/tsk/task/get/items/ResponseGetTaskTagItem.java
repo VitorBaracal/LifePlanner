@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.task.get.items;
+package api.lifeplanner.services.core.tsk.task.get.items;
 
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
