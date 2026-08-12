@@ -1,15 +1,15 @@
-package api.lifeplanner.services.tsk.taskrecurrence.put.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskRecurrenceDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.business.tsk.support.TaskRecurrenceService;
+import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskRecurrenceInterval;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
-import api.lifeplanner.services.business.tsk.support.TaskRecurrenceService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,21 +17,21 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Created at: 09/08/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskRecurrence
- * Description: Event handler for PUT TaskRecurrence (Tsk) endpoint.
+ * Description: Business service that updates a recurrence series and refreshes its horizon.
  */
 
 @Service
-public class HandlerPutTaskRecurrence {
+public class ServiceUpdateTaskRecurrence {
 
     private final TaskRecurrenceDao taskRecurrenceDao;
     private final EffectiveUserService effectiveUserService;
     private final TaskRecurrenceService taskRecurrenceService;
 
-    public HandlerPutTaskRecurrence(
+    public ServiceUpdateTaskRecurrence(
         TaskRecurrenceDao taskRecurrenceDao,
         EffectiveUserService effectiveUserService,
         TaskRecurrenceService taskRecurrenceService

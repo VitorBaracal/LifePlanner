@@ -13,9 +13,9 @@ import api.lifeplanner.services.core.tsk.taskrecurrence.get.structures.ResponseG
 import api.lifeplanner.services.core.tsk.taskrecurrence.post.handler.HandlerPostTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.RequestPostTaskRecurrence;
 import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.ResponsePostTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.put.handler.HandlerPutTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
-import api.lifeplanner.services.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.put.handler.HandlerPutTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.RequestPutTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.put.structures.ResponsePutTaskRecurrence;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskrecurrence.put.structures;
+package api.lifeplanner.services.core.tsk.taskrecurrence.put.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
