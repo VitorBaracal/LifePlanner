@@ -1,32 +1,33 @@
-package api.lifeplanner.services.usr.usergroup.put.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.GroupDao;
 import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.usr.Group;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.usergroup.put.structures.RequestPutGroup;
+import api.lifeplanner.services.core.usr.usergroup.put.structures.ResponsePutGroup;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.GroupUtils;
-import api.lifeplanner.services.usr.usergroup.put.structures.RequestPutGroup;
-import api.lifeplanner.services.usr.usergroup.put.structures.ResponsePutGroup;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 01/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: Group
- * Description: Loads the group, validates OWNER or ADMIN access, applies changes and persists them.
+ * Description: Business service that updates a group after OWNER or ADMIN access checks.
  */
+
 @Service
-public class HandlerPutGroup {
+public class ServiceUpdateGroup {
 
     private final GroupDao groupDao;
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerPutGroup(GroupDao groupDao, GroupMemberDao groupMemberDao) {
+    public ServiceUpdateGroup(GroupDao groupDao, GroupMemberDao groupMemberDao) {
         this.groupDao = groupDao;
         this.groupMemberDao = groupMemberDao;
     }

@@ -13,9 +13,9 @@ import api.lifeplanner.services.core.usr.usergroup.get.structures.ResponseGetGro
 import api.lifeplanner.services.core.usr.usergroup.post.handler.HandlerPostGroup;
 import api.lifeplanner.services.core.usr.usergroup.post.structures.RequestPostGroup;
 import api.lifeplanner.services.core.usr.usergroup.post.structures.ResponsePostGroup;
-import api.lifeplanner.services.usr.usergroup.put.handler.HandlerPutGroup;
-import api.lifeplanner.services.usr.usergroup.put.structures.RequestPutGroup;
-import api.lifeplanner.services.usr.usergroup.put.structures.ResponsePutGroup;
+import api.lifeplanner.services.core.usr.usergroup.put.handler.HandlerPutGroup;
+import api.lifeplanner.services.core.usr.usergroup.put.structures.RequestPutGroup;
+import api.lifeplanner.services.core.usr.usergroup.put.structures.ResponsePutGroup;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
