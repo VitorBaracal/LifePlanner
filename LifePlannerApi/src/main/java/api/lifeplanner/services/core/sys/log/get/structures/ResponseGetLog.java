@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.log.get.structures;
+package api.lifeplanner.services.core.sys.log.get.structures;
 
 import api.lifeplanner.models.entities.modules.sys.Log;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

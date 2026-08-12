@@ -1,33 +1,24 @@
-package api.lifeplanner.services.sys.log.get.handler;
+package api.lifeplanner.services.filters.sys;
 
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.sys.LogDao;
 import api.lifeplanner.models.entities.modules.sys.Log;
-import api.lifeplanner.services.sys.log.get.structures.RequestGetLog;
-import api.lifeplanner.services.sys.log.get.structures.ResponseGetLog;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
+import api.lifeplanner.services.core.sys.log.get.structures.RequestGetLog;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
- * Created at: 04/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Sys
  * Entity: Log
- * Description: Event handler for GET Log (Sys) endpoint. Uses {@link LogDao} with {@link SpecBuilder} and specifications for optional filters; applies created_* date axis only ({@code sys_logs} has no {@code updated_at}).
+ * Description: Builds JPA {@link Specification} filters for GET Log from {@link RequestGetLog}.
  */
 
-@Service
-public class HandlerGetLog {
+@Component
+public class FiltersLog {
 
-    private final LogDao logDao;
-
-    public HandlerGetLog(LogDao logDao) {
-        this.logDao = logDao;
-    }
-
-    public Page<ResponseGetLog> execute(RequestGetLog request) {
+    public Specification<Log> build(RequestGetLog request) {
 
         Specification<Log> spec = (root, query, cb) -> cb.conjunction();
 
@@ -43,7 +34,6 @@ public class HandlerGetLog {
         spec = SpecBuilder.applyAny(spec, request.getErrorCode(), LogDao::selectWhereErrorCode);
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, LogDao.CREATED_DATE_AXIS);
 
-        return SpecBuilder.findAll(logDao, spec, request.getPagination(), Sort.by("id").ascending())
-            .map(ResponseGetLog::new);
+        return spec;
     }
 }

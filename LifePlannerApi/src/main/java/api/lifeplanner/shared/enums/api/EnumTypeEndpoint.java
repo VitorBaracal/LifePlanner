@@ -20,7 +20,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Sys
      * Entity: Log
-     * Package: services/sys/log
+     * Package: services/core/sys/log
      */
     public static final String GET_LOG = ENDPOINT_PREFIX + "getLog";
 
