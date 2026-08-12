@@ -1,36 +1,36 @@
-package api.lifeplanner.services.tsk.sprint.put.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.sprint.put.structures.RequestPutSprint;
+import api.lifeplanner.services.core.tsk.sprint.put.structures.ResponsePutSprint;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
-import api.lifeplanner.services.tsk.sprint.put.structures.RequestPutSprint;
-import api.lifeplanner.services.tsk.sprint.put.structures.ResponsePutSprint;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
 /**
- * Created at: 26/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Sprint
- * Description: Event handler for PUT Sprint (Tsk) endpoint. Updates the Sprint; group association is immutable after creation. When status transitions to FINISHED, completedAt is set; when leaving FINISHED, it is cleared.
+ * Description: Business service that updates a sprint; sets or clears completedAt on FINISHED transitions.
  */
 
 @Service
-public class HandlerPutSprint {
+public class ServiceUpdateSprint {
 
     private final SprintDao sprintDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerPutSprint(SprintDao sprintDao, EffectiveUserService effectiveUserService) {
+    public ServiceUpdateSprint(SprintDao sprintDao, EffectiveUserService effectiveUserService) {
         this.sprintDao = sprintDao;
         this.effectiveUserService = effectiveUserService;
     }

@@ -13,9 +13,9 @@ import api.lifeplanner.services.core.tsk.sprint.get.structures.ResponseGetSprint
 import api.lifeplanner.services.core.tsk.sprint.post.handler.HandlerPostSprint;
 import api.lifeplanner.services.core.tsk.sprint.post.structures.RequestPostSprint;
 import api.lifeplanner.services.core.tsk.sprint.post.structures.ResponsePostSprint;
-import api.lifeplanner.services.tsk.sprint.put.handler.HandlerPutSprint;
-import api.lifeplanner.services.tsk.sprint.put.structures.RequestPutSprint;
-import api.lifeplanner.services.tsk.sprint.put.structures.ResponsePutSprint;
+import api.lifeplanner.services.core.tsk.sprint.put.handler.HandlerPutSprint;
+import api.lifeplanner.services.core.tsk.sprint.put.structures.RequestPutSprint;
+import api.lifeplanner.services.core.tsk.sprint.put.structures.ResponsePutSprint;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
