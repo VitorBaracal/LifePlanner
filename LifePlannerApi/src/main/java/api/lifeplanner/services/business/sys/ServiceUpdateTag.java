@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.tag.put.handler;
+package api.lifeplanner.services.business.sys;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.sys.ModuleDao;
@@ -6,29 +6,29 @@ import api.lifeplanner.models.dao.modules.sys.TagDao;
 import api.lifeplanner.models.entities.modules.sys.Module;
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.sys.tag.put.structures.RequestPutTag;
+import api.lifeplanner.services.core.sys.tag.put.structures.ResponsePutTag;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.sys.tag.put.structures.RequestPutTag;
-import api.lifeplanner.services.sys.tag.put.structures.ResponsePutTag;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 25/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Sys
  * Entity: Tag
- * Description: Event handler for PUT Tag (Sys) endpoint. Updates the Tag, enforces name uniqueness per user and module, throws OperationException on business rule violations.
+ * Description: Business service that updates a Tag, enforcing access and name uniqueness per user and module.
  */
 
 @Service
-public class HandlerPutTag {
+public class ServiceUpdateTag {
 
     private final EffectiveUserService effectiveUserService;
     private final ModuleDao moduleDao;
     private final TagDao tagDao;
 
-    public HandlerPutTag(EffectiveUserService effectiveUserService, ModuleDao moduleDao, TagDao tagDao) {
+    public ServiceUpdateTag(EffectiveUserService effectiveUserService, ModuleDao moduleDao, TagDao tagDao) {
         this.effectiveUserService = effectiveUserService;
         this.moduleDao = moduleDao;
         this.tagDao = tagDao;

@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.tag.put.structures;
+package api.lifeplanner.services.core.sys.tag.put.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
