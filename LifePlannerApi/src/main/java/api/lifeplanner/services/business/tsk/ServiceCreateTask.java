@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.task.post.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
@@ -7,36 +7,36 @@ import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.task.post.structures.RequestPostTask;
+import api.lifeplanner.services.core.tsk.task.post.structures.ResponsePostTask;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.TaskUtils;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
-import api.lifeplanner.services.tsk.task.post.structures.RequestPostTask;
-import api.lifeplanner.services.tsk.task.post.structures.ResponsePostTask;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 
 /**
- * Created at: 13/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Event handler for POST Task (Tsk) endpoint. Validates input, resolves owner, enforces sprint access, rejects finished sprints, title unique per sprint (case-insensitive); when initial status is FINISHED, {@code completedAt} is set to now.
+ * Description: Business service that creates a task with sprint access, schedule, and title uniqueness checks.
  */
 
 @Service
-public class HandlerPostTask {
+public class ServiceCreateTask {
 
     private final EffectiveUserService effectiveUserService;
     private final SprintDao sprintDao;
     private final TaskDao taskDao;
     private final GroupMemberDao groupMemberDao;
 
-    public HandlerPostTask(
+    public ServiceCreateTask(
         EffectiveUserService effectiveUserService,
         SprintDao sprintDao,
         TaskDao taskDao,
