@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.moduleuser.delete.structures;
+package api.lifeplanner.services.core.usr.moduleuser.delete.structures;
 
 import api.lifeplanner.models.entities.modules.usr.ModuleUser;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

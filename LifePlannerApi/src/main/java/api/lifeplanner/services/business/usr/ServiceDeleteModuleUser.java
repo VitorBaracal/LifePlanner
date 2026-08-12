@@ -1,30 +1,32 @@
-package api.lifeplanner.services.usr.moduleuser.delete.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.ModuleUserDao;
 import api.lifeplanner.models.entities.modules.usr.ModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.delete.structures.RequestDeleteModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.delete.structures.ResponseDeleteModuleUser;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.usr.moduleuser.delete.structures.RequestDeleteModuleUser;
-import api.lifeplanner.services.usr.moduleuser.delete.structures.ResponseDeleteModuleUser;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 19/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: ModuleUser
- * Description: Event handler for DELETE ModuleUser (Usr) endpoint. Loads the link, deletes with {@link ModuleUserDao}, returns the previous state; throws OperationException if not found.
+ * Description: Business service that removes a User–Module link after verifying it exists.
  */
 
 @Service
-public class HandlerDeleteModuleUser {
+public class ServiceDeleteModuleUser {
 
     private final ModuleUserDao moduleUserDao;
 
-    public HandlerDeleteModuleUser(ModuleUserDao moduleUserDao) {
+    public ServiceDeleteModuleUser(ModuleUserDao moduleUserDao) {
         this.moduleUserDao = moduleUserDao;
     }
 
+    @Transactional
     public ResponseDeleteModuleUser execute(RequestDeleteModuleUser request) {
 
         ModuleUser moduleUser = moduleUserDao.findById(request.getId())
