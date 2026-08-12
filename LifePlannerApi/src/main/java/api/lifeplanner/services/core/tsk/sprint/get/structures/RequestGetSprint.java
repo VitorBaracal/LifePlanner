@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.sprint.get.structures;
+package api.lifeplanner.services.core.tsk.sprint.get.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumFieldVisibility;

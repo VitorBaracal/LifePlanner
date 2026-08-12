@@ -37,7 +37,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: Sprint
-     * Package: services/tsk/sprint
+     * Package: services/core/tsk/sprint (get) | services/tsk/sprint (post, put, delete pending)
      */
     public static final String GET_SPRINT = ENDPOINT_PREFIX + "getSprint";
     public static final String POST_SPRINT = ENDPOINT_PREFIX + "postSprint";

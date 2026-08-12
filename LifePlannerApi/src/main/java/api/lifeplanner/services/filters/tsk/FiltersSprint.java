@@ -1,41 +1,34 @@
-package api.lifeplanner.services.tsk.sprint.get.handler;
+package api.lifeplanner.services.filters.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.sprint.get.structures.RequestGetSprint;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintStatus;
-import api.lifeplanner.services.tsk.sprint.get.structures.RequestGetSprint;
-import api.lifeplanner.services.tsk.sprint.get.structures.ResponseGetSprint;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Component;
 
 /**
- * Created at: 26/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Sprint
- * Description: Event handler for GET Sprint (Tsk) endpoint. Uses {@link SprintDao} with {@link SpecBuilder} and date axes; scopes non-admin callers via {@link EffectiveUserService}.
+ * Description: Builds JPA {@link Specification} filters for GET Sprint from {@link RequestGetSprint}, including caller scope.
  */
 
-@Service
-public class HandlerGetSprint {
+@Component
+public class FiltersSprint {
 
-    private final SprintDao sprintDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerGetSprint(SprintDao sprintDao, EffectiveUserService effectiveUserService) {
-        this.sprintDao = sprintDao;
+    public FiltersSprint(EffectiveUserService effectiveUserService) {
         this.effectiveUserService = effectiveUserService;
     }
 
-    @Transactional(readOnly = true)
-    public Page<ResponseGetSprint> execute(RequestGetSprint request, User caller) {
+    public Specification<Sprint> build(RequestGetSprint request, User caller) {
 
         Specification<Sprint> spec = (root, query, cb) -> cb.conjunction();
 
@@ -55,7 +48,6 @@ public class HandlerGetSprint {
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, SprintDao.CREATED_DATE_AXIS);
         spec = SpecBuilder.applyUpdatedDateFilters(spec, request, SprintDao.UPDATED_DATE_AXIS);
 
-        return SpecBuilder.findAll(sprintDao, spec, request.getPagination(), Sort.by("id").ascending())
-            .map(ResponseGetSprint::new);
+        return spec;
     }
 }
