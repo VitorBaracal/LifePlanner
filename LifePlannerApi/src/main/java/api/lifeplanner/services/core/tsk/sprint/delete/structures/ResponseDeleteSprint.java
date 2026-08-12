@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.sprint.delete.structures;
+package api.lifeplanner.services.core.tsk.sprint.delete.structures;
 
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

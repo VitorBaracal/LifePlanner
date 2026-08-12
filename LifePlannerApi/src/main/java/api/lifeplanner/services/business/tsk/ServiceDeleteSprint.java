@@ -1,31 +1,31 @@
-package api.lifeplanner.services.tsk.sprint.delete.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.sprint.delete.structures.RequestDeleteSprint;
+import api.lifeplanner.services.core.tsk.sprint.delete.structures.ResponseDeleteSprint;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.sprint.delete.structures.RequestDeleteSprint;
-import api.lifeplanner.services.tsk.sprint.delete.structures.ResponseDeleteSprint;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 26/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Sprint
- * Description: Event handler for DELETE Sprint (Tsk) endpoint. Loads the Sprint by id, deletes it, and returns the previous state; throws OperationException if not found.
+ * Description: Business service that deletes a sprint after access checks.
  */
 
 @Service
-public class HandlerDeleteSprint {
+public class ServiceDeleteSprint {
 
     private final SprintDao sprintDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerDeleteSprint(SprintDao sprintDao, EffectiveUserService effectiveUserService) {
+    public ServiceDeleteSprint(SprintDao sprintDao, EffectiveUserService effectiveUserService) {
         this.sprintDao = sprintDao;
         this.effectiveUserService = effectiveUserService;
     }

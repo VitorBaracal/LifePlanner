@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.sprint.delete.structures;
+package api.lifeplanner.services.core.tsk.sprint.delete.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
