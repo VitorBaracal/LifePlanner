@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.tag.post.handler;
+package api.lifeplanner.services.business.sys;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.sys.ModuleDao;
@@ -6,29 +6,29 @@ import api.lifeplanner.models.dao.modules.sys.TagDao;
 import api.lifeplanner.models.entities.modules.sys.Module;
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.sys.tag.post.structures.RequestPostTag;
+import api.lifeplanner.services.core.sys.tag.post.structures.ResponsePostTag;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.sys.tag.post.structures.RequestPostTag;
-import api.lifeplanner.services.sys.tag.post.structures.ResponsePostTag;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 25/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Sys
  * Entity: Tag
- * Description: Event handler for POST Tag (Sys) endpoint. Validates input, resolves User and optional Module, persists the entity, throws OperationException on business rule violations.
+ * Description: Business service that creates a Tag for the resolved owner, with optional module and uniqueness checks.
  */
 
 @Service
-public class HandlerPostTag {
+public class ServiceCreateTag {
 
     private final EffectiveUserService effectiveUserService;
     private final ModuleDao moduleDao;
     private final TagDao tagDao;
 
-    public HandlerPostTag(EffectiveUserService effectiveUserService, ModuleDao moduleDao, TagDao tagDao) {
+    public ServiceCreateTag(EffectiveUserService effectiveUserService, ModuleDao moduleDao, TagDao tagDao) {
         this.effectiveUserService = effectiveUserService;
         this.moduleDao = moduleDao;
         this.tagDao = tagDao;

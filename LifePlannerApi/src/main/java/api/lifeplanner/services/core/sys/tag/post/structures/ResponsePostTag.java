@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.tag.post.structures;
+package api.lifeplanner.services.core.sys.tag.post.structures;
 
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;

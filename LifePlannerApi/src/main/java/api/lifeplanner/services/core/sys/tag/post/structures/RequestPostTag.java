@@ -1,4 +1,4 @@
-package api.lifeplanner.services.sys.tag.post.structures;
+package api.lifeplanner.services.core.sys.tag.post.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumFieldVisibility;
