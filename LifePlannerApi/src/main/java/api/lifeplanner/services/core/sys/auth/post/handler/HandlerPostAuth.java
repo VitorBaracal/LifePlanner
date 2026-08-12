@@ -1,6 +1,6 @@
 package api.lifeplanner.services.core.sys.auth.post.handler;
 
-import api.lifeplanner.services.business.sys.ServiceAuthenticate;
+import api.lifeplanner.services.business.sys.auth.ServiceAuthenticate;
 import api.lifeplanner.services.core.sys.auth.post.structures.RequestPostAuth;
 import api.lifeplanner.services.core.sys.auth.post.structures.ResponsePostAuth;
 import org.springframework.stereotype.Service;

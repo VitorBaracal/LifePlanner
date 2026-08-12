@@ -1,6 +1,6 @@
 package api.lifeplanner.services.core.usr.user.post.handler;
 
-import api.lifeplanner.services.business.usr.ServiceCreateUser;
+import api.lifeplanner.services.business.usr.user.ServiceCreateUser;
 import api.lifeplanner.services.core.usr.user.post.structures.RequestPostUser;
 import api.lifeplanner.services.core.usr.user.post.structures.ResponsePostUser;
 import org.springframework.stereotype.Service;

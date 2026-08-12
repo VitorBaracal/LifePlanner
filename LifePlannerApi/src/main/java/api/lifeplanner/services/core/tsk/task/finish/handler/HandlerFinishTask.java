@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.task.finish.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceFinishTask;
+import api.lifeplanner.services.business.tsk.task.ServiceFinishTask;
 import api.lifeplanner.services.core.tsk.task.finish.structures.RequestFinishTask;
 import api.lifeplanner.services.core.tsk.task.finish.structures.ResponseFinishTask;
 import org.springframework.stereotype.Service;

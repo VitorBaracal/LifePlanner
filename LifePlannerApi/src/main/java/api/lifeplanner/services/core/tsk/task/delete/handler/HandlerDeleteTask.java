@@ -1,7 +1,7 @@
 package api.lifeplanner.services.core.tsk.task.delete.handler;
 
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.business.tsk.ServiceDeleteTask;
+import api.lifeplanner.services.business.tsk.task.ServiceDeleteTask;
 import api.lifeplanner.services.core.tsk.task.delete.structures.RequestDeleteTask;
 import api.lifeplanner.services.core.tsk.task.delete.structures.ResponseDeleteTask;
 import org.springframework.stereotype.Service;

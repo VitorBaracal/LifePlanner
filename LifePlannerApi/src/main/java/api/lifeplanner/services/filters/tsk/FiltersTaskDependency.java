@@ -5,7 +5,7 @@ import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.tsk.TaskDependencyDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskDependency;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.core.tsk.taskdependency.get.structures.RequestGetTaskDependency;
+import api.lifeplanner.services.core.tsk.taskDependency.get.structures.RequestGetTaskDependency;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskDependencyType;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;

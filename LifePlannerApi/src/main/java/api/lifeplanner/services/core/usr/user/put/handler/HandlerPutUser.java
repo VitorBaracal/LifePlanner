@@ -1,6 +1,6 @@
 package api.lifeplanner.services.core.usr.user.put.handler;
 
-import api.lifeplanner.services.business.usr.ServiceUpdateUser;
+import api.lifeplanner.services.business.usr.user.ServiceUpdateUser;
 import api.lifeplanner.services.core.usr.user.put.structures.RequestPutUser;
 import api.lifeplanner.services.core.usr.user.put.structures.ResponsePutUser;
 import org.springframework.stereotype.Service;
