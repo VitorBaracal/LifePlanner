@@ -1,8 +1,8 @@
 package api.lifeplanner.controllers.modules.usr;
 
-import api.lifeplanner.services.usr.user.get.structures.RequestGetUser;
-import api.lifeplanner.services.usr.user.get.handler.HandlerGetUser;
-import api.lifeplanner.services.usr.user.get.structures.ResponseGetUser;
+import api.lifeplanner.services.core.usr.user.get.structures.RequestGetUser;
+import api.lifeplanner.services.core.usr.user.get.handler.HandlerGetUser;
+import api.lifeplanner.services.core.usr.user.get.structures.ResponseGetUser;
 import api.lifeplanner.services.usr.user.post.structures.RequestPostUser;
 import api.lifeplanner.services.usr.user.post.handler.HandlerPostUser;
 import api.lifeplanner.services.usr.user.post.structures.ResponsePostUser;

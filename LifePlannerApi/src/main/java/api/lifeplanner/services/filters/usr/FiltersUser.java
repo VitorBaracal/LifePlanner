@@ -1,35 +1,25 @@
-package api.lifeplanner.services.usr.user.get.handler;
-
-import api.lifeplanner.services.usr.user.get.structures.RequestGetUser;
-import api.lifeplanner.services.usr.user.get.structures.ResponseGetUser;
+package api.lifeplanner.services.filters.usr;
 
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.user.get.structures.RequestGetUser;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 /**
- * Created at: 06/03/2026
- * Author: Vitor Guimar├úes TI
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
- * Description: Event handler for GET User (Usr) endpoint. Uses {@link UserDao} with {@link SpecBuilder} and specifications for optional filters.
+ * Description: Builds JPA {@link Specification} filters for GET User from {@link RequestGetUser}.
  */
 
-@Service
-public class HandlerGetUser {
+@Component
+public class FiltersUser {
 
-    private final UserDao userDao;
-
-    public HandlerGetUser(UserDao userDao) {
-        this.userDao = userDao;
-    }
-
-    public Page<ResponseGetUser> execute(RequestGetUser request) {
+    public Specification<User> build(RequestGetUser request) {
 
         Specification<User> spec = (root, query, cb) -> cb.conjunction();
 
@@ -45,6 +35,6 @@ public class HandlerGetUser {
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, UserDao.CREATED_DATE_AXIS);
         spec = SpecBuilder.applyUpdatedDateFilters(spec, request, UserDao.UPDATED_DATE_AXIS);
 
-        return SpecBuilder.findAll(userDao, spec, request.getPagination(), Sort.by("id").ascending()).map(ResponseGetUser::new);
+        return spec;
     }
 }
