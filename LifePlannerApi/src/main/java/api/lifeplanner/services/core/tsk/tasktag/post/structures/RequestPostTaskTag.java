@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.tasktag.post.structures;
+package api.lifeplanner.services.core.tsk.tasktag.post.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;

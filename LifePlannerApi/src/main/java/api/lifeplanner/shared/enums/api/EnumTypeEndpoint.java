@@ -76,7 +76,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskTag
-     * Package: services/tsk/tasktag
+     * Package: services/core/tsk/tasktag (post) | services/tsk/tasktag (delete pending)
      */
     public static final String POST_TASK_TAG = ENDPOINT_PREFIX + "postTaskTag";
     public static final String DELETE_TASK_TAG = ENDPOINT_PREFIX + "deleteTaskTag";

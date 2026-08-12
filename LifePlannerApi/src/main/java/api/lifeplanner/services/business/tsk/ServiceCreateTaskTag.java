@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.tasktag.post.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.sys.TagDao;
@@ -8,30 +8,30 @@ import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.tsk.TaskTag;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.tasktag.post.structures.RequestPostTaskTag;
+import api.lifeplanner.services.core.tsk.tasktag.post.structures.ResponsePostTaskTag;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.tsk.tasktag.post.structures.RequestPostTaskTag;
-import api.lifeplanner.services.tsk.tasktag.post.structures.ResponsePostTaskTag;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 16/05/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskTag
- * Description: Event handler for POST TaskTag (Tsk) endpoint. Links a tag to a task for the authenticated user; enforces task/tag access and unique (task_id, tag_id).
+ * Description: Business service that links a tag to a task after access and uniqueness checks.
  */
 
 @Service
-public class HandlerPostTaskTag {
+public class ServiceCreateTaskTag {
 
     private final TaskDao taskDao;
     private final TagDao tagDao;
     private final TaskTagDao taskTagDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerPostTaskTag(TaskDao taskDao, TagDao tagDao, TaskTagDao taskTagDao, EffectiveUserService effectiveUserService) {
+    public ServiceCreateTaskTag(TaskDao taskDao, TagDao tagDao, TaskTagDao taskTagDao, EffectiveUserService effectiveUserService) {
         this.taskDao = taskDao;
         this.tagDao = tagDao;
         this.taskTagDao = taskTagDao;
