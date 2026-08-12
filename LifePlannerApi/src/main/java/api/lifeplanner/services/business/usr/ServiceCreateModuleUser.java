@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.moduleuser.post.handler;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.sys.ModuleDao;
 import api.lifeplanner.models.dao.modules.usr.ModuleUserDao;
@@ -6,10 +6,10 @@ import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.sys.Module;
 import api.lifeplanner.models.entities.modules.usr.ModuleUser;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.moduleuser.post.structures.RequestPostModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.post.structures.ResponsePostModuleUser;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.services.usr.moduleuser.post.structures.RequestPostModuleUser;
-import api.lifeplanner.services.usr.moduleuser.post.structures.ResponsePostModuleUser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,21 +17,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Created at: 19/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: ModuleUser
- * Description: Event handler for POST ModuleUser (Usr) endpoint. Resolves User and Module with {@link UserDao} and {@link ModuleDao}, creates rows with {@link ModuleUserDao}, throws OperationException on business rule violations.
+ * Description: Business service that links a user to one or more modules, skipping already linked pairs.
  */
 
 @Service
-public class HandlerPostModuleUser {
+public class ServiceCreateModuleUser {
 
     private final UserDao userDao;
     private final ModuleDao moduleDao;
     private final ModuleUserDao moduleUserDao;
 
-    public HandlerPostModuleUser(UserDao userDao, ModuleDao moduleDao, ModuleUserDao moduleUserDao) {
+    public ServiceCreateModuleUser(UserDao userDao, ModuleDao moduleDao, ModuleUserDao moduleUserDao) {
         this.userDao = userDao;
         this.moduleDao = moduleDao;
         this.moduleUserDao = moduleUserDao;

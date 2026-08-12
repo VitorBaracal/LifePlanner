@@ -93,7 +93,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: ModuleUser
-     * Package: services/core/usr/moduleuser (get) | services/usr/moduleuser (post, delete pending)
+     * Package: services/core/usr/moduleuser (get, post) | services/usr/moduleuser (delete pending)
      */
     public static final String GET_MODULE_USER = ENDPOINT_PREFIX + "getModuleUser";
     public static final String POST_MODULE_USER = ENDPOINT_PREFIX + "postModuleUser";

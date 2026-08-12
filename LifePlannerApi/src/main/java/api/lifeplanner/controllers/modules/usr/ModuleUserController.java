@@ -9,9 +9,9 @@ import api.lifeplanner.services.usr.moduleuser.delete.structures.ResponseDeleteM
 import api.lifeplanner.services.core.usr.moduleuser.get.handler.HandlerGetModuleUser;
 import api.lifeplanner.services.core.usr.moduleuser.get.structures.RequestGetModuleUser;
 import api.lifeplanner.services.core.usr.moduleuser.get.structures.ResponseGetModuleUser;
-import api.lifeplanner.services.usr.moduleuser.post.handler.HandlerPostModuleUser;
-import api.lifeplanner.services.usr.moduleuser.post.structures.RequestPostModuleUser;
-import api.lifeplanner.services.usr.moduleuser.post.structures.ResponsePostModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.post.handler.HandlerPostModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.post.structures.RequestPostModuleUser;
+import api.lifeplanner.services.core.usr.moduleuser.post.structures.ResponsePostModuleUser;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

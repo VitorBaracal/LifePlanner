@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.moduleuser.post.structures;
+package api.lifeplanner.services.core.usr.moduleuser.post.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
