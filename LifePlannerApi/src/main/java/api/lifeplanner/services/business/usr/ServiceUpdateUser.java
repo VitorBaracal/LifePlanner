@@ -1,10 +1,9 @@
-package api.lifeplanner.services.usr.user.put.handler;
-
-import api.lifeplanner.services.usr.user.put.structures.RequestPutUser;
-import api.lifeplanner.services.usr.user.put.structures.ResponsePutUser;
+package api.lifeplanner.services.business.usr;
 
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.user.put.structures.RequestPutUser;
+import api.lifeplanner.services.core.usr.user.put.structures.ResponsePutUser;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserPlan;
@@ -18,19 +17,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Created at: 09/02/2026
- * Author: Vitor Guimar├úes TI
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
- * Description: Event handler for PUT User (Usr) endpoint. Loads the User, applies updates and optional password hashing via {@link UserDao}, throws OperationException or FailureException on business rule violations.
+ * Description: Business service that updates a user with uniqueness checks and optional password hashing.
  */
 
 @Service
-public class HandlerPutUser {
+public class ServiceUpdateUser {
 
     private final UserDao userDao;
 
-    public HandlerPutUser(UserDao userDao) {
+    public ServiceUpdateUser(UserDao userDao) {
         this.userDao = userDao;
     }
 
