@@ -1,0 +1,29 @@
+package api.lifeplanner.services.core.tsk.taskrecurrence.post.handler;
+
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.business.tsk.ServiceCreateTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.RequestPostTaskRecurrence;
+import api.lifeplanner.services.core.tsk.taskrecurrence.post.structures.ResponsePostTaskRecurrence;
+import org.springframework.stereotype.Service;
+
+/**
+ * Created at: 09/08/2026
+ * Author: Vitor Guimarães TI
+ * Module: Tsk
+ * Entity: TaskRecurrence
+ * Description: Event handler for POST TaskRecurrence (Tsk) endpoint. Delegates create rules to {@link ServiceCreateTaskRecurrence}.
+ */
+
+@Service
+public class HandlerPostTaskRecurrence {
+
+    private final ServiceCreateTaskRecurrence serviceCreateTaskRecurrence;
+
+    public HandlerPostTaskRecurrence(ServiceCreateTaskRecurrence serviceCreateTaskRecurrence) {
+        this.serviceCreateTaskRecurrence = serviceCreateTaskRecurrence;
+    }
+
+    public ResponsePostTaskRecurrence execute(RequestPostTaskRecurrence request, User caller) {
+        return serviceCreateTaskRecurrence.execute(request, caller);
+    }
+}

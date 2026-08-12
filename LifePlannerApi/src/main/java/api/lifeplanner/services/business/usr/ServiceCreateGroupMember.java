@@ -1,0 +1,71 @@
+package api.lifeplanner.services.business.usr;
+
+import api.lifeplanner.models.dao.modules.usr.GroupDao;
+import api.lifeplanner.models.dao.modules.usr.GroupMemberDao;
+import api.lifeplanner.models.dao.modules.usr.UserDao;
+import api.lifeplanner.models.entities.modules.usr.Group;
+import api.lifeplanner.models.entities.modules.usr.GroupMember;
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.groupmember.post.structures.RequestPostGroupMember;
+import api.lifeplanner.services.core.usr.groupmember.post.structures.ResponsePostGroupMember;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.enums.modules.usr.EnumGroupMemberRole;
+import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.utils.modules.GroupMemberUtils;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
+ * Module: Usr
+ * Entity: GroupMember
+ * Description: Business service that adds a user to a group with role and permission checks.
+ */
+
+@Service
+public class ServiceCreateGroupMember {
+
+    private final GroupDao groupDao;
+    private final GroupMemberDao groupMemberDao;
+    private final UserDao userDao;
+
+    public ServiceCreateGroupMember(GroupDao groupDao, GroupMemberDao groupMemberDao, UserDao userDao) {
+        this.groupDao = groupDao;
+        this.groupMemberDao = groupMemberDao;
+        this.userDao = userDao;
+    }
+
+    @Transactional
+    public ResponsePostGroupMember execute(RequestPostGroupMember request, User caller) {
+
+        Group group = groupDao.findById(request.getGroup())
+            .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00020));
+
+        EnumGroupMemberRole callerRole = GroupMemberUtils.resolveCallerRole(caller, group.getId(), groupMemberDao);
+
+        User targetUser = userDao.findById(request.getUser())
+            .orElseThrow(() -> new OperationException(EnumMessageOperation.OEX00004));
+
+        if (groupMemberDao.existsByUserId(targetUser.getId())) {
+            throw new OperationException(EnumMessageOperation.OEX00025);
+        }
+
+        EnumGroupMemberRole assignedRole = EnumGroupMemberRole.MEMBER;
+        if (request.getRole() != null) {
+            assignedRole = EnumGroupMemberRole.valueOf(request.getRole());
+        }
+
+        if (assignedRole == EnumGroupMemberRole.OWNER) {
+            throw new OperationException(EnumMessageOperation.OEX00026);
+        }
+
+        if (callerRole == EnumGroupMemberRole.MANAGER && assignedRole != EnumGroupMemberRole.MEMBER) {
+            throw new OperationException(EnumMessageOperation.OEX00024);
+        }
+
+        GroupMember member = new GroupMember(group, targetUser, assignedRole);
+        groupMemberDao.save(member);
+        return new ResponsePostGroupMember(member);
+    }
+}
