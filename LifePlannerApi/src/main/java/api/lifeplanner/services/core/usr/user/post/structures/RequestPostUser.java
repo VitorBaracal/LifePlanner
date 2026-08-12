@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.user.post.structures;
+package api.lifeplanner.services.core.usr.user.post.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.structures.base.BaseRequest;

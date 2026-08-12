@@ -1,4 +1,4 @@
-package api.lifeplanner.services.usr.user.post.structures;
+package api.lifeplanner.services.core.usr.user.post.structures;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import api.lifeplanner.models.entities.modules.usr.User;

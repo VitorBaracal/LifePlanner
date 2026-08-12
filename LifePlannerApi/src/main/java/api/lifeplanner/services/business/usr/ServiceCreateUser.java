@@ -1,34 +1,34 @@
-package api.lifeplanner.services.usr.user.post.handler;
+package api.lifeplanner.services.business.usr;
 
-import api.lifeplanner.services.usr.user.post.structures.RequestPostUser;
-import api.lifeplanner.services.usr.user.post.structures.ResponsePostUser;
-
-import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
-import api.lifeplanner.shared.exceptions.types.OperationException;
-import api.lifeplanner.shared.exceptions.types.FailureException;
-import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.usr.user.post.structures.RequestPostUser;
+import api.lifeplanner.services.core.usr.user.post.structures.ResponsePostUser;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
+import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.exceptions.types.FailureException;
+import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.shared.PasswordCrypto;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.UUID;
 
 /**
- * Created at: 09/02/2026
- * Author: Vitor Guimar├úes TI
+ * Created at: 12/08/2026
+ * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
- * Description: Event handler for POST User (Usr) endpoint. Validates input, applies password hashing and persists with {@link UserDao}.
+ * Description: Business service that creates a user with uniqueness checks and password hashing.
  */
 
 @Service
-public class HandlerPostUser {
+public class ServiceCreateUser {
 
     private final UserDao userDao;
 
-    public HandlerPostUser(UserDao userDao) {
+    public ServiceCreateUser(UserDao userDao) {
         this.userDao = userDao;
     }
 
