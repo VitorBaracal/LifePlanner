@@ -1,4 +1,4 @@
-package api.lifeplanner.services.tsk.taskdependency.delete.structures;
+package api.lifeplanner.services.core.tsk.taskdependency.delete.structures;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;

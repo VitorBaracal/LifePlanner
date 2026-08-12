@@ -1,34 +1,34 @@
-package api.lifeplanner.services.tsk.taskdependency.delete.handler;
+package api.lifeplanner.services.business.tsk;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskDependencyDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskDependency;
 import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.services.core.tsk.taskdependency.delete.structures.RequestDeleteTaskDependency;
+import api.lifeplanner.services.core.tsk.taskdependency.delete.structures.ResponseDeleteTaskDependency;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.utils.modules.TaskDependencyUtils;
-import api.lifeplanner.services.tsk.taskdependency.delete.structures.RequestDeleteTaskDependency;
-import api.lifeplanner.services.tsk.taskdependency.delete.structures.ResponseDeleteTaskDependency;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 /**
- * Created at: 04/06/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskDependency
- * Description: Event handler for DELETE TaskDependency (Tsk) endpoint.
+ * Description: Business service that deletes a task dependency after access checks.
  */
 
 @Service
-public class HandlerDeleteTaskDependency {
+public class ServiceDeleteTaskDependency {
 
     private final TaskDependencyDao taskDependencyDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerDeleteTaskDependency(
+    public ServiceDeleteTaskDependency(
         TaskDependencyDao taskDependencyDao,
         EffectiveUserService effectiveUserService
     ) {
