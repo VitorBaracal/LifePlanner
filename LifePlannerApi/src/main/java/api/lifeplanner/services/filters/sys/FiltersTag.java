@@ -1,39 +1,32 @@
-package api.lifeplanner.services.sys.tag.get.handler;
+package api.lifeplanner.services.filters.sys;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.builder.SpecBuilder;
 import api.lifeplanner.models.dao.modules.sys.TagDao;
 import api.lifeplanner.models.entities.modules.sys.Tag;
 import api.lifeplanner.models.entities.modules.usr.User;
-import api.lifeplanner.services.sys.tag.get.structures.RequestGetTag;
-import api.lifeplanner.services.sys.tag.get.structures.ResponseGetTag;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Sort;
+import api.lifeplanner.services.core.sys.tag.get.structures.RequestGetTag;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.stereotype.Component;
 
 /**
- * Created at: 25/04/2026
+ * Created at: 12/08/2026
  * Author: Vitor Guimarães TI
  * Module: Sys
  * Entity: Tag
- * Description: Event handler for GET Tag (Sys) endpoint. Uses {@link TagDao} with {@link SpecBuilder} and date axes; scopes non-admin callers via {@link EffectiveUserService}.
+ * Description: Builds JPA {@link Specification} filters for GET Tag from {@link RequestGetTag}, including caller scope.
  */
 
-@Service
-public class HandlerGetTag {
+@Component
+public class FiltersTag {
 
-    private final TagDao tagDao;
     private final EffectiveUserService effectiveUserService;
 
-    public HandlerGetTag(TagDao tagDao, EffectiveUserService effectiveUserService) {
-        this.tagDao = tagDao;
+    public FiltersTag(EffectiveUserService effectiveUserService) {
         this.effectiveUserService = effectiveUserService;
     }
 
-    @Transactional(readOnly = true)
-    public Page<ResponseGetTag> execute(RequestGetTag request, User caller) {
+    public Specification<Tag> build(RequestGetTag request, User caller) {
 
         Specification<Tag> spec = (root, query, cb) -> cb.conjunction();
 
@@ -50,7 +43,6 @@ public class HandlerGetTag {
         spec = SpecBuilder.applyCreatedDateFilters(spec, request, TagDao.CREATED_DATE_AXIS);
         spec = SpecBuilder.applyUpdatedDateFilters(spec, request, TagDao.UPDATED_DATE_AXIS);
 
-        return SpecBuilder.findAll(tagDao, spec, request.getPagination(), Sort.by("id").ascending())
-            .map(ResponseGetTag::new);
+        return spec;
     }
 }

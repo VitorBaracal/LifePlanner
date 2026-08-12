@@ -27,7 +27,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Sys
      * Entity: Tag
-     * Package: services/sys/tag
+     * Package: services/core/sys/tag (get) | services/sys/tag (post, put, delete pending)
      */
     public static final String GET_TAG = ENDPOINT_PREFIX + "getTag";
     public static final String POST_TAG = ENDPOINT_PREFIX + "postTag";
