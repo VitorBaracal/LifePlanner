@@ -73,6 +73,14 @@ public final class EnumTypeEndpoint {
     public static final String POST_TASK_RECURRENCE = ENDPOINT_PREFIX + "postTaskRecurrence";
     public static final String PUT_TASK_RECURRENCE = ENDPOINT_PREFIX + "putTaskRecurrence";
     public static final String DELETE_TASK_RECURRENCE = ENDPOINT_PREFIX + "deleteTaskRecurrence";
+
+    /**
+     * Module: Tsk
+     * Entity: TaskChecklist
+     * Package: services/core/tsk/taskChecklist
+     */
+    public static final String GET_TASK_CHECKLIST = ENDPOINT_PREFIX + "getTaskChecklist";
+
     /**
      * Module: Tsk
      * Entity: TaskTag
