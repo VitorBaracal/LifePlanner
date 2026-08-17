@@ -5,6 +5,8 @@ import api.lifeplanner.models.entities.modules.tsk.TaskChecklistItem;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
@@ -29,6 +31,9 @@ public interface TaskChecklistItemDao extends JpaRepository<TaskChecklistItem, L
     List<TaskChecklistItem> findAllByChecklist_IdOrderByPositionAscIdAsc(Long checklistId);
 
     List<TaskChecklistItem> findAllByChecklist_IdInOrderByChecklist_IdAscPositionAscIdAsc(Collection<Long> checklistIds);
+
+    @Query("SELECT COALESCE(MAX(i.position), -1) FROM TaskChecklistItem i WHERE i.checklist.id = :checklistId")
+    Integer findMaxPositionByChecklistId(@Param("checklistId") Long checklistId);
 
     void deleteByChecklist_Id(Long checklistId);
 

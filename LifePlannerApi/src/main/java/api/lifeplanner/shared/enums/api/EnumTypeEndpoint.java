@@ -90,6 +90,7 @@ public final class EnumTypeEndpoint {
      * Package: services/core/tsk/taskChecklistItem
      */
     public static final String GET_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "getTaskChecklistItem";
+    public static final String POST_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "postTaskChecklistItem";
 
     /**
      * Module: Tsk

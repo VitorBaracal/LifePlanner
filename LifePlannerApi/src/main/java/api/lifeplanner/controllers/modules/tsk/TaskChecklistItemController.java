@@ -7,8 +7,12 @@ import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
 import api.lifeplanner.services.core.tsk.taskChecklistItem.get.handler.HandlerGetTaskChecklistItem;
 import api.lifeplanner.services.core.tsk.taskChecklistItem.get.structures.RequestGetTaskChecklistItem;
 import api.lifeplanner.services.core.tsk.taskChecklistItem.get.structures.ResponseGetTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.post.handler.HandlerPostTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.post.structures.RequestPostTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.post.structures.ResponsePostTaskChecklistItem;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,9 +30,14 @@ import java.util.List;
 public class TaskChecklistItemController {
 
     private final HandlerGetTaskChecklistItem handlerGetTaskChecklistItem;
+    private final HandlerPostTaskChecklistItem handlerPostTaskChecklistItem;
 
-    public TaskChecklistItemController(HandlerGetTaskChecklistItem handlerGetTaskChecklistItem) {
+    public TaskChecklistItemController(
+        HandlerGetTaskChecklistItem handlerGetTaskChecklistItem,
+        HandlerPostTaskChecklistItem handlerPostTaskChecklistItem
+    ) {
         this.handlerGetTaskChecklistItem = handlerGetTaskChecklistItem;
+        this.handlerPostTaskChecklistItem = handlerPostTaskChecklistItem;
     }
 
     /**
@@ -45,5 +54,19 @@ public class TaskChecklistItemController {
         request.validate();
         Page<ResponseGetTaskChecklistItem> response = handlerGetTaskChecklistItem.execute(request, currentUser);
         return BaseResponse.successPage(response);
+    }
+
+    /**
+     * Web Service Post Task Checklist Item
+     */
+
+    @PostMapping(EnumTypeEndpoint.POST_TASK_CHECKLIST_ITEM)
+    public BaseResponse<List<ResponsePostTaskChecklistItem>> postTaskChecklistItem(
+        @RequestBody(required = true) RequestPostTaskChecklistItem request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePostTaskChecklistItem response = handlerPostTaskChecklistItem.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
     }
 }
