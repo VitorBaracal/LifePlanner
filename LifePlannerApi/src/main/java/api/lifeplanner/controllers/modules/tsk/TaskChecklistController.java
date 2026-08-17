@@ -4,6 +4,9 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
+import api.lifeplanner.services.core.tsk.taskChecklist.delete.handler.HandlerDeleteTaskChecklist;
+import api.lifeplanner.services.core.tsk.taskChecklist.delete.structures.RequestDeleteTaskChecklist;
+import api.lifeplanner.services.core.tsk.taskChecklist.delete.structures.ResponseDeleteTaskChecklist;
 import api.lifeplanner.services.core.tsk.taskChecklist.get.handler.HandlerGetTaskChecklist;
 import api.lifeplanner.services.core.tsk.taskChecklist.get.structures.RequestGetTaskChecklist;
 import api.lifeplanner.services.core.tsk.taskChecklist.get.structures.ResponseGetTaskChecklist;
@@ -14,6 +17,7 @@ import api.lifeplanner.services.core.tsk.taskChecklist.put.handler.HandlerPutTas
 import api.lifeplanner.services.core.tsk.taskChecklist.put.structures.RequestPutTaskChecklist;
 import api.lifeplanner.services.core.tsk.taskChecklist.put.structures.ResponsePutTaskChecklist;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -36,15 +40,18 @@ public class TaskChecklistController {
     private final HandlerGetTaskChecklist handlerGetTaskChecklist;
     private final HandlerPostTaskChecklist handlerPostTaskChecklist;
     private final HandlerPutTaskChecklist handlerPutTaskChecklist;
+    private final HandlerDeleteTaskChecklist handlerDeleteTaskChecklist;
 
     public TaskChecklistController(
         HandlerGetTaskChecklist handlerGetTaskChecklist,
         HandlerPostTaskChecklist handlerPostTaskChecklist,
-        HandlerPutTaskChecklist handlerPutTaskChecklist
+        HandlerPutTaskChecklist handlerPutTaskChecklist,
+        HandlerDeleteTaskChecklist handlerDeleteTaskChecklist
     ) {
         this.handlerGetTaskChecklist = handlerGetTaskChecklist;
         this.handlerPostTaskChecklist = handlerPostTaskChecklist;
         this.handlerPutTaskChecklist = handlerPutTaskChecklist;
+        this.handlerDeleteTaskChecklist = handlerDeleteTaskChecklist;
     }
 
     /**
@@ -88,6 +95,20 @@ public class TaskChecklistController {
     ) {
         request.validate();
         ResponsePutTaskChecklist response = handlerPutTaskChecklist.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Delete Task Checklist
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.DELETE_TASK_CHECKLIST)
+    public BaseResponse<List<ResponseDeleteTaskChecklist>> deleteTaskChecklist(
+        @RequestBody(required = true) RequestDeleteTaskChecklist request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponseDeleteTaskChecklist response = handlerDeleteTaskChecklist.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
