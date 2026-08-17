@@ -59,7 +59,8 @@ public enum EnumMessageOperation {
     OEX00053("OEX00053", "Interval value must be at least 1."),
     OEX00054("OEX00054", "Cannot create recurrence occurrences beyond the series end date."),
     OEX00055("OEX00055", "Task is already finished."),
-    OEX00056("OEX00056", "Use finishTask to finish a task. FINISHED is not accepted on putTask.");
+    OEX00056("OEX00056", "Use finishTask to finish a task. FINISHED is not accepted on putTask."),
+    OEX00057("OEX00057", "Task checklist not found with the provided ID.");
 
     private final String code;
     private final String template;

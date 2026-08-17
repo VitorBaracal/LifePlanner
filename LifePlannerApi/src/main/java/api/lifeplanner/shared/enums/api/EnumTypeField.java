@@ -41,6 +41,7 @@ public enum EnumTypeField {
     ENDS_AT("endsAt"),
     INCLUDE_CHILDREN("includeChildren"),
     HORIZON("horizon"),
+    POSITION("position"),
     ACTIVE("active"),
     ENDPOINT("endpoint"),
     METHOD("method"),
