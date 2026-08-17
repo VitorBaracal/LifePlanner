@@ -86,6 +86,13 @@ public final class EnumTypeEndpoint {
 
     /**
      * Module: Tsk
+     * Entity: TaskChecklistItem
+     * Package: services/core/tsk/taskChecklistItem
+     */
+    public static final String GET_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "getTaskChecklistItem";
+
+    /**
+     * Module: Tsk
      * Entity: TaskTag
      * Package: services/core/tsk/taskTag
      */
