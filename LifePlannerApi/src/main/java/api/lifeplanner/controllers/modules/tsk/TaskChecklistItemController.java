@@ -10,9 +10,13 @@ import api.lifeplanner.services.core.tsk.taskChecklistItem.get.structures.Respon
 import api.lifeplanner.services.core.tsk.taskChecklistItem.post.handler.HandlerPostTaskChecklistItem;
 import api.lifeplanner.services.core.tsk.taskChecklistItem.post.structures.RequestPostTaskChecklistItem;
 import api.lifeplanner.services.core.tsk.taskChecklistItem.post.structures.ResponsePostTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.put.handler.HandlerPutTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.put.structures.RequestPutTaskChecklistItem;
+import api.lifeplanner.services.core.tsk.taskChecklistItem.put.structures.ResponsePutTaskChecklistItem;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -31,13 +35,16 @@ public class TaskChecklistItemController {
 
     private final HandlerGetTaskChecklistItem handlerGetTaskChecklistItem;
     private final HandlerPostTaskChecklistItem handlerPostTaskChecklistItem;
+    private final HandlerPutTaskChecklistItem handlerPutTaskChecklistItem;
 
     public TaskChecklistItemController(
         HandlerGetTaskChecklistItem handlerGetTaskChecklistItem,
-        HandlerPostTaskChecklistItem handlerPostTaskChecklistItem
+        HandlerPostTaskChecklistItem handlerPostTaskChecklistItem,
+        HandlerPutTaskChecklistItem handlerPutTaskChecklistItem
     ) {
         this.handlerGetTaskChecklistItem = handlerGetTaskChecklistItem;
         this.handlerPostTaskChecklistItem = handlerPostTaskChecklistItem;
+        this.handlerPutTaskChecklistItem = handlerPutTaskChecklistItem;
     }
 
     /**
@@ -67,6 +74,20 @@ public class TaskChecklistItemController {
     ) {
         request.validate();
         ResponsePostTaskChecklistItem response = handlerPostTaskChecklistItem.execute(request, currentUser);
+        return BaseResponse.successList(List.of(response));
+    }
+
+    /**
+     * Web Service Put Task Checklist Item
+     */
+
+    @PutMapping(EnumTypeEndpoint.PUT_TASK_CHECKLIST_ITEM)
+    public BaseResponse<List<ResponsePutTaskChecklistItem>> putTaskChecklistItem(
+        @RequestBody(required = true) RequestPutTaskChecklistItem request,
+        @RequestAttribute("user") User currentUser
+    ) {
+        request.validate();
+        ResponsePutTaskChecklistItem response = handlerPutTaskChecklistItem.execute(request, currentUser);
         return BaseResponse.successList(List.of(response));
     }
 }
