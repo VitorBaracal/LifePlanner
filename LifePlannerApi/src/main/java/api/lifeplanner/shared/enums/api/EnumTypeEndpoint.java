@@ -92,6 +92,7 @@ public final class EnumTypeEndpoint {
     public static final String GET_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "getTaskChecklistItem";
     public static final String POST_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "postTaskChecklistItem";
     public static final String PUT_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "putTaskChecklistItem";
+    public static final String DELETE_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "deleteTaskChecklistItem";
 
     /**
      * Module: Tsk

@@ -2,6 +2,7 @@ package api.lifeplanner.services.business.tsk.taskChecklist;
 
 import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskChecklistDao;
+import api.lifeplanner.models.dao.modules.tsk.TaskChecklistItemDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskChecklist;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.services.core.tsk.taskChecklist.delete.structures.RequestDeleteTaskChecklist;
@@ -16,20 +17,23 @@ import org.springframework.transaction.annotation.Transactional;
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: TaskChecklist
- * Description: Business service that deletes a checklist after access checks.
+ * Description: Business service that deletes a checklist and its items after access checks.
  */
 
 @Service
 public class ServiceDeleteTaskChecklist {
 
     private final TaskChecklistDao taskChecklistDao;
+    private final TaskChecklistItemDao taskChecklistItemDao;
     private final EffectiveUserService effectiveUserService;
 
     public ServiceDeleteTaskChecklist(
         TaskChecklistDao taskChecklistDao,
+        TaskChecklistItemDao taskChecklistItemDao,
         EffectiveUserService effectiveUserService
     ) {
         this.taskChecklistDao = taskChecklistDao;
+        this.taskChecklistItemDao = taskChecklistItemDao;
         this.effectiveUserService = effectiveUserService;
     }
 
@@ -42,6 +46,7 @@ public class ServiceDeleteTaskChecklist {
         effectiveUserService.assertTaskAccess(caller, checklist.getTask());
 
         ResponseDeleteTaskChecklist response = new ResponseDeleteTaskChecklist(checklist);
+        taskChecklistItemDao.deleteByChecklist_Id(checklist.getId());
         taskChecklistDao.delete(checklist);
 
         return response;
