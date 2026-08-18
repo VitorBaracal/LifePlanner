@@ -42,6 +42,8 @@ public enum EnumTypeField {
     INCLUDE_CHILDREN("includeChildren"),
     HORIZON("horizon"),
     POSITION("position"),
+    CHECKLIST("checklist"),
+    CHECKED("checked"),
     ACTIVE("active"),
     ENDPOINT("endpoint"),
     METHOD("method"),
