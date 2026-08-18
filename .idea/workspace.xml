@@ -4,48 +4,21 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="ffa555d8-4ee3-4852-b6c8-6d32fe454a9e" name="Changes" comment="Initial Commit">
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/LifePlannerApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/LifePlannerApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/advices/ResponseLoggingExtractor.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/advices/ResponseLoggingExtractor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/config/ApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/config/ApiConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/config/EnvFileLoader.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/config/EnvFileLoader.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/config/MultiValueFilterJacksonConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/config/MultiValueFilterJacksonConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/interceptors/AuthenticationInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/interceptors/AuthenticationInterceptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/interceptors/LoggingInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/interceptors/LoggingInterceptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/interceptors/StructureInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/interceptors/StructureInterceptor.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/security/EffectiveUserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/security/EffectiveUserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/middlewares/security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/security/JwtService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/auth/ServiceAuthenticate.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/auth/ServiceAuthenticate.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceCreateTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceCreateTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceDeleteTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceDeleteTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceUpdateTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/sys/tag/ServiceUpdateTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceCreateSprint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceCreateSprint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceDeleteSprint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceDeleteSprint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceUpdateSprint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/sprint/ServiceUpdateSprint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceCreateTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceCreateTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceDeleteTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceDeleteTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceFinishTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceFinishTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceUpdateTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/task/ServiceUpdateTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceCreateTaskChecklist.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceCreateTaskChecklist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceDeleteTaskChecklist.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceDeleteTaskChecklist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceUpdateTaskChecklist.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklist/ServiceUpdateTaskChecklist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceCreateTaskChecklistItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceCreateTaskChecklistItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceDeleteTaskChecklistItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceDeleteTaskChecklistItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceUpdateTaskChecklistItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskChecklistItem/ServiceUpdateTaskChecklistItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskDependency/ServiceCreateTaskDependency.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskDependency/ServiceCreateTaskDependency.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskDependency/ServiceDeleteTaskDependency.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskDependency/ServiceDeleteTaskDependency.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceCreateTaskRecurrence.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceCreateTaskRecurrence.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceDeleteTaskRecurrence.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceDeleteTaskRecurrence.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceUpdateTaskRecurrence.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskRecurrence/ServiceUpdateTaskRecurrence.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskTag/ServiceCreateTaskTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskTag/ServiceCreateTaskTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskTag/ServiceDeleteTaskTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/business/tsk/taskTag/ServiceDeleteTaskTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/sys/FiltersTag.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/sys/FiltersTag.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersSprint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersSprint.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTask.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTask.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskChecklist.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskChecklist.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskChecklistItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskChecklistItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskDependency.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskDependency.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskRecurrence.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/services/filters/tsk/FiltersTaskRecurrence.java" afterDir="false" />
+    <list default="true" id="ffa555d8-4ee3-4852-b6c8-6d32fe454a9e" name="Changes" comment="refactor: move middlewares from controllers to a sibling package.">
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/sys/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/sys/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/sys/LogController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/sys/LogController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/sys/TagController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/sys/TagController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/SprintController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/SprintController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskChecklistController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskChecklistController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskChecklistItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskChecklistItemController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskDependencyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskDependencyController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskRecurrenceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskRecurrenceController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/tsk/TaskTagController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/tsk/TaskTagController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/usr/GroupController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/GroupController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/usr/GroupMemberController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/GroupMemberController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/usr/ModuleUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/ModuleUserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/modules/usr/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/UserController.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -197,7 +170,7 @@
       <workItem from="1770328612673" duration="4180000" />
       <workItem from="1770403656205" duration="6812000" />
       <workItem from="1786559275269" duration="995000" />
-      <workItem from="1787071611695" duration="626000" />
+      <workItem from="1787071611695" duration="1368000" />
     </task>
     <task id="LOCAL-00001" summary="Initial Commit">
       <option name="closed" value="true" />
@@ -207,7 +180,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769448997009</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="refactor: move middlewares from controllers to a sibling package.">
+      <option name="closed" value="true" />
+      <created>1787079442675</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1787079442675</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -215,7 +196,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial Commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="Initial Commit" />
+    <MESSAGE value="refactor: move middlewares from controllers to a sibling package." />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor: move middlewares from controllers to a sibling package." />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

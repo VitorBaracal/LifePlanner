@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.modules.sys;
+package api.lifeplanner.controllers.sys;
 
 import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.shared.structures.base.BaseResponse;

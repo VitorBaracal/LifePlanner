@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.modules.usr;
+package api.lifeplanner.controllers.usr;
 
 import api.lifeplanner.services.core.usr.user.get.structures.RequestGetUser;
 import api.lifeplanner.services.core.usr.user.get.handler.HandlerGetUser;

@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.modules.sys;
+package api.lifeplanner.controllers.sys;
 
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
