@@ -1,6 +1,6 @@
 package api.lifeplanner.services.business.tsk.sprint;
 
-import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.SprintDao;
 import api.lifeplanner.models.entities.modules.tsk.Sprint;
 import api.lifeplanner.models.entities.modules.usr.User;

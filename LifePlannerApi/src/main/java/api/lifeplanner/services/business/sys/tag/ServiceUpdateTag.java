@@ -1,6 +1,6 @@
 package api.lifeplanner.services.business.sys.tag;
 
-import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.sys.ModuleDao;
 import api.lifeplanner.models.dao.modules.sys.TagDao;
 import api.lifeplanner.models.entities.modules.sys.Module;

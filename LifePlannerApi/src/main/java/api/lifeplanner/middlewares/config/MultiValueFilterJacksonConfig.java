@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.config;
+package api.lifeplanner.middlewares.config;
 
 import api.lifeplanner.shared.structures.filters.MultiValue;
 import api.lifeplanner.shared.structures.filters.MultiValueDeserializer;

@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.config;
+package api.lifeplanner.middlewares.config;
 
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageFailure;
 import api.lifeplanner.shared.exceptions.types.FailureException;

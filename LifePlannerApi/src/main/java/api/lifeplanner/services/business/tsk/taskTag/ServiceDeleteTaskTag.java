@@ -1,6 +1,6 @@
 package api.lifeplanner.services.business.tsk.taskTag;
 
-import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskTagDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskTag;
 import api.lifeplanner.models.entities.modules.usr.User;

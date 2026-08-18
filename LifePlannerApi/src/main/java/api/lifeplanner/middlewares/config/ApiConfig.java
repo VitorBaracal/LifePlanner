@@ -1,8 +1,8 @@
-package api.lifeplanner.controllers.middlewares.config;
+package api.lifeplanner.middlewares.config;
 
-import api.lifeplanner.controllers.middlewares.interceptors.AuthenticationInterceptor;
-import api.lifeplanner.controllers.middlewares.interceptors.LoggingInterceptor;
-import api.lifeplanner.controllers.middlewares.interceptors.StructureInterceptor;
+import api.lifeplanner.middlewares.interceptors.AuthenticationInterceptor;
+import api.lifeplanner.middlewares.interceptors.LoggingInterceptor;
+import api.lifeplanner.middlewares.interceptors.StructureInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;

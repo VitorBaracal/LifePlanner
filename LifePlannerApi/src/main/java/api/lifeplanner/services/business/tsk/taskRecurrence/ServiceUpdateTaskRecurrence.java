@@ -1,6 +1,6 @@
 package api.lifeplanner.services.business.tsk.taskRecurrence;
 
-import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskRecurrenceDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskRecurrence;
 import api.lifeplanner.models.entities.modules.usr.User;

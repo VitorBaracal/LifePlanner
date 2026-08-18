@@ -1,6 +1,6 @@
-package api.lifeplanner.controllers.middlewares.interceptors;
+package api.lifeplanner.middlewares.interceptors;
 
-import api.lifeplanner.controllers.middlewares.security.JwtService;
+import api.lifeplanner.middlewares.security.JwtService;
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;

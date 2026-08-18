@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.security;
+package api.lifeplanner.middlewares.security;
 
 import api.lifeplanner.models.dao.modules.usr.UserDao;
 import api.lifeplanner.models.entities.modules.sys.Tag;

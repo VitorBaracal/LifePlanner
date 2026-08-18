@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.interceptors;
+package api.lifeplanner.middlewares.interceptors;
 
 import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.shared.structures.field.StructureBuilder;

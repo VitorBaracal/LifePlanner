@@ -1,6 +1,6 @@
 package api.lifeplanner.services.business.tsk.taskChecklistItem;
 
-import api.lifeplanner.controllers.middlewares.security.EffectiveUserService;
+import api.lifeplanner.middlewares.security.EffectiveUserService;
 import api.lifeplanner.models.dao.modules.tsk.TaskChecklistItemDao;
 import api.lifeplanner.models.entities.modules.tsk.TaskChecklistItem;
 import api.lifeplanner.models.entities.modules.usr.User;

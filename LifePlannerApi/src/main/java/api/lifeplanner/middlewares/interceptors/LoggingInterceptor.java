@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.interceptors;
+package api.lifeplanner.middlewares.interceptors;
 
 import api.lifeplanner.models.entities.modules.sys.Log;
 import api.lifeplanner.shared.structures.logs.LogService;

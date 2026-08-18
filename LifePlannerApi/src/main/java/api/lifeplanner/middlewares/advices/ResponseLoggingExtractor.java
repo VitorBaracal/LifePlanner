@@ -1,4 +1,4 @@
-package api.lifeplanner.controllers.middlewares.advices;
+package api.lifeplanner.middlewares.advices;
 
 import api.lifeplanner.shared.structures.base.BaseResponse;
 import jakarta.servlet.http.HttpServletRequest;
