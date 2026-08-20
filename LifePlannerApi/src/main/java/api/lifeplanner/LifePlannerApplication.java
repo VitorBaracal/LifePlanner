@@ -1,6 +1,6 @@
 package api.lifeplanner;
 
-import api.lifeplanner.controllers.middlewares.config.EnvFileLoader;
+import api.lifeplanner.middlewares.config.EnvFileLoader;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
