@@ -2,9 +2,9 @@ package api.lifeplanner.controllers.sys;
 
 import api.lifeplanner.shared.enums.api.EnumTypeEndpoint;
 import api.lifeplanner.shared.structures.base.BaseResponse;
-import api.lifeplanner.services.core.sys.auth.post.handler.HandlerPostAuth;
-import api.lifeplanner.services.core.sys.auth.post.structures.RequestPostAuth;
-import api.lifeplanner.services.core.sys.auth.post.structures.ResponsePostAuth;
+import api.lifeplanner.modules.endpoints.sys.auth.post.handler.HandlerPostAuth;
+import api.lifeplanner.modules.endpoints.sys.auth.post.structures.RequestPostAuth;
+import api.lifeplanner.modules.endpoints.sys.auth.post.structures.ResponsePostAuth;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;

@@ -3,7 +3,7 @@ package api.lifeplanner.shared.enums.api;
 /**
  * Created at: 05/02/2026
  * Author: Vitor Guimarães TI
- * Description: API endpoint paths aligned with {@code services/{module}/{entity}/{method}} packages.
+ * Description: API endpoint paths aligned with {@code modules/endpoints/{module}/{entity}/{method}} packages.
  */
 
 public final class EnumTypeEndpoint {
@@ -13,21 +13,21 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Sys
      * Entity: Auth
-     * Package: services/core/sys/auth
+     * Package: modules/endpoints/sys/auth
      */
     public static final String AUTH = ENDPOINT_PREFIX + "auth";
 
     /**
      * Module: Sys
      * Entity: Log
-     * Package: services/core/sys/log
+     * Package: modules/endpoints/sys/log
      */
     public static final String GET_LOG = ENDPOINT_PREFIX + "getLog";
 
     /**
      * Module: Sys
      * Entity: Tag
-     * Package: services/core/sys/tag
+     * Package: modules/endpoints/sys/tag
      */
     public static final String GET_TAG = ENDPOINT_PREFIX + "getTag";
     public static final String POST_TAG = ENDPOINT_PREFIX + "postTag";
@@ -37,7 +37,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: Sprint
-     * Package: services/core/tsk/sprint
+     * Package: modules/endpoints/tsk/sprint
      */
     public static final String GET_SPRINT = ENDPOINT_PREFIX + "getSprint";
     public static final String POST_SPRINT = ENDPOINT_PREFIX + "postSprint";
@@ -47,7 +47,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: Task
-     * Package: services/core/tsk/task
+     * Package: modules/endpoints/tsk/task
      */
     public static final String GET_TASK = ENDPOINT_PREFIX + "getTask";
     public static final String POST_TASK = ENDPOINT_PREFIX + "postTask";
@@ -58,7 +58,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskDependency
-     * Package: services/core/tsk/taskDependency
+     * Package: modules/endpoints/tsk/taskDependency
      */
     public static final String GET_TASK_DEPENDENCY = ENDPOINT_PREFIX + "getTaskDependency";
     public static final String POST_TASK_DEPENDENCY = ENDPOINT_PREFIX + "postTaskDependency";
@@ -67,7 +67,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskRecurrence
-     * Package: services/core/tsk/taskRecurrence
+     * Package: modules/endpoints/tsk/taskRecurrence
      */
     public static final String GET_TASK_RECURRENCE = ENDPOINT_PREFIX + "getTaskRecurrence";
     public static final String POST_TASK_RECURRENCE = ENDPOINT_PREFIX + "postTaskRecurrence";
@@ -77,7 +77,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskChecklist
-     * Package: services/core/tsk/taskChecklist
+     * Package: modules/endpoints/tsk/taskChecklist
      */
     public static final String GET_TASK_CHECKLIST = ENDPOINT_PREFIX + "getTaskChecklist";
     public static final String POST_TASK_CHECKLIST = ENDPOINT_PREFIX + "postTaskChecklist";
@@ -87,7 +87,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskChecklistItem
-     * Package: services/core/tsk/taskChecklistItem
+     * Package: modules/endpoints/tsk/taskChecklistItem
      */
     public static final String GET_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "getTaskChecklistItem";
     public static final String POST_TASK_CHECKLIST_ITEM = ENDPOINT_PREFIX + "postTaskChecklistItem";
@@ -97,7 +97,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Tsk
      * Entity: TaskTag
-     * Package: services/core/tsk/taskTag
+     * Package: modules/endpoints/tsk/taskTag
      */
     public static final String POST_TASK_TAG = ENDPOINT_PREFIX + "postTaskTag";
     public static final String DELETE_TASK_TAG = ENDPOINT_PREFIX + "deleteTaskTag";
@@ -105,7 +105,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: GroupMember
-     * Package: services/core/usr/groupMember
+     * Package: modules/endpoints/usr/groupMember
      */
     public static final String POST_GROUP_MEMBER = ENDPOINT_PREFIX + "postGroupMember";
     public static final String PUT_GROUP_MEMBER = ENDPOINT_PREFIX + "putGroupMember";
@@ -114,7 +114,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: ModuleUser
-     * Package: services/core/usr/moduleUser
+     * Package: modules/endpoints/usr/moduleUser
      */
     public static final String GET_MODULE_USER = ENDPOINT_PREFIX + "getModuleUser";
     public static final String POST_MODULE_USER = ENDPOINT_PREFIX + "postModuleUser";
@@ -123,7 +123,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: User
-     * Package: services/core/usr/user
+     * Package: modules/endpoints/usr/user
      */
     public static final String GET_USER = ENDPOINT_PREFIX + "getUser";
     public static final String POST_USER = ENDPOINT_PREFIX + "postUser";
@@ -133,7 +133,7 @@ public final class EnumTypeEndpoint {
     /**
      * Module: Usr
      * Entity: Group
-     * Package: services/core/usr/userGroup
+     * Package: modules/endpoints/usr/userGroup
      */
     public static final String GET_GROUP = ENDPOINT_PREFIX + "getGroup";
     public static final String POST_GROUP = ENDPOINT_PREFIX + "postGroup";
