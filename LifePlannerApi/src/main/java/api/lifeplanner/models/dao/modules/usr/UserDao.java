@@ -15,8 +15,8 @@ import java.util.Optional;
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: User
- * Table: sys_users
- * Description: DAO for {@link User} rows in sys_users, with Spring Data derived methods and optional {@link Specification} filters.
+ * Table: usr_users
+ * Description: DAO for {@link User} rows in usr_users, with Spring Data derived methods and optional {@link Specification} filters.
  */
 
 @Repository

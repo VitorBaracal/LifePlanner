@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
  */
 
 @Entity
-@Table(name = "sys_groups")
+@Table(name = "usr_groups")
 public class Group {
 
     @Id

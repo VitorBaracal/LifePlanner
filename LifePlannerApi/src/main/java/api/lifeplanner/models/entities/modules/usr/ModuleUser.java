@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-    name = "sys_module_users",
+    name = "usr_module_users",
     uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "module_id"})
 )
 public class ModuleUser {

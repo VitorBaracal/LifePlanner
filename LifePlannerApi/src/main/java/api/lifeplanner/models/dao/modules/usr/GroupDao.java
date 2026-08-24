@@ -13,8 +13,8 @@ import org.springframework.stereotype.Repository;
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: Group
- * Table: sys_groups
- * Description: DAO for {@link Group} rows in sys_groups.
+ * Table: usr_groups
+ * Description: DAO for {@link Group} rows in usr_groups.
  */
 
 @Repository
