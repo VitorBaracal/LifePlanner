@@ -13,7 +13,7 @@ import jakarta.persistence.*;
  */
 
 @Entity
-@Table(name = "sys_users")
+@Table(name = "usr_users")
 public class User {
 
     @Id

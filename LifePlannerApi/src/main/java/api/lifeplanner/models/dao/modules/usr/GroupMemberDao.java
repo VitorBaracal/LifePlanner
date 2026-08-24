@@ -15,8 +15,8 @@ import java.util.Optional;
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: GroupMember
- * Table: sys_group_members
- * Description: DAO for {@link GroupMember} rows in sys_group_members.
+ * Table: usr_group_members
+ * Description: DAO for {@link GroupMember} rows in usr_group_members.
  */
 
 @Repository

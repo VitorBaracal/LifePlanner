@@ -12,8 +12,8 @@ import org.springframework.stereotype.Repository;
  * Author: Vitor Guimarães TI
  * Module: Usr
  * Entity: ModuleUser
- * Table: sys_module_users
- * Description: DAO for {@link ModuleUser} rows in sys_module_users, with optional {@link Specification} filters.
+ * Table: usr_module_users
+ * Description: DAO for {@link ModuleUser} rows in usr_module_users, with optional {@link Specification} filters.
  */
 
 @Repository

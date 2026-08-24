@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(
-    name = "sys_group_members",
+    name = "usr_group_members",
     uniqueConstraints = @UniqueConstraint(columnNames = {"group_id", "user_id"})
 )
 public class GroupMember {
