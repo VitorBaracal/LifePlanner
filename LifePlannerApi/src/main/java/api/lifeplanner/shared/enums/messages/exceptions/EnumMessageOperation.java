@@ -65,7 +65,8 @@ public enum EnumMessageOperation {
     OEX00059("OEX00059", "Function not found in catalog mapper for code: %s."),
     OEX00060("OEX00060", "Admin role required for this operation."),
     OEX00061("OEX00061", "Function not found with the provided ID: %s."),
-    OEX00062("OEX00062", "All provided functions are already linked to this user.");
+    OEX00062("OEX00062", "All provided functions are already linked to this user."),
+    OEX00063("OEX00063", "None of the provided functions are linked to this user.");
 
     private final String code;
     private final String template;

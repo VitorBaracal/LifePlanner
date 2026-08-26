@@ -10,6 +10,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 /**
  * Created at: 26/08/2026
  * Author: Vitor Guimarães TI
@@ -25,6 +27,8 @@ public interface UserFunctionDao extends JpaRepository<UserFunction, Long>, JpaS
     SpecDateAxis<UserFunction> CREATED_DATE_AXIS = SpecDateAxis.forTimestampAttribute("createdAt");
 
     boolean existsByUserIdAndFunctionId(Long userId, Long functionId);
+
+    Optional<UserFunction> findByUserIdAndFunctionId(Long userId, Long functionId);
 
     static Specification<UserFunction> selectWhereId(Long id) {
         return (root, query, cb) -> cb.equal(root.get("id"), id);

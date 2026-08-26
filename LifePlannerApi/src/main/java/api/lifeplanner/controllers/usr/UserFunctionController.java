@@ -1,5 +1,8 @@
 package api.lifeplanner.controllers.usr;
 
+import api.lifeplanner.modules.endpoints.usr.userFunction.delete.handler.HandlerDeleteUserFunction;
+import api.lifeplanner.modules.endpoints.usr.userFunction.delete.structures.RequestDeleteUserFunction;
+import api.lifeplanner.modules.endpoints.usr.userFunction.delete.structures.ResponseDeleteUserFunction;
 import api.lifeplanner.modules.endpoints.usr.userFunction.get.handler.HandlerGetUserFunction;
 import api.lifeplanner.modules.endpoints.usr.userFunction.get.structures.RequestGetUserFunction;
 import api.lifeplanner.modules.endpoints.usr.userFunction.get.structures.ResponseGetUserFunction;
@@ -11,6 +14,7 @@ import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,13 +33,16 @@ public class UserFunctionController {
 
     private final HandlerGetUserFunction handlerGetUserFunction;
     private final HandlerPostUserFunction handlerPostUserFunction;
+    private final HandlerDeleteUserFunction handlerDeleteUserFunction;
 
     public UserFunctionController(
         HandlerGetUserFunction handlerGetUserFunction,
-        HandlerPostUserFunction handlerPostUserFunction
+        HandlerPostUserFunction handlerPostUserFunction,
+        HandlerDeleteUserFunction handlerDeleteUserFunction
     ) {
         this.handlerGetUserFunction = handlerGetUserFunction;
         this.handlerPostUserFunction = handlerPostUserFunction;
+        this.handlerDeleteUserFunction = handlerDeleteUserFunction;
     }
 
     /**
@@ -61,6 +68,17 @@ public class UserFunctionController {
     public BaseResponse<List<ResponsePostUserFunction>> postUserFunction(@RequestBody(required = true) RequestPostUserFunction request) {
         request.validate();
         List<ResponsePostUserFunction> response = handlerPostUserFunction.execute(request);
+        return BaseResponse.successList(response);
+    }
+
+    /**
+     * Web Service Delete UserFunction
+     */
+
+    @DeleteMapping(EnumTypeEndpoint.DELETE_USER_FUNCTION)
+    public BaseResponse<List<ResponseDeleteUserFunction>> deleteUserFunction(@RequestBody(required = true) RequestDeleteUserFunction request) {
+        request.validate();
+        List<ResponseDeleteUserFunction> response = handlerDeleteUserFunction.execute(request);
         return BaseResponse.successList(response);
     }
 }

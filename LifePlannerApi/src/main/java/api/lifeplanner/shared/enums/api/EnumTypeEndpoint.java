@@ -135,6 +135,7 @@ public final class EnumTypeEndpoint {
      */
     public static final String GET_USER_FUNCTION = ENDPOINT_PREFIX + "getUserFunction";
     public static final String POST_USER_FUNCTION = ENDPOINT_PREFIX + "postUserFunction";
+    public static final String DELETE_USER_FUNCTION = ENDPOINT_PREFIX + "deleteUserFunction";
 
     /**
      * Module: Usr
