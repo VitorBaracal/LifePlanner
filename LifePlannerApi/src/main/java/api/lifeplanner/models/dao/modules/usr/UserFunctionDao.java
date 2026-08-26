@@ -2,6 +2,9 @@ package api.lifeplanner.models.dao.modules.usr;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
 import api.lifeplanner.models.entities.modules.usr.UserFunction;
+import api.lifeplanner.shared.enums.modules.sys.EnumEntity;
+import api.lifeplanner.shared.enums.modules.sys.EnumHttpMethod;
+import api.lifeplanner.shared.enums.modules.sys.EnumModules;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -33,5 +36,28 @@ public interface UserFunctionDao extends JpaRepository<UserFunction, Long>, JpaS
 
     static Specification<UserFunction> selectWhereFunctionId(Long functionId) {
         return (root, query, cb) -> cb.equal(root.get("function").get("id"), functionId);
+    }
+
+    static Specification<UserFunction> selectWhereFunctionCode(String code) {
+        return (root, query, cb) -> cb.like(cb.lower(root.get("function").get("code")), "%" + code.toLowerCase() + "%");
+    }
+
+    static Specification<UserFunction> selectWhereFunctionName(String name) {
+        return (root, query, cb) -> cb.like(cb.lower(root.get("function").get("name")), "%" + name.toLowerCase() + "%");
+    }
+
+    static Specification<UserFunction> selectWhereFunctionEntity(String entity) {
+        EnumEntity enumEntity = EnumEntity.valueOf(entity.trim().toUpperCase());
+        return (root, query, cb) -> cb.equal(root.get("function").get("entity"), enumEntity);
+    }
+
+    static Specification<UserFunction> selectWhereFunctionModule(String module) {
+        EnumModules enumModule = EnumModules.valueOf(module.trim().toUpperCase());
+        return (root, query, cb) -> cb.equal(root.get("function").get("module"), enumModule);
+    }
+
+    static Specification<UserFunction> selectWhereFunctionHttpMethod(String method) {
+        EnumHttpMethod httpMethod = EnumHttpMethod.valueOf(method.trim().toUpperCase());
+        return (root, query, cb) -> cb.equal(root.get("function").get("httpMethod"), httpMethod);
     }
 }
