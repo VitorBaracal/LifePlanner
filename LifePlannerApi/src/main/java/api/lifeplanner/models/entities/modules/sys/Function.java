@@ -1,5 +1,6 @@
 package api.lifeplanner.models.entities.modules.sys;
 
+import api.lifeplanner.shared.enums.modules.sys.EnumEntity;
 import api.lifeplanner.shared.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.shared.enums.modules.sys.EnumModules;
 import jakarta.persistence.*;
@@ -33,8 +34,9 @@ public class Function {
     @Column(name = "http_method", nullable = false, length = 10)
     private EnumHttpMethod httpMethod;
 
-    @Column(name = "entity", nullable = false, length = 50)
-    private String entity;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "entity", nullable = false, length = 40)
+    private EnumEntity entity;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
@@ -84,11 +86,11 @@ public class Function {
         this.httpMethod = httpMethod;
     }
 
-    public String getEntity() {
+    public EnumEntity getEntity() {
         return entity;
     }
 
-    public void setEntity(String entity) {
+    public void setEntity(EnumEntity entity) {
         this.entity = entity;
     }
 

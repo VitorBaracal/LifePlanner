@@ -59,7 +59,9 @@ public enum EnumTypeField {
     UPDATED_AT("updatedAt"),
     UPDATED_FROM("updatedFrom"),
     UPDATED_TO("updatedTo"),
-    UPDATED_LAST_DAYS("updatedLastDays");
+    UPDATED_LAST_DAYS("updatedLastDays"),
+    CODE("code"),
+    ENTITY("entity");
 
     private final String value;
 

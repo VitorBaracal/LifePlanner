@@ -61,7 +61,9 @@ public enum EnumMessageOperation {
     OEX00055("OEX00055", "Task is already finished."),
     OEX00056("OEX00056", "Use finishTask to finish a task. FINISHED is not accepted on putTask."),
     OEX00057("OEX00057", "Task checklist not found with the provided ID."),
-    OEX00058("OEX00058", "Task checklist item not found with the provided ID.");
+    OEX00058("OEX00058", "Task checklist item not found with the provided ID."),
+    OEX00059("OEX00059", "Function not found in catalog mapper for code: %s."),
+    OEX00060("OEX00060", "Admin role required for this operation.");
 
     private final String code;
     private final String template;

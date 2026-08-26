@@ -35,6 +35,13 @@ public final class EnumTypeEndpoint {
     public static final String DELETE_TAG = ENDPOINT_PREFIX + "deleteTag";
 
     /**
+     * Module: Sys
+     * Entity: Function
+     * Package: modules/endpoints/sys/function
+     */
+    public static final String POST_FUNCTION = ENDPOINT_PREFIX + "postFunction";
+
+    /**
      * Module: Tsk
      * Entity: Sprint
      * Package: modules/endpoints/tsk/sprint

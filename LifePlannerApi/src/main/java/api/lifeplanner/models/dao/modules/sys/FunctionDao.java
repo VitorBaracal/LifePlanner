@@ -2,6 +2,7 @@ package api.lifeplanner.models.dao.modules.sys;
 
 import api.lifeplanner.models.dao.builder.SpecDateAxis;
 import api.lifeplanner.models.entities.modules.sys.Function;
+import api.lifeplanner.shared.enums.modules.sys.EnumEntity;
 import api.lifeplanner.shared.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.shared.enums.modules.sys.EnumModules;
 import org.springframework.data.jpa.domain.Specification;
@@ -45,8 +46,8 @@ public interface FunctionDao extends JpaRepository<Function, Long>, JpaSpecifica
         return (root, query, cb) -> cb.like(cb.lower(root.get("name")), "%" + name.toLowerCase() + "%");
     }
 
-    static Specification<Function> selectWhereEntity(String entity) {
-        return (root, query, cb) -> cb.like(cb.lower(root.get("entity")), "%" + entity.toLowerCase() + "%");
+    static Specification<Function> selectWhereEntity(EnumEntity entity) {
+        return (root, query, cb) -> cb.equal(root.get("entity"), entity);
     }
 
     static Specification<Function> selectWhereModule(EnumModules module) {
