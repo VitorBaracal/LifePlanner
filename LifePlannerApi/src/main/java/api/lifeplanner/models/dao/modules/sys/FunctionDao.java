@@ -46,15 +46,18 @@ public interface FunctionDao extends JpaRepository<Function, Long>, JpaSpecifica
         return (root, query, cb) -> cb.like(cb.lower(root.get("name")), "%" + name.toLowerCase() + "%");
     }
 
-    static Specification<Function> selectWhereEntity(EnumEntity entity) {
-        return (root, query, cb) -> cb.equal(root.get("entity"), entity);
+    static Specification<Function> selectWhereEntity(String entity) {
+        EnumEntity enumEntity = EnumEntity.valueOf(entity.trim().toUpperCase());
+        return (root, query, cb) -> cb.equal(root.get("entity"), enumEntity);
     }
 
-    static Specification<Function> selectWhereModule(EnumModules module) {
-        return (root, query, cb) -> cb.equal(root.get("module"), module);
+    static Specification<Function> selectWhereModule(String module) {
+        EnumModules enumModule = EnumModules.valueOf(module.trim().toUpperCase());
+        return (root, query, cb) -> cb.equal(root.get("module"), enumModule);
     }
 
-    static Specification<Function> selectWhereHttpMethod(EnumHttpMethod httpMethod) {
+    static Specification<Function> selectWhereHttpMethod(String method) {
+        EnumHttpMethod httpMethod = EnumHttpMethod.valueOf(method.trim().toUpperCase());
         return (root, query, cb) -> cb.equal(root.get("httpMethod"), httpMethod);
     }
 }

@@ -40,6 +40,7 @@ public final class EnumTypeEndpoint {
      * Package: modules/endpoints/sys/function
      */
     public static final String POST_FUNCTION = ENDPOINT_PREFIX + "postFunction";
+    public static final String GET_FUNCTION = ENDPOINT_PREFIX + "getFunction";
 
     /**
      * Module: Tsk
