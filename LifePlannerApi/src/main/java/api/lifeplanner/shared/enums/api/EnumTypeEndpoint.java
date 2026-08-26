@@ -130,6 +130,13 @@ public final class EnumTypeEndpoint {
 
     /**
      * Module: Usr
+     * Entity: UserFunction
+     * Package: modules/endpoints/usr/userFunction
+     */
+    public static final String POST_USER_FUNCTION = ENDPOINT_PREFIX + "postUserFunction";
+
+    /**
+     * Module: Usr
      * Entity: User
      * Package: modules/endpoints/usr/user
      */
