@@ -8,6 +8,8 @@ import api.lifeplanner.shared.enums.modules.sys.EnumModules;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
@@ -29,6 +31,9 @@ public interface UserFunctionDao extends JpaRepository<UserFunction, Long>, JpaS
     boolean existsByUserIdAndFunctionId(Long userId, Long functionId);
 
     Optional<UserFunction> findByUserIdAndFunctionId(Long userId, Long functionId);
+
+    @Query("SELECT COUNT(uf) > 0 FROM UserFunction uf WHERE uf.user.id = :userId AND uf.function.code = :functionCode")
+    boolean existsByUserIdAndFunctionCode(@Param("userId") Long userId, @Param("functionCode") String functionCode);
 
     static Specification<UserFunction> selectWhereId(Long id) {
         return (root, query, cb) -> cb.equal(root.get("id"), id);

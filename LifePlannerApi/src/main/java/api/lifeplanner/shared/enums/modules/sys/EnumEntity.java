@@ -14,5 +14,15 @@ public enum EnumEntity {
     TASK_RECURRENCE,
     TASK_CHECKLIST,
     TASK_CHECKLIST_ITEM,
-    TASK_TAG
+    TASK_TAG,
+
+    LOG,
+    TAG,
+    FUNCTION,
+
+    USER,
+    GROUP,
+    GROUP_MEMBER,
+    MODULE_USER,
+    USER_FUNCTION
 }

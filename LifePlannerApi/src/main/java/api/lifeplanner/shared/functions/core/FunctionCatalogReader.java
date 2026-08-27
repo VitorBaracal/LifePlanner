@@ -57,9 +57,24 @@ public final class FunctionCatalogReader {
     }
 
     private static String codeFrom(String endpoint) {
-        if (!endpoint.startsWith(EnumTypeEndpoint.ENDPOINT_PREFIX)) {
+        String code = codeFromRequestUri(endpoint);
+        if (code == null) {
             throw new IllegalArgumentException("Function endpoint must start with " + EnumTypeEndpoint.ENDPOINT_PREFIX + ": " + endpoint);
         }
-        return endpoint.substring(EnumTypeEndpoint.ENDPOINT_PREFIX.length());
+        return code;
+    }
+
+    /**
+     * Extracts the function code from a request URI or full endpoint path (e.g. {@code /api/v1/getTask} → {@code getTask}).
+     */
+    public static String codeFromRequestUri(String requestUri) {
+        if (requestUri == null || !requestUri.startsWith(EnumTypeEndpoint.ENDPOINT_PREFIX)) {
+            return null;
+        }
+        String code = requestUri.substring(EnumTypeEndpoint.ENDPOINT_PREFIX.length());
+        if (code.isEmpty() || code.contains("/")) {
+            return null;
+        }
+        return code;
     }
 }

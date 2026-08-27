@@ -5,9 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="ffa555d8-4ee3-4852-b6c8-6d32fe454a9e" name="Changes" comment="refactor: flatten controllers by dropping the modules package.">
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/UserFunctionController.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/controllers/usr/UserFunctionController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/config/ApiConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/middlewares/config/ApiConfig.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/dao/modules/usr/UserFunctionDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/models/dao/modules/usr/UserFunctionDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/api/EnumTypeEndpoint.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/api/EnumTypeEndpoint.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/messages/exceptions/EnumMessageOperation.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/messages/exceptions/EnumMessageOperation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/modules/sys/EnumEntity.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/modules/sys/EnumEntity.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/modules/sys/EnumModules.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/enums/modules/sys/EnumModules.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/functions/core/FunctionCatalogReader.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/functions/core/FunctionCatalogReader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/functions/core/FunctionRegistry.java" beforeDir="false" afterPath="$PROJECT_DIR$/LifePlannerApi/src/main/java/api/lifeplanner/shared/functions/core/FunctionRegistry.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

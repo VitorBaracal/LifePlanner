@@ -1,7 +1,9 @@
 package api.lifeplanner.shared.functions.core;
 
 import api.lifeplanner.shared.functions.modules.FinanceManagerFunctionMapper;
+import api.lifeplanner.shared.functions.modules.SystemFunctionMapper;
 import api.lifeplanner.shared.functions.modules.TaskManagerFunctionMapper;
+import api.lifeplanner.shared.functions.modules.UserManagerFunctionMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +18,8 @@ import java.util.Optional;
 public final class FunctionRegistry {
 
     private static final List<Class<?>> MAPPER_CLASSES = List.of(
+        SystemFunctionMapper.class,
+        UserManagerFunctionMapper.class,
         TaskManagerFunctionMapper.class,
         FinanceManagerFunctionMapper.class
     );
