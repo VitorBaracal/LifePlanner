@@ -1,6 +1,5 @@
 package api.lifeplanner.modules.endpoints.sys.function.post.handler;
 
-import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.modules.endpoints.sys.function.post.structures.RequestPostFunction;
 import api.lifeplanner.modules.endpoints.sys.function.post.structures.ResponsePostFunction;
 import api.lifeplanner.modules.services.sys.function.ServiceCreateFunction;
@@ -25,7 +24,7 @@ public class HandlerPostFunction {
         this.serviceCreateFunction = serviceCreateFunction;
     }
 
-    public List<ResponsePostFunction> execute(RequestPostFunction request, User caller) {
-        return serviceCreateFunction.execute(request, caller);
+    public List<ResponsePostFunction> execute(RequestPostFunction request) {
+        return serviceCreateFunction.execute(request);
     }
 }

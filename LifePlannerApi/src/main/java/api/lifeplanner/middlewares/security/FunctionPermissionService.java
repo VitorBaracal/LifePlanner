@@ -5,6 +5,7 @@ import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
 import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.functions.core.FunctionDefinition;
 import api.lifeplanner.shared.functions.core.FunctionRegistry;
 import org.springframework.stereotype.Service;
 
@@ -24,14 +25,23 @@ public class FunctionPermissionService {
     }
 
     /**
-     * Ensures {@code caller} may access {@code functionCode}. ADMIN bypass; endpoints outside the catalog are unrestricted here.
+     * Ensures {@code caller} may access {@code functionCode}.
+     * Role restrictions from the catalog mapper take precedence over {@code UserFunction} grants.
      */
     public void assertAccess(User caller, String functionCode) {
-        if (caller.getRole() == EnumUserRole.ADMIN) {
+        FunctionDefinition definition = FunctionRegistry.findByCode(functionCode).orElse(null);
+        if (definition == null) {
             return;
         }
 
-        if (FunctionRegistry.findByCode(functionCode).isEmpty()) {
+        if (definition.adminOnly()) {
+            if (caller.getRole() != EnumUserRole.ADMIN) {
+                throw new OperationException(EnumMessageOperation.OEX00060);
+            }
+            return;
+        }
+
+        if (caller.getRole() == EnumUserRole.ADMIN) {
             return;
         }
 

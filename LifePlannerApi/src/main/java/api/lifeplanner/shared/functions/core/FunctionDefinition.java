@@ -16,5 +16,6 @@ public record FunctionDefinition(
     String description,
     EnumHttpMethod httpMethod,
     EnumEntity entity,
-    EnumModules module
+    EnumModules module,
+    boolean adminOnly
 ) { }

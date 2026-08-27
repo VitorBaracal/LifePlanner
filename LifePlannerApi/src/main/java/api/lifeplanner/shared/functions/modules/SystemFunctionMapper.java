@@ -23,7 +23,8 @@ public final class SystemFunctionMapper {
         httpMethod = EnumHttpMethod.GET,
         entity = EnumEntity.LOG,
         name = "List logs",
-        description = "Allows listing system logs."
+        description = "Allows listing system logs.",
+        adminOnly = true
     )
     private static final String GET_LOG = EnumTypeEndpoint.GET_LOG;
 
@@ -68,7 +69,8 @@ public final class SystemFunctionMapper {
         httpMethod = EnumHttpMethod.GET,
         entity = EnumEntity.FUNCTION,
         name = "List functions",
-        description = "Allows listing the function catalog."
+        description = "Allows listing the function catalog.",
+        adminOnly = true
     )
     private static final String GET_FUNCTION = EnumTypeEndpoint.GET_FUNCTION;
 
@@ -77,7 +79,8 @@ public final class SystemFunctionMapper {
         httpMethod = EnumHttpMethod.POST,
         entity = EnumEntity.FUNCTION,
         name = "Sync functions",
-        description = "Allows upserting function catalog rows from mappers."
+        description = "Allows upserting function catalog rows from mappers.",
+        adminOnly = true
     )
     private static final String POST_FUNCTION = EnumTypeEndpoint.POST_FUNCTION;
 }

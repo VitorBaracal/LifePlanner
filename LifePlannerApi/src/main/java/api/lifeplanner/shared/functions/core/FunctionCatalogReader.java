@@ -52,7 +52,8 @@ public final class FunctionCatalogReader {
             annotation.description(),
             annotation.httpMethod(),
             annotation.entity(),
-            module
+            module,
+            annotation.adminOnly()
         );
     }
 

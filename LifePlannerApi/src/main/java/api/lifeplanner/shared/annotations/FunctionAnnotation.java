@@ -42,4 +42,10 @@ public @interface FunctionAnnotation {
      * Human-readable description of the permission.
      */
     String description();
+
+    /**
+     * When {@code true}, only ADMIN may invoke the endpoint ({@code UserFunction} grants are ignored).
+     * When {@code false} (default), access follows {@code UserFunction} grants (ADMIN still bypasses).
+     */
+    boolean adminOnly() default false;
 }

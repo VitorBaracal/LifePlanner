@@ -1,6 +1,5 @@
 package api.lifeplanner.controllers.sys;
 
-import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.modules.endpoints.sys.function.get.handler.HandlerGetFunction;
 import api.lifeplanner.modules.endpoints.sys.function.get.structures.RequestGetFunction;
 import api.lifeplanner.modules.endpoints.sys.function.get.structures.ResponseGetFunction;
@@ -13,7 +12,6 @@ import api.lifeplanner.shared.structures.filters.RequestQueryBinder;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -61,14 +59,13 @@ public class FunctionController {
 
     @PostMapping(EnumTypeEndpoint.POST_FUNCTION)
     public BaseResponse<List<ResponsePostFunction>> postFunction(
-        @RequestBody(required = false) RequestPostFunction request,
-        @RequestAttribute("user") User currentUser
+        @RequestBody(required = false) RequestPostFunction request
     ) {
         if (request == null) {
             request = new RequestPostFunction();
         }
         request.validate();
-        List<ResponsePostFunction> response = handlerPostFunction.execute(request, currentUser);
+        List<ResponsePostFunction> response = handlerPostFunction.execute(request);
         return BaseResponse.successList(response);
     }
 }

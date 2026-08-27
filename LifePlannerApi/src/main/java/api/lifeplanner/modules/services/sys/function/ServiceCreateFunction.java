@@ -2,11 +2,9 @@ package api.lifeplanner.modules.services.sys.function;
 
 import api.lifeplanner.models.dao.modules.sys.FunctionDao;
 import api.lifeplanner.models.entities.modules.sys.Function;
-import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.modules.endpoints.sys.function.post.structures.RequestPostFunction;
 import api.lifeplanner.modules.endpoints.sys.function.post.structures.ResponsePostFunction;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
-import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.shared.exceptions.types.OperationException;
 import api.lifeplanner.shared.functions.core.FunctionDefinition;
 import api.lifeplanner.shared.functions.core.FunctionRegistry;
@@ -34,11 +32,7 @@ public class ServiceCreateFunction {
     }
 
     @Transactional
-    public List<ResponsePostFunction> execute(RequestPostFunction request, User caller) {
-
-        if (caller.getRole() != EnumUserRole.ADMIN) {
-            throw new OperationException(EnumMessageOperation.OEX00060);
-        }
+    public List<ResponsePostFunction> execute(RequestPostFunction request) {
 
         List<FunctionDefinition> definitions = resolveDefinitions(request);
         List<ResponsePostFunction> response = new ArrayList<>();
