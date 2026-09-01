@@ -18,6 +18,7 @@ import java.util.Set;
  * Created at: 31/07/2026
  * Author: Vitor Guimarães TI
  * Description: Resolves GET list request DTOs from JSON body or flat query-string parameters (not both).
+ * Multi-value filters accept comma-separated values and/or repeated query keys ({@code status=A&status=B}).
  */
 
 public final class RequestQueryBinder {
@@ -93,15 +94,19 @@ public final class RequestQueryBinder {
                 continue;
             }
 
-            String rawValue = request.getParameter(paramName);
-            if (rawValue == null || rawValue.isBlank()) {
-                continue;
-            }
-
             Object converted;
+
             if (MultiValue.class.isAssignableFrom(field.getType()) && annotation.type().supportsMultiValue()) {
-                converted = FieldTypeConverter.fromCommaSeparated(annotation, rawValue.trim());
+                String[] rawValues = request.getParameterValues(paramName);
+                if (rawValues == null || rawValues.length == 0) {
+                    continue;
+                }
+                converted = FieldTypeConverter.fromQueryValues(annotation, rawValues);
             } else {
+                String rawValue = request.getParameter(paramName);
+                if (rawValue == null || rawValue.isBlank()) {
+                    continue;
+                }
                 converted = FieldTypeConverter.fromString(annotation, rawValue.trim());
             }
 

@@ -46,18 +46,21 @@ public final class FieldTypeConverter {
     }
 
     /**
-     * Splits a comma-separated query value into a typed {@link MultiValue} for multi-value filters.
+     * Binds repeated and/or comma-separated query values into a typed {@link MultiValue} for multi-value filters.
+     * Accepts {@code status=A,B} and {@code status=A&status=B} (including mixed forms).
      */
-    public static MultiValue<Object> fromCommaSeparated(BaseFieldAnnotation annotation, String rawValue) {
-        String[] parts = rawValue.split(",");
+    public static MultiValue<Object> fromQueryValues(BaseFieldAnnotation annotation, String[] rawValues) {
+        if (rawValues == null || rawValues.length == 0) {
+            throw new FailureException(EnumMessageFailure.FEX00026, annotation.fieldName().name());
+        }
+
         List<Object> values = new ArrayList<>();
 
-        for (String part : parts) {
-            String trimmed = part.trim();
-            if (trimmed.isEmpty()) {
+        for (String rawValue : rawValues) {
+            if (rawValue == null || rawValue.isBlank()) {
                 continue;
             }
-            values.add(fromString(annotation, trimmed));
+            addCommaSeparatedParts(annotation, rawValue.trim(), values);
         }
 
         if (values.isEmpty()) {
@@ -65,6 +68,23 @@ public final class FieldTypeConverter {
         }
 
         return MultiValue.of(values);
+    }
+
+    /**
+     * Splits a comma-separated query value into a typed {@link MultiValue} for multi-value filters.
+     */
+    public static MultiValue<Object> fromCommaSeparated(BaseFieldAnnotation annotation, String rawValue) {
+        return fromQueryValues(annotation, new String[] { rawValue });
+    }
+
+    private static void addCommaSeparatedParts(BaseFieldAnnotation annotation, String rawValue, List<Object> values) {
+        for (String part : rawValue.split(",")) {
+            String trimmed = part.trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            values.add(fromString(annotation, trimmed));
+        }
     }
 
     public static Long parseLong(String fieldName, String rawValue) {
