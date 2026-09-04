@@ -2,6 +2,7 @@ package api.lifeplanner.shared.structures.field;
 
 import api.lifeplanner.shared.annotations.BaseFieldAnnotation;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.shared.structures.filters.BaseFilters;
 import api.lifeplanner.shared.structures.filters.MultiValue;
 
@@ -28,14 +29,21 @@ public final class StructureBuilder {
     }
 
     /**
-     * Builds grouped field metadata for the request DTO hierarchy.
+     * Builds grouped field metadata for the request DTO hierarchy, filtered by {@link api.lifeplanner.shared.enums.api.EnumFieldVisibility}.
+     *
+     * @param viewerRole authenticated caller role, or {@code null} when unavailable (non-{@code ALL} fields are hidden)
      */
-    public static GroupedStructure buildGrouped(Class<?> clazz) {
+    public static GroupedStructure buildGrouped(Class<?> clazz, EnumUserRole viewerRole) {
 
         List<Map<String, Object>> entityFilters = new ArrayList<>();
         List<Map<String, Object>> dateFilters = new ArrayList<>();
 
         for (Field field : collectAnnotatedFields(clazz)) {
+            BaseFieldAnnotation annotation = field.getAnnotation(BaseFieldAnnotation.class);
+            if (!annotation.visibility().visibleFor(viewerRole)) {
+                continue;
+            }
+
             Map<String, Object> descriptor = buildFieldDescriptor(field);
             if (BaseFilters.class.equals(field.getDeclaringClass())) {
                 dateFilters.add(descriptor);
