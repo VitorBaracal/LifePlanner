@@ -1,5 +1,7 @@
 package api.lifeplanner.middlewares.interceptors;
 
+import api.lifeplanner.models.entities.modules.usr.User;
+import api.lifeplanner.shared.enums.modules.usr.EnumUserRole;
 import api.lifeplanner.shared.structures.base.BaseResponse;
 import api.lifeplanner.shared.structures.field.StructureBuilder;
 import api.lifeplanner.shared.structures.filters.BaseFilters;
@@ -15,7 +17,7 @@ import java.util.Map;
 /**
  * Created at: 09/03/2026
  * Author: Vitor Guimarães TI
- * Description: Interceptor that detects {@code ?structure=true} in the request URL and returns the standardized field structure instead of invoking the controller. GET list DTOs extending {@link BaseFilters} include {@code dateFilters}; POST, PUT and DELETE return {@code entityFilters} only.
+ * Description: Interceptor that detects {@code ?structure=true} in the request URL and returns the standardized field structure instead of invoking the controller. GET list DTOs extending {@link BaseFilters} include {@code dateFilters}; POST, PUT and DELETE return {@code entityFilters} only. Fields respect {@link api.lifeplanner.shared.enums.api.EnumFieldVisibility} for the authenticated caller.
  */
 
 @Component
@@ -46,7 +48,8 @@ public class StructureInterceptor implements HandlerInterceptor {
 
         Class<?> requestClass = handlerMethod.getMethodParameters()[0].getParameterType();
 
-        StructureBuilder.GroupedStructure grouped = StructureBuilder.buildGrouped(requestClass);
+        EnumUserRole viewerRole = resolveViewerRole(request);
+        StructureBuilder.GroupedStructure grouped = StructureBuilder.buildGrouped(requestClass, viewerRole);
 
         BaseResponse<Map<String, Object>> apiResponse = BaseFilters.class.isAssignableFrom(requestClass)
             ? BaseResponse.successGroupedFilters(grouped.entityFilters(), grouped.dateFilters())
@@ -58,5 +61,13 @@ public class StructureInterceptor implements HandlerInterceptor {
         response.getWriter().write(objectMapper.writeValueAsString(apiResponse));
 
         return false;
+    }
+
+    private static EnumUserRole resolveViewerRole(HttpServletRequest request) {
+        Object userAttribute = request.getAttribute("user");
+        if (userAttribute instanceof User user) {
+            return user.getRole();
+        }
+        return null;
     }
 }
