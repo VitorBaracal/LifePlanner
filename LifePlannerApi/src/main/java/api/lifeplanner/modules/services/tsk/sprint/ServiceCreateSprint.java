@@ -59,9 +59,7 @@ public class ServiceCreateSprint {
         groupMemberDao.findByUserId(user.getId())
             .ifPresent(membership -> sprint.setGroup(membership.getGroup()));
 
-        if (request.getStatus() != null) {
-            sprint.setStatus(EnumSprintStatus.valueOf(request.getStatus().toUpperCase()));
-        }
+        sprint.setStatus(EnumSprintStatus.LAUNCHED);
 
         sprint.setStartDate(schedule.startDate());
         sprint.setDueDate(schedule.dueDate());

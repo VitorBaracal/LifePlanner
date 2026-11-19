@@ -5,7 +5,6 @@ import api.lifeplanner.shared.enums.api.EnumFieldVisibility;
 import api.lifeplanner.shared.enums.api.EnumTypeData;
 import api.lifeplanner.shared.enums.api.EnumTypeField;
 import api.lifeplanner.shared.enums.modules.tsk.EnumSprintPriority;
-import api.lifeplanner.shared.enums.modules.tsk.EnumSprintStatus;
 import api.lifeplanner.shared.structures.base.BaseRequest;
 
 /**
@@ -43,16 +42,6 @@ public class RequestPostSprint extends BaseRequest {
         description = "Full description of the sprint to be created."
     )
     private String description;
-
-    @BaseFieldAnnotation(
-        fieldName = EnumTypeField.STATUS,
-        type = EnumTypeData.ENUM,
-        required = false,
-        enumClass = EnumSprintStatus.class,
-        length = 0,
-        description = "Initial sprint status; defaults when omitted."
-    )
-    private String status;
 
     @BaseFieldAnnotation(
         fieldName = EnumTypeField.PRIORITY,
@@ -104,14 +93,6 @@ public class RequestPostSprint extends BaseRequest {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public String getPriority() {
