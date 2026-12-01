@@ -65,6 +65,13 @@ public final class EnumTypeEndpoint {
 
     /**
      * Module: Tsk
+     * Entity: TaskActivityLog
+     * Package: modules/endpoints/tsk/taskActivityLog
+     */
+    public static final String GET_TASK_ACTIVITY_LOG = ENDPOINT_PREFIX + "getTaskActivityLog";
+
+    /**
+     * Module: Tsk
      * Entity: TaskDependency
      * Package: modules/endpoints/tsk/taskDependency
      */

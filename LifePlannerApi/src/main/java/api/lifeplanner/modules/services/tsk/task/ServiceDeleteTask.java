@@ -1,6 +1,7 @@
 package api.lifeplanner.modules.services.tsk.task;
 
 import api.lifeplanner.middlewares.security.EffectiveUserService;
+import api.lifeplanner.models.dao.modules.tsk.TaskActivityLogDao;
 import api.lifeplanner.models.dao.modules.tsk.TaskDao;
 import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
@@ -16,17 +17,23 @@ import org.springframework.transaction.annotation.Transactional;
  * Author: Vitor Guimarães TI
  * Module: Tsk
  * Entity: Task
- * Description: Business service that deletes a task after access checks.
+ * Description: Business service that deletes a task after access checks and clears its activity timeline.
  */
 
 @Service
 public class ServiceDeleteTask {
 
     private final TaskDao taskDao;
+    private final TaskActivityLogDao taskActivityLogDao;
     private final EffectiveUserService effectiveUserService;
 
-    public ServiceDeleteTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
+    public ServiceDeleteTask(
+        TaskDao taskDao,
+        TaskActivityLogDao taskActivityLogDao,
+        EffectiveUserService effectiveUserService
+    ) {
         this.taskDao = taskDao;
+        this.taskActivityLogDao = taskActivityLogDao;
         this.effectiveUserService = effectiveUserService;
     }
 
@@ -39,7 +46,10 @@ public class ServiceDeleteTask {
         effectiveUserService.assertTaskAccess(caller, task);
 
         ResponseDeleteTask response = new ResponseDeleteTask(task);
+
+        taskActivityLogDao.deleteByTaskId(task.getId());
         taskDao.delete(task);
+
         return response;
     }
 }

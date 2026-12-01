@@ -100,6 +100,15 @@ public final class TaskManagerFunctionMapper {
     private static final String FINISH_TASK = EnumTypeEndpoint.FINISH_TASK;
 
     @FunctionAnnotation(
+        endpoint = EnumTypeEndpoint.GET_TASK_ACTIVITY_LOG,
+        httpMethod = EnumHttpMethod.GET,
+        entity = EnumEntity.TASK_ACTIVITY_LOG,
+        name = "List task activity logs",
+        description = "Allows listing the activity timeline of a task."
+    )
+    private static final String GET_TASK_ACTIVITY_LOG = EnumTypeEndpoint.GET_TASK_ACTIVITY_LOG;
+
+    @FunctionAnnotation(
         endpoint = EnumTypeEndpoint.GET_TASK_DEPENDENCY,
         httpMethod = EnumHttpMethod.GET,
         entity = EnumEntity.TASK_DEPENDENCY,
