@@ -6,10 +6,14 @@ import api.lifeplanner.models.entities.modules.tsk.Task;
 import api.lifeplanner.models.entities.modules.usr.User;
 import api.lifeplanner.modules.endpoints.tsk.task.put.structures.RequestPutTask;
 import api.lifeplanner.modules.endpoints.tsk.task.put.structures.ResponsePutTask;
+import api.lifeplanner.modules.services.tsk.taskActivity.support.TaskActivityLogService;
 import api.lifeplanner.shared.enums.messages.exceptions.EnumMessageOperation;
+import api.lifeplanner.shared.enums.modules.sys.EnumEntity;
+import api.lifeplanner.shared.enums.modules.tsk.EnumTaskActivityAction;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskPriority;
 import api.lifeplanner.shared.enums.modules.tsk.EnumTaskStatus;
 import api.lifeplanner.shared.exceptions.types.OperationException;
+import api.lifeplanner.shared.utils.modules.FieldDiff;
 import api.lifeplanner.shared.utils.modules.TaskUtils;
 import api.lifeplanner.shared.utils.shared.SystemUtils;
 import org.springframework.stereotype.Service;
@@ -28,10 +32,16 @@ public class ServiceUpdateTask {
 
     private final TaskDao taskDao;
     private final EffectiveUserService effectiveUserService;
+    private final TaskActivityLogService taskActivityLogService;
 
-    public ServiceUpdateTask(TaskDao taskDao, EffectiveUserService effectiveUserService) {
+    public ServiceUpdateTask(
+        TaskDao taskDao,
+        EffectiveUserService effectiveUserService,
+        TaskActivityLogService taskActivityLogService
+    ) {
         this.taskDao = taskDao;
         this.effectiveUserService = effectiveUserService;
+        this.taskActivityLogService = taskActivityLogService;
     }
 
     @Transactional
@@ -44,7 +54,14 @@ public class ServiceUpdateTask {
 
         TaskUtils.assertSprintAcceptsTaskChanges(task.getSprint());
 
+        String titleBefore = task.getTitle();
+        String descriptionBefore = task.getDescription();
         EnumTaskStatus statusBefore = task.getStatus();
+        EnumTaskPriority priorityBefore = task.getPriority();
+        var startDateBefore = task.getStartDate();
+        var dueDateBefore = task.getDueDate();
+        var completedAtBefore = task.getCompletedAt();
+
         Long sprint = task.getSprint().getId();
 
         if (request.getTitle() != null) {
@@ -92,7 +109,40 @@ public class ServiceUpdateTask {
             task.setCompletedAt(null);
         }
 
+        FieldDiff diff = FieldDiff
+            .of("title", titleBefore, task.getTitle())
+            .and("description", descriptionBefore, task.getDescription())
+            .and("status", statusBefore, task.getStatus())
+            .and("priority", priorityBefore, task.getPriority())
+            .and("startDate", startDateBefore, task.getStartDate())
+            .and("dueDate", dueDateBefore, task.getDueDate())
+            .and("completedAt", completedAtBefore, task.getCompletedAt());
+
         taskDao.save(task);
+
+        if (!diff.isEmpty()) {
+            EnumTaskActivityAction action = resolveUpdateAction(diff);
+            taskActivityLogService.record(
+                task.getId(),
+                caller,
+                action,
+                EnumEntity.TASK,
+                task.getId(),
+                diff
+            );
+        }
+
         return new ResponsePutTask(task);
+    }
+
+    private static EnumTaskActivityAction resolveUpdateAction(FieldDiff diff) {
+        var changes = diff.build();
+        if (changes.size() == 1 && "status".equals(changes.get(0).getField())) {
+            return EnumTaskActivityAction.STATUS_CHANGED;
+        }
+        if (changes.size() == 1 && "priority".equals(changes.get(0).getField())) {
+            return EnumTaskActivityAction.PRIORITY_CHANGED;
+        }
+        return EnumTaskActivityAction.UPDATED;
     }
 }

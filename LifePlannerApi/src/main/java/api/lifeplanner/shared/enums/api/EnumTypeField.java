@@ -63,7 +63,11 @@ public enum EnumTypeField {
     CODE("code"),
     ENTITY("entity"),
     FUNCTION("function"),
-    FUNCTIONS("functions");
+    FUNCTIONS("functions"),
+    ACTION("action"),
+    OBJECT_ID("objectId"),
+    CHANGES("changes"),
+    CONTEXT("context");
 
     private final String value;
 

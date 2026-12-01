@@ -10,6 +10,7 @@ public enum EnumEntity {
 
     SPRINT,
     TASK,
+    TASK_ACTIVITY_LOG,
     TASK_DEPENDENCY,
     TASK_RECURRENCE,
     TASK_CHECKLIST,

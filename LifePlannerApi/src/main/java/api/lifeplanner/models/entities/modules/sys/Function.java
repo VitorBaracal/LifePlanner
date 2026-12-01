@@ -4,6 +4,8 @@ import api.lifeplanner.shared.enums.modules.sys.EnumEntity;
 import api.lifeplanner.shared.enums.modules.sys.EnumHttpMethod;
 import api.lifeplanner.shared.enums.modules.sys.EnumModules;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 
@@ -31,14 +33,17 @@ public class Function {
     private String description;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "http_method", nullable = false, length = 10)
     private EnumHttpMethod httpMethod;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "entity", nullable = false, length = 40)
     private EnumEntity entity;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 10)
     private EnumModules module;
 
